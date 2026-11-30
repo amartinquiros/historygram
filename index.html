@@ -8,9 +8,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Historia Reels">
+<meta name="apple-mobile-web-app-title" content="Histogram">
 <meta name="mobile-web-app-capable" content="yes">
-<title>HISTORIA REELS</title>
+<title>Histogram</title>
 <style>
 :root{
   --bg:#0b0a09;--ink:#f4efe6;--ink2:#cfc7b8;--mut:#9d9586;--acc:#e8b86a;--acc2:#c9763d;--line:rgba(244,239,230,.16);
@@ -142,12 +142,14 @@ button[aria-checked=true] .sw{background:var(--acc)}
 button[aria-checked=true] .sw::after{transform:translateX(20px)}
 select{padding:9px 10px;border-radius:10px;background:#16120d;color:var(--ink);border:1px solid var(--line);font:inherit;min-height:40px}
 /* inicio */
-#home{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--st) + 20px) calc(var(--sr) + 24px) calc(var(--sb) + 20px) calc(var(--sl) + 24px);background:radial-gradient(120% 90% at 20% 10%,#3b2a1a,#0b0a09 65%)}
+#home{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;z-index:40;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(var(--st) + 16px) calc(var(--sr) + 22px) calc(var(--sb) + 96px) calc(var(--sl) + 22px);background:radial-gradient(120% 90% at 20% 10%,#3b2a1a,#0b0a09 65%)}
 #home::before{content:"";position:absolute;inset:0;opacity:.4;background-image:repeating-linear-gradient(0deg,#ffffff08 0 1px,#0000 1px 3px);pointer-events:none}
-#home>*{position:relative;max-width:520px;width:100%;margin-left:auto;margin-right:auto}
-#home h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,12vw,64px);line-height:1;margin:0 0 8px;letter-spacing:-.01em}
+#home>*{position:relative;max-width:520px;width:100%;margin-left:auto;margin-right:auto;flex:none}
+#home>h1{margin-top:auto}
+#home>.fine{margin-bottom:auto}
+#home h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,12vw,56px);line-height:1.05;margin:0 0 8px;letter-spacing:-.01em}
 #home h1 em{font-style:normal;color:var(--acc)}
-#home .lead{color:var(--ink2);margin:0 0 26px;line-height:1.5}
+#home .lead{color:var(--ink2);margin:0 0 18px;line-height:1.5}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mbtn{display:flex;flex-direction:column;gap:4px;text-align:left;padding:15px 14px;border-radius:16px;background:#ffffff0d;border:1px solid var(--line);min-height:84px}
 .mbtn b{font-family:var(--serif);font-size:17px}
@@ -247,7 +249,7 @@ input[type=range]{width:100%;margin:10px 0;accent-color:var(--acc);min-height:32
   <div id="more" role="status" hidden><div class="spin"></div>Cargando más…</div>
 </div>
 <main id="home">
-  <h1>HISTORIA<br><em>REELS</em></h1>
+  <h1>Histo<em>gram</em></h1>
   <p class="lead">Desliza por la historia real del mundo: acontecimientos, personajes y lugares de todas las épocas y continentes.</p>
   <div class="mgrid">
     <button class="mbtn main" type="button" data-m="explore"><b>Explorar historia</b><span>Flujo universal y equilibrado entre épocas y regiones</span></button>
@@ -267,7 +269,7 @@ input[type=range]{width:100%;margin:10px 0;accent-color:var(--acc);min-height:32
   <p class="fine" id="hfine"></p>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
-<noscript><p style="padding:24px">HISTORIA REELS necesita JavaScript.</p></noscript>
+<noscript><p style="padding:24px">Histogram necesita JavaScript.</p></noscript>
 <script>
 /* ============================================================
    3. CATÁLOGO CURADO
@@ -785,7 +787,7 @@ function qualityOf(c){
 }
 function qualityWhy(c){
   const fl=c.fl||'', r=[];
-  r.push(isCurated(c)?'Origen: catálogo editorial de HISTORIA REELS (título, fecha y clasificación fijados por la app; no es una revisión por pares).':'Origen: contenido descubierto automáticamente en Wikipedia o Wikidata. La app no ha revisado su fecha ni su clasificación, por eso no se valora.');
+  r.push(isCurated(c)?'Origen: catálogo editorial de Histogram (título, fecha y clasificación fijados por la app; no es una revisión por pares).':'Origen: contenido descubierto automáticamente en Wikipedia o Wikidata. La app no ha revisado su fecha ni su clasificación, por eso no se valora.');
   if(isCurated(c)){
     if(fl.indexOf('L')>=0)r.push('El catálogo lo marca con evidencia limitada: pocas fuentes directas o historicidad/autoría en cuestión.');
     else if(fl.indexOf('d')>=0)r.push('El catálogo señala fecha, cifras o hechos discutidos entre especialistas.');
@@ -1742,7 +1744,7 @@ async function openFicha(c){
   const imgCredit=h('div',{class:'cc'});
   if(c.im){imgCredit.append('Imagen: ',c.im.f?h('a',{href:fileUrl(c.im.f),target:'_blank',rel:'noopener noreferrer'},'Wikimedia Commons'):'Wikimedia',c.im.a?' · '+c.im.a:'',c.im.l?' · '+c.im.l:'');}
   const warn=h('div');
-  if(c.nt)warn.append(h('div',{class:'warn',text:'⚑ Nota editorial de HISTORIA REELS: '+c.nt}));
+  if(c.nt)warn.append(h('div',{class:'warn',text:'⚑ Nota editorial de Histogram: '+c.nt}));
   const jn=julNote(c); if(jn)warn.append(h('div',{class:'warn',text:'📅 '+jn}));
   if(c.im&&c.im.note)warn.append(h('div',{class:'warn',text:'🖼 '+c.im.note}));
   const bLike=h('button',{class:'chip',type:'button','aria-pressed':String(S.likes.includes(c.id)),onclick(){toggleLike(c);}},'♥ Me gusta');
@@ -1757,7 +1759,7 @@ async function openFicha(c){
   const dq0=docQuality(c,c.ext||null);
   const dqBtn=h('button',{class:'q','data-q':dq0.k,type:'button','aria-label':'Calidad de las fuentes: '+QD[dq0.k]+'. Qué significa',onclick(){showQuality(c);}},QD[dq0.k]);
   c.dqBtn=dqBtn;
-  const prov=h('p',{class:'cc',text:'Procedencia: '+(isCurated(c)?'datos, fecha y clasificación del catálogo editorial de HISTORIA REELS; ':'contenido descubierto automáticamente, sin revisión editorial; ')+'texto narrativo de Wikipedia en español (enciclopedia colaborativa, no fuente primaria).'});
+  const prov=h('p',{class:'cc',text:'Procedencia: '+(isCurated(c)?'datos, fecha y clasificación del catálogo editorial de Histogram; ':'contenido descubierto automáticamente, sin revisión editorial; ')+'texto narrativo de Wikipedia en español (enciclopedia colaborativa, no fuente primaria).'});
   const pills=h('div',{style:'margin:4px 0 8px'});
   [c.era&&ERA[c.era],c.y!=null&&century(c.y),c.civ,CAT[c.cat]||c.tag,REG[c.reg]&&c.reg!=='GL'?REG[c.reg]:null].filter(Boolean).forEach(t=>pills.append(h('span',{class:'pill',text:t})));
   body.append(hero,imgCredit,h('h1',{class:'fh',text:disp(c)}),
@@ -1802,7 +1804,7 @@ function renderBlocks(box,c,bio,fb,art,errA,ac){
   if(c.otd&&c.x)iNodes.push(h('p',{},h('strong',{text:'Efeméride: '}),c.x));
   if(art)iNodes.push(...paraNodes(introLines,1500));else if(introTxt)iNodes.push(h('p',{text:clipTxt(cleanExtract(introTxt),1500)}));
   if(iNodes.length)L.push(sec('Introducción',iNodes));
-  const fbBlock=(label,txt)=>[h('p',{text:txt}),h('div',{class:'cc',text:'Resumen editorial de HISTORIA REELS. No es la transcripción de una fuente académica: contrástalo con el artículo y la bibliografía.'})];
+  const fbBlock=(label,txt)=>[h('p',{text:txt}),h('div',{class:'cc',text:'Resumen editorial de Histogram. No es la transcripción de una fuente académica: contrástalo con el artículo y la bibliografía.'})];
   const take=(k,max)=>{if(!asg[k])return null;const per=Math.floor(max/asg[k].length)+100,nodes=[];
     asg[k].forEach(x=>{if(asg[k].length>1)nodes.push(h('p',{},h('strong',{text:x.h})));nodes.push(...paraNodes(x.lines,per));});return nodes;};
   const add=(title,k,max,fbTxt)=>{let n=take(k,max);if(!n&&fbTxt&&fb)n=fbBlock(title,fbTxt);if(n&&n.length)L.push(sec(title,n));};
@@ -1849,7 +1851,7 @@ function renderBlocks(box,c,bio,fb,art,errA,ac){
   c.dq=dq.k; if(c.dqBtn){c.dqBtn.setAttribute('data-q',dq.k);c.dqBtn.textContent=QD[dq.k];c.dqBtn.setAttribute('aria-label','Calidad de las fuentes: '+QD[dq.k]+'. Qué significa');}
   const lk=(u,t)=>h('a',{href:u,target:'_blank',rel:'noopener noreferrer'},t);
   const prov=[h('li',{},lk(url,'Texto de Wikipedia (es): '+(c.wiki||c.title)),h('br'),h('small',{text:art?'Enciclopedia colaborativa (CC BY-SA 4.0). Punto de partida; no es una fuente primaria ni académica.':'No se pudo cargar el artículo completo; se muestra solo el resumen guardado.'}))];
-  if(isCurated(c))prov.push(h('li',{},h('b',{text:'Resumen editorial de HISTORIA REELS'}),h('br'),h('small',{text:'Fecha, región, categoría, nota historiográfica'+(fb?' y textos de respaldo':'')+' del catálogo de la app. No es la transcripción de una fuente académica.'})));
+  if(isCurated(c))prov.push(h('li',{},h('b',{text:'Resumen editorial de Histogram'}),h('br'),h('small',{text:'Fecha, región, categoría, nota historiográfica'+(fb?' y textos de respaldo':'')+' del catálogo de la app. No es la transcripción de una fuente académica.'})));
   else prov.push(h('li',{},h('b',{text:'Contenido descubierto automáticamente'}),h('br'),h('small',{text:'Hallado en Wikipedia o Wikidata; no forma parte del catálogo editorial ni se ha revisado.'})));
   if(c.im&&c.im.f)prov.push(h('li',{},lk(fileUrl(c.im.f),'Imagen en Wikimedia Commons'),h('br'),h('small',{text:'Autoría y licencia en la ficha del archivo. Puede ser una representación posterior al hecho, no un documento de la época.'})));
   const refs=dq.items.map(it=>h('li',{},lk(it.u,it.title||it.n),h('br'),h('small',{text:[it.t==='unk'?'No verificada':DCLS[it.t],(it.title&&it.n!==it.title)?it.n:'',it.cat?'Referencia incluida en el catálogo editorial':'Citada en el artículo de Wikipedia','Primaria o secundaria: no determinada','Autor, título y año: no extraídos'].filter(Boolean).join(' · ')})));
