@@ -71,7 +71,7 @@ body.hassub #tools{top:calc(var(--st) + 108px)}
 .tag{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .q{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink2);padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid var(--line);width:max-content;max-width:100%;pointer-events:auto}
 .q::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,#999)}
-.q[data-q=bien]{--c:#7fcf9a}.q[data-q=suf]{--c:#a8d37a}.q[data-q=dis]{--c:#e08a6a}.q[data-q=lim]{--c:#e8b86a}
+.q[data-q=est]{--c:#7fcf9a}.q[data-q=con]{--c:#a8d37a}.q[data-q=dis]{--c:#e08a6a}.q[data-q=lim]{--c:#e8b86a}.q[data-q=na]{--c:#8a8578}.q[data-q=acad]{--c:#7fcf9a}.q[data-q=prim]{--c:#8fc7d8}.q[data-q=ref]{--c:#a8d37a}.q[data-q=unk]{--c:#e8b86a}
 .qwhy{margin:6px 0 10px 18px;padding:0;color:var(--ink2);font-size:14px;line-height:1.5}.qdef{margin:0 0 10px}.qdef dt{margin:10px 0 4px}.qdef dd{margin:0;font-size:14px;line-height:1.5;color:var(--ink2)}
 .txt{position:absolute;left:calc(var(--sl) + 16px);right:calc(var(--sr) + 76px);bottom:calc(var(--sb) + 22px);display:flex;flex-direction:column;gap:10px}
 .txt h2{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(26px,7.4vw,38px);line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 2px 12px #000}
@@ -217,6 +217,8 @@ input[type=range]{width:100%;margin:10px 0;accent-color:var(--acc);min-height:32
 .quiz .row{width:100%;text-align:left;min-height:48px}.quiz .row:disabled{opacity:1}.quiz .row.right{background:rgba(127,207,154,.16)}.quiz .row.wrong{background:rgba(224,138,106,.18)}
 .quiz .ty{margin-right:10px;color:var(--acc)}.qfb{margin-top:12px}.qok{color:#7fcf9a;font-weight:600;margin:0 0 4px}.qko{color:#e08a6a;font-weight:600;margin:0 0 4px}
 .reel.rc{background:#0e0c09}
+
+.tll.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;align-items:start}.tll.cmp>p{grid-column:1/-1}.tll.cmp .tlr{flex-direction:column;align-items:flex-start;gap:2px}.tll .rg h4{margin:10px 0 4px}
 </style>
 </head>
 <body>
@@ -312,7 +314,7 @@ Cilindro de Ciro|o|-539||0|OP|po|Imperio aqueménida|Babilonia (Irak)|Ciro II el
 Persépolis|o|-518||a|OP|ar|Imperio aqueménida|Fars (Irán)|Darío I;Jerjes I||Construcción iniciada c. 518 a. C.|
 Siddhartha Gautama|b|-500||ad|AS|re|India antigua|Lumbini y Kushinagar (Nepal e India)|||Siglos VI–V a. C. (cronología debatida)|La cronología del Buda es objeto de debate entre los especialistas.
 Confucio|b|-551|-479||AS|re|China (periodo de Primaveras y Otoños)|Qufu (China)|||551–479 a. C.|
-Sun Tzu|b|-500||ad|AS|gu|China antigua|China|||Tradicionalmente, siglo V a. C.|Su historicidad y la datación de «El arte de la guerra» se discuten.
+Sun Tzu|b|-500||adL|AS|gu|China antigua|China|||Tradicionalmente, siglo V a. C.|Su historicidad y la datación de «El arte de la guerra» se discuten.
 Batalla de Maratón|e|-490||d|EU|gu|Grecia clásica|Maratón, Ática (Grecia)|Milcíades;Darío I||490 a. C. (agosto o septiembre)|Heródoto es la fuente principal; la carrera de Filípides de Maratón a Atenas es una tradición posterior de dudosa historicidad.
 Batalla de las Termópilas|e|-480||d|EU|gu|Grecia clásica|Termópilas (Grecia)|Leónidas I;Jerjes I||480 a. C. (agosto o septiembre)|Las cifras de combatientes que transmiten las fuentes antiguas son inciertas.
 Partenón|o|-447|-432||EU|ar|Grecia clásica|Acrópolis de Atenas (Grecia)|Pericles;Fidias||Construido entre 447 y 432 a. C.|
@@ -505,6 +507,70 @@ Viruela|o|1980||0|GL|ci|Salud pública mundial|Mundial||5-8||Erradicación decla
 Caída del Muro de Berlín|e|1989||0|EU|po|Guerra Fría|Berlín (Alemania)||11-9|||
 Nelson Mandela|b|1918|2013||AF|po|Sudáfrica|Mvezo – Johannesburgo (Sudáfrica)|||1918–2013|
 Genocidio de Ruanda|e|1994||0|AF|po|Ruanda|Ruanda|||7 de abril – julio de 1994|
+Homo habilis|o|-2300000||adP|AF|ci|Género Homo|África oriental||||La atribución de fósiles a esta especie y su lugar en el árbol evolutivo siguen discutiéndose.
+Homo erectus|o|-1900000||aP|GL|ci|Género Homo|África, Asia y Europa||||Las fechas de aparición y de desaparición dependen de los yacimientos considerados.
+Homo neanderthalensis|o|-400000|-40000|aP|EU|ci|Neandertales|Europa y Asia occidental||||
+Homo sapiens|o|-300000||adP|AF|ci|Humanos modernos|África||||Los fósiles más antiguos atribuidos a la especie se sitúan hace unos 300 000 años; el origen exacto y el modelo de expansión se debaten.
+Revolución neolítica|e|-10000||aP|OP|cu|Neolítico|Creciente Fértil (Oriente Próximo)||||La agricultura surgió de forma independiente y a distinto ritmo en varias regiones del mundo.
+Escritura cuneiforme|o|-3400||a|OP|te|Mesopotamia|Uruk (Irak)||||
+Uruk|o|-3500||a|OP|cu|Sumeria|Irak||||Una de las primeras grandes ciudades conocidas; la fecha indica el IV milenio a. C.
+Mohenjo-Daro|o|-2500||a|AS|cu|Civilización del Indo|Sindh (Pakistán)||||
+Euclides|b|-300||a|AF|ci|Egipto helenístico|Alexandría (Egipto)||||Se conocen muy pocos datos biográficos fiables.
+Claudio Ptolomeo|b|100|170|a|AF|ci|Egipto romano|Alexandría (Egipto)||||
+Galeno|b|129|216|a|OP|ci|Imperio romano|Pérgamo (Turquía) y Roma (Italia)||||
+Ibn Nafis|b|1213|1288|a|OP|ci|Mundo islámico|Damasco (Siria) y El Cairo (Egipto)||||Describió la circulación pulmonar, siglos antes que Harvey.
+Andrés Vesalio|b|1514|1564||EU|ci|Renacimiento|Bruselas (Bélgica) y Padua (Italia)||||
+William Harvey|b|1578|1657||EU|ci|Inglaterra|Reino Unido||||
+Ignaz Semmelweis|b|1818|1865||EU|ci|Imperio austríaco|Budapest (Hungría) y Viena (Austria)||||
+John Snow|b|1813|1858||EU|ci|Reino Unido|Londres (Reino Unido)||||
+Louis Pasteur|b|1822|1895||EU|ci|Francia|Francia||||
+Robert Koch|b|1843|1910||EU|ci|Alemania|Alemania||||
+Joseph Lister|b|1827|1912||EU|ci|Reino Unido|Reino Unido||||
+Gregor Mendel|b|1822|1884||EU|ci|Imperio austríaco|Brno (Chequia)||||
+Dmitri Mendeléyev|b|1834|1907||EU|ci|Imperio ruso|Rusia||||
+Wilhelm Röntgen|b|1845|1923||EU|ci|Alemania|Alemania||||
+Proyecto Genoma Humano|e|1990|2003||GL|ci|Ciencia internacional|Estados Unidos y otros países||||
+Pandemia de gripe de 1918|e|1918|1920||GL|ci|Mundo|Mundial||||
+Plaga de Justiniano|e|541|549|a|OP|ci|Imperio bizantino|Pelusio (Egipto) y Constantinopla (Turquía)||||La pandemia se repitió en oleadas durante siglos; las fechas corresponden al primer brote.
+Srinivasa Ramanujan|b|1887|1920||AS|ci|India británica|India||||
+Brahmagupta|b|598|668|a|AS|ci|India|India||||
+Alexander Graham Bell|b|1847|1922||AM|te|Estados Unidos y Canadá|Edimburgo (Reino Unido), Canadá y Estados Unidos||||
+Guglielmo Marconi|b|1874|1937||EU|te|Italia|Italia||||
+Charles Babbage|b|1791|1871||EU|te|Reino Unido|Reino Unido||||
+World Wide Web|o|1989|1991||GL|te|Informática|CERN (Suiza)|Tim Berners-Lee|||
+Roald Amundsen|b|1872|1928||EU|ex|Noruega|Noruega||||
+Edmund Hillary|b|1919|2008||OC|ex|Nueva Zelanda|Nueva Zelanda y Nepal|Tenzing Norgay|||
+Mapa de Piri Reis|o|1513||0|OP|ex|Imperio otomano|Gallipoli (Turquía)|Piri Reis|||
+Convención de Seneca Falls|e|1848||0|AM|po|Estados Unidos|Seneca Falls (Estados Unidos)|Elizabeth Cady Stanton;Lucretia Mott|07-19|19 y 20 de julio de 1848|
+Imperio de Mali|o|1235||a|AF|im|Imperio de Mali|África occidental|Sundiata Keita|||La batalla de Kirina (hacia 1235) se suele tomar como inicio del imperio.
+Imperio songhai|o|1464|1591|a|AF|im|Songhai|Gao (Malí)|Sonni Ali;Askia Mohamed|||
+Reino de Kush|o|-1070|350|a|AF|im|Nubia|Sudán||||
+Dinastía Han|o|-202|220||AS|im|China imperial|China||||
+Dinastía Tang|o|618|907||AS|im|China imperial|China||||
+Imperio gupta|o|320|550|a|AS|im|India|India||||
+Imperio jemer|o|802|1431||AS|im|Jemer|Camboya||||
+Imperio mayapajit|o|1293|1527|a|AS|im|Majapahit|Java (Indonesia)||||
+Imperio mogol|o|1526|1857||AS|im|India|India||||
+Imperio otomano|o|1299|1922|a|OP|im|Imperio otomano|Anatolia, Oriente Próximo, norte de África y sureste de Europa||||1299 es la fecha convencional de su fundación.
+Imperio mongol|o|1206|1368||AS|im|Mongoles|Asia central y oriental||||
+Imperio azteca|o|1428|1521||AM|im|Mexica|Valle de México (México)||||
+Reino del Congo|o|1390|1914|a|AF|im|Bantú|África central||||
+Chavín de Huántar|o|-900|-200|a|AM|ar|Cultura Chavín|Áncash (Perú)||||
+Poblamiento de América|e|-15000||adP|AM|cu|Primeros pobladores|Beringia y América||||Tanto la fecha como las rutas de poblamiento siguen en discusión.
+Universidad de Bolonia|o|1088||d|EU|cu|Italia medieval|Bolonia (Italia)||||1088 es la fecha tradicional de su fundación.
+Don Quijote de la Mancha|o|1605|1615||EU|ar|España|España|Miguel de Cervantes|||Primera parte en 1605 y segunda en 1615.
+Ludwig van Beethoven|b|1770|1827||EU|ar|Alemania y Austria|Bonn (Alemania) y Viena (Austria)||||
+Chinua Achebe|b|1930|2013||AF|ar|Nigeria|Nigeria||||
+Frida Kahlo|b|1907|1954||AM|ar|México|Ciudad de México (México)||||
+Katsushika Hokusai|b|1760|1849||AS|ar|Japón|Japón||||
+Concilio de Nicea I|e|325||0|OP|re|Imperio romano|Nicea (actual Turquía)|Constantino I|||
+Revolución Cultural|e|1966|1976||AS|po|China|China||||
+Gran Salto Adelante|e|1958|1962||AS|po|China|China||||
+Guerra de Vietnam|e|1955|1975||AS|gu|Guerra fría|Vietnam||||
+Guerra de Corea|e|1950|1953||AS|gu|Guerra fría|Corea||||
+Descolonización de África|e|1950|1975|a|AF|po|África|África||||Proceso gradual; Ghana accedió a la independencia en 1957 y 1960 se conoce como el «Año de África».
+Apartheid|e|1948|1994||AF|po|Sudáfrica|Sudáfrica||||
+Período Edo|e|1603|1868||AS|po|Japón|Japón||||
 `;
 /* ============================================================
    4. FALLBACK: 15 acontecimientos documentados (modo sin conexión / sin API)
@@ -665,7 +731,8 @@ const REG={EU:'Europa',AF:'África',OP:'Oriente Próximo',AS:'Asia',AM:'América
 const CAT={gu:'Guerras y batallas',im:'Imperios y civilizaciones',pe:'Personajes históricos',ci:'Ciencia y medicina',ar:'Arte y arquitectura',re:'Religión y filosofía',ex:'Exploraciones y descubrimientos',po:'Política y revoluciones',te:'Tecnología',cu:'Cultura y sociedad'};
 const ERAS=[['pre','Prehistoria'],['ant','Edad Antigua'],['med','Edad Media'],['mod','Edad Moderna'],['con','Edad Contemporánea'],['xx','Siglos XX y XXI']];
 const ERA=Object.fromEntries(ERAS);
-const QL={bien:'Bien documentado',suf:'Documentación suficiente',dis:'Interpretación discutida',lim:'Evidencia limitada'};
+const QL={est:'Bien establecido',con:'Consenso historiográfico amplio',dis:'Interpretación discutida',lim:'Evidencia limitada',na:'Fiabilidad no evaluada'};
+const QD={acad:'Fuentes académicas e institucionales',prim:'Archivos y bibliotecas con material original',ref:'Obras de referencia y divulgación',unk:'Fuentes no verificadas',lim:'Documentación limitada',na:'Fuentes no evaluadas'};
 const REGW={EU:.75,AS:1.1,AF:1.25,AM:1.1,OP:1,OC:1.5,GL:.7};
 
 /* ---------- Utilidades de fecha ---------- */
@@ -673,16 +740,22 @@ function eraOf(y,fl){ if(fl&&fl.indexOf('P')>=0)return 'pre'; if(y<-3000)return 
 function roman(n){const m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let r='';for(const[v,s]of m)while(n>=v){r+=s;n-=v;}return r;}
 function century(y){ if(y<-10000)return ''; const n=Math.ceil(Math.abs(y)/100); return 'Siglo '+roman(n)+(y<0?' a. C.':''); }
 function grp(n){n=Math.abs(n);return n>=10000?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' '):String(n);}
-function fy(y){return y<0?grp(y)+' a. C.':String(y);}
+function deepTxt(n){if(n>=1e6){const v=n/1e6;return (v>=10?Math.round(v):Math.round(v*10)/10).toLocaleString('es')+' millones de años';}return grp(Math.round(n/1000)*1000)+' años';}
+function fy(y){return y<=-100000?'hace '+deepTxt(-y):y<0?grp(y)+' a. C.':String(y);}
+const withAp=(ap,t)=>!ap?t:(t.indexOf('hace ')===0?'hace c. '+t.slice(5):'c. '+t);
+/* Las fechas anteriores a hace ~12 000 años nunca se presentan como exactas */
+const isApprox=c=>/[adP]/.test(c.fl||'')||(c.y!=null&&c.y<=-10000);
+const yearBg=c=>{const t=yearBig(c);if(c.y!=null&&c.y<=-100000){const n=-c.y;return (n>=1e6?(Math.round(n/1e5)/10).toLocaleString('es')+' Ma':Math.round(n/1000)+' ka');}return t.replace(/^c\. /,'');};
 function yearBig(c){
   if(c.unc||c.y==null)return '';
-  const ap=(c.fl||'').match(/[ad]/)?'c. ':'';
+  const ap=isApprox(c)?'c. ':'';
   if(c.y2!=null&&c.y2!==c.y){
+    if(c.y<=-100000)return withAp(1,fy(c.y));
     if(c.y<0&&c.y2<0)return ap+grp(c.y)+'–'+grp(c.y2)+' a. C.';
     if(c.y<0)return ap+grp(c.y)+' a. C.–'+c.y2;
     return ap+c.y+'–'+c.y2;
   }
-  return ap+fy(c.y);
+  return withAp(ap,fy(c.y));
 }
 function dateSmall(c){
   if(c.dt)return c.dt;
@@ -696,30 +769,68 @@ function julNote(c){
   if(c.y<1582&&c.y>-4000&&!(c.fl||'').includes('a'))return 'Los años anteriores a 1582 se computan por convención en calendario juliano.';
   return '';
 }
-/* Fiabilidad documental: criterios editoriales explícitos, sin puntuación numérica.
-   Señales realmente medibles: (1) bandera «d» del catálogo (fecha, cifras o hechos discutidos),
-   (2) fecha concreta o aproximada, (3) procedencia (catálogo curado o descubierto sin verificar),
-   (4) extensión del artículo de Wikipedia como indicador indirecto de la documentación disponible.
-   No mide el contraste entre fuentes independientes: eso requiere lectura de especialistas. */
+/* Dos indicadores independientes, sin puntuación numérica.
+   A) Fiabilidad histórica: solo se evalúa lo que el catálogo editorial declara (banderas de fecha: exacta, aproximada «a»,
+      discutida «d», prehistoria «P», evidencia limitada «L»). Contenido descubierto automáticamente = «no evaluada».
+      NO se usa la extensión del artículo de Wikipedia: un artículo largo no implica evidencia sólida.
+   B) Calidad documental: clasificación por dominio de los enlaces externos que cita el artículo; no verifica su contenido. */
 const isCurated=c=>c.src==='cat'||c.src==='fb';
-function artSize(c){return c.len||(c.q==='sol'?15000:0);}
 function qualityOf(c){
-  const fl=c.fl||'', n=artSize(c);
-  if(isCurated(c)&&fl.indexOf('d')>=0)return 'dis';
-  if(isCurated(c)&&fl.indexOf('a')<0&&n>=15000)return 'bien';
-  if(n>=15000)return 'suf';
-  if(isCurated(c)&&fl.indexOf('a')<0&&n>=6000)return 'suf';
-  return 'lim';
+  if(!isCurated(c))return 'na';
+  const fl=c.fl||'';
+  if(fl.indexOf('L')>=0)return 'lim';
+  if(fl.indexOf('d')>=0)return 'dis';
+  if(fl.indexOf('a')>=0||fl.indexOf('P')>=0)return 'con';
+  return 'est';
 }
 function qualityWhy(c){
-  const fl=c.fl||'', n=artSize(c), r=[];
-  r.push(isCurated(c)?'Origen: catálogo editorial de la app (título, fecha y clasificación revisados).':'Origen: contenido descubierto automáticamente; su fecha y clasificación no están verificadas por la app.');
-  if(fl.indexOf('d')>=0)r.push('Fecha, cifras o hechos señalados como discutidos entre especialistas.');
-  else if(fl.indexOf('a')>=0)r.push('Fecha aproximada o tradicional.');
-  else if(c.y!=null&&isCurated(c))r.push('Fecha concreta en el catálogo.');
-  else if(c.y==null)r.push('Sin fecha asociada.');
-  r.push(n?'Artículo de Wikipedia de unos '+Math.round(n/1000)+' kB (indicador indirecto de la documentación disponible).':'Extensión del artículo no medida todavía.');
+  const fl=c.fl||'', r=[];
+  r.push(isCurated(c)?'Origen: catálogo editorial de HISTORIA REELS (título, fecha y clasificación fijados por la app; no es una revisión por pares).':'Origen: contenido descubierto automáticamente en Wikipedia o Wikidata. La app no ha revisado su fecha ni su clasificación, por eso no se valora.');
+  if(isCurated(c)){
+    if(fl.indexOf('L')>=0)r.push('El catálogo lo marca con evidencia limitada: pocas fuentes directas o historicidad/autoría en cuestión.');
+    else if(fl.indexOf('d')>=0)r.push('El catálogo señala fecha, cifras o hechos discutidos entre especialistas.');
+    else if(fl.indexOf('P')>=0)r.push('Prehistoria: la cronología procede de métodos indirectos y es siempre aproximada.');
+    else if(fl.indexOf('a')>=0)r.push('Cronología aproximada o tradicional; el hecho en sí no figura como discutido en el catálogo.');
+    else r.push('Fecha concreta y sin controversia señalada en el catálogo.');
+  }else if(c.y==null)r.push('Sin fecha asociada.');
   return r;
+}
+const QMEAN={
+  est:['El catálogo registra una fecha concreta y no señala controversia sobre el hecho.','Banderas de fecha del catálogo editorial.','Es una valoración editorial de la app, no una revisión por especialistas. Un hecho bien fechado puede tener interpretaciones discutidas.','Contraste con fuentes primarias y con bibliografía académica específica.'],
+  con:['El hecho es ampliamente aceptado, pero la cronología es aproximada o tradicional.','Banderas de fecha (aproximada o prehistoria) del catálogo editorial.','No mide el detalle de cada dato (cifras, causas, atribuciones). La precisión de la fecha es limitada por la propia evidencia.','Revisión de cada dato por especialistas y referencias que fijen el margen de la datación.'],
+  dis:['Los especialistas discrepan sobre la fecha, las cifras o los hechos; la nota historiográfica lo explica.','Bandera de discusión del catálogo editorial.','No indica cuál es la interpretación correcta ni el peso de cada posición.','Referencias que expongan el debate historiográfico.'],
+  lim:['Hay pocas fuentes directas o la existencia o autoría están en cuestión.','Bandera de evidencia limitada del catálogo editorial.','No equivale a que el hecho sea falso: indica prudencia.','Fuentes primarias o arqueológicas adicionales y estudios críticos.'],
+  na:['La app no dispone de una valoración editorial de este contenido.','Contenido descubierto automáticamente en Wikipedia o Wikidata, sin revisar.','No debe interpretarse como fiable ni como dudoso: simplemente no se ha evaluado.','Incorporarlo al catálogo editorial con fecha, región, categoría y referencias verificadas.']
+};
+const HOSTCLS=[
+  [/(^|\.)perseus\.tufts\.edu$/,'prim','Perseus Digital Library (Tufts University)'],[/(^|\.)archive\.org$/,'prim','Internet Archive'],[/(^|\.)loc\.gov$/,'prim','Library of Congress'],
+  [/(^|\.)bne\.es$/,'prim','Biblioteca Nacional de España'],[/(^|\.)europeana\.eu$/,'prim','Europeana'],[/(^|\.)gallica\.bnf\.fr$/,'prim','Gallica (Bibliothèque nationale de France)'],
+  [/(^|\.)bl\.uk$/,'prim','British Library'],[/(^|\.)wikisource\.org$/,'prim','Wikisource (transcripción colaborativa; verificar la edición)'],[/(^|\.)cervantesvirtual\.com$/,'prim','Biblioteca Virtual Miguel de Cervantes'],
+  [/(^|\.)unesco\.org$/,'acad','UNESCO'],[/(^|\.)britishmuseum\.org$/,'acad','British Museum'],[/(^|\.)si\.edu$/,'acad','Smithsonian Institution'],[/(^|\.)metmuseum\.org$/,'acad','The Metropolitan Museum of Art'],
+  [/(^|\.)museodelprado\.es$/,'acad','Museo Nacional del Prado'],[/(^|\.)louvre\.fr$/,'acad','Musée du Louvre'],[/(^|\.)jstor\.org$/,'acad','JSTOR'],[/(^|\.)doi\.org$/,'acad','Publicación académica (resolutor DOI)'],
+  [/(^|\.)oxfordreference\.com$/,'acad','Oxford Reference'],[/(^|\.)oup\.com$/,'acad','Oxford University Press'],[/(^|\.)cambridge\.org$/,'acad','Cambridge University Press'],[/(^|\.)nature\.com$/,'acad','Nature'],
+  [/(^|\.)science\.org$/,'acad','Science (AAAS)'],[/(^|\.)sciencedirect\.com$/,'acad','ScienceDirect (Elsevier)'],[/(^|\.)springer\.com$/,'acad','Springer'],[/(^|\.)tandfonline\.com$/,'acad','Taylor & Francis'],
+  [/(^|\.)scielo\.org$/,'acad','SciELO'],[/(^|\.)dialnet\.unirioja\.es$/,'acad','Dialnet (Universidad de La Rioja)'],
+  [/\.edu(\.[a-z]{2})?$/,'acad',''],[/\.ac\.[a-z]{2}$/,'acad',''],[/\.gov(\.[a-z]{2})?$/,'acad',''],[/\.gob\.[a-z]{2}$/,'acad',''],[/\.gouv\.fr$/,'acad',''],[/\.museum$/,'acad',''],
+  [/(^|\.)britannica\.com$/,'ref','Encyclopaedia Britannica'],[/(^|\.)nationalgeographic\.com$/,'ref','National Geographic'],[/(^|\.)history\.com$/,'ref','History (A&E)'],
+  [/(^|\.)bbc\.(com|co\.uk)$/,'ref','BBC'],[/(^|\.)worldhistory\.org$/,'ref','World History Encyclopedia'],[/(^|\.)smithsonianmag\.com$/,'ref','Smithsonian Magazine']
+];
+const DCLS={acad:'Institucional o académica',prim:'Archivo o biblioteca',ref:'Obra de referencia o divulgación',unk:'No clasificada'};
+function classifyUrl(u){
+  let host='';try{host=new URL(u).hostname.replace(/^www\./,'').toLowerCase();}catch(e){return null;}
+  for(const[re,t,n]of HOSTCLS)if(re.test(host))return{t,n:n||host,host,u};
+  return{t:'unk',n:host,host,u};
+}
+/* Calidad documental a partir de los enlaces externos citados; extlinks=null si el artículo no se ha cargado. */
+function docQuality(c,extUrls){
+  const items=[],seenH=new Set();
+  const fb=FB_BY_KEY&&FB_BY_KEY[c.key];
+  if(fb&&fb.refs)fb.refs.forEach(r=>{const k=classifyUrl(r[1]);if(k&&!seenH.has(k.host)){seenH.add(k.host);items.push(Object.assign(k,{title:r[0],cat:1}));}});
+  if(extUrls)extUrls.forEach(u=>{const k=classifyUrl(u);if(k&&!seenH.has(k.host)&&items.length<12){seenH.add(k.host);items.push(k);}});
+  const rank={acad:0,prim:1,ref:2,unk:3};items.sort((a,b)=>rank[a.t]-rank[b.t]);
+  let k;
+  if(items.some(x=>x.t==='acad'))k='acad';else if(items.some(x=>x.t==='prim'))k='prim';else if(items.some(x=>x.t==='ref'))k='ref';else if(items.length)k='unk';else k=extUrls?'lim':'na';
+  return{k,items};
 }
 const disp=c=>String(c.title||'').replace(/\s*\([^)]*\)\s*$/,'')||c.title;
 const wikiUrl=t=>'https://es.wikipedia.org/wiki/'+encodeURIComponent(String(t).replace(/ /g,'_')).replace(/%3A/g,':');
@@ -808,7 +919,7 @@ function cache(c){S.cards[c.id]=pack(c);saveSoon('cards');}
 const CATALOG=CATALOG_SRC.split('\n').filter(l=>l.trim()&&l[0]!=='#').map(l=>{
   const p=l.split('|'); const n=p.length;
   const dt=n>=14?p[12]:p[11], nt=n>=14?p[13]:p[12];
-  const e={id:'c:'+norm(p[0]),title:p[0],wiki:p[0],key:norm(p[0]),k:p[1],y:parseInt(p[2],10),y2:p[3]?parseInt(p[3],10):null,fl:(p[4]||'').replace(/[^adP]/g,''),
+  const e={id:'c:'+norm(p[0]),title:p[0],wiki:p[0],key:norm(p[0]),k:p[1],y:parseInt(p[2],10),y2:p[3]?parseInt(p[3],10):null,fl:(p[4]||'').replace(/[^adPL]/g,''),
     reg:p[5],cat:p[6],civ:p[7],place:p[8],people:p[9]?p[9].split(';').map(s=>s.trim()).filter(Boolean):[],md:p[10]||'',dt:dt||'',nt:nt||'',src:'cat'};
   e.era=eraOf(e.y,e.fl); return e;
 });
@@ -1311,7 +1422,7 @@ function buildReel(c,i){
   let small=ds||(c.y!=null?century(c.y):'');
   if(bigTxt&&small.indexOf(bigTxt)===0)small=small.slice(bigTxt.length).replace(/^[;:,.\s–-]+/,'');
   const tags=[era,c.civ||(c.place&&c.place.split(',')[0]),CAT[c.cat]||c.tag].filter(Boolean).map(t=>h('span',{class:'tag',text:t}));
-  const bg=h('div',{class:'bg'},h('div',{class:'big','aria-hidden':'true',text:bigTxt.replace(/^c\. /,'')}));
+  const bg=h('div',{class:'bg'},h('div',{class:'big','aria-hidden':'true',text:yearBg(c)}));
   if(im&&im.s){
     img=h('img',{alt:'Imagen de Wikimedia Commons asociada a «'+disp(c)+'»',decoding:'async',loading:i<2?'eager':'lazy',referrerpolicy:'no-referrer'});
     img.addEventListener('load',()=>img.classList.add('ok'));
@@ -1531,16 +1642,25 @@ async function shareCard(c){
   sheet([h('h3',{text:'Copiar manualmente'}),h('p',{class:'s',text:'Tu navegador no permite copiar automáticamente desde esta página. Selecciona y copia el texto:'}),
     h('input',{type:'text',value:full,readonly:'readonly','data-focus':'1',onfocus(e){e.target.select();}}),h('div',{class:'act'},h('button',{class:'btn sec',type:'button',onclick:closeTop},'Cerrar'))]);
 }
+const QDM={
+  acad:['Al menos un enlace citado por el artículo apunta a una universidad, museo, organismo público o editorial académica.','Dominio de los enlaces externos citados por Wikipedia (y referencias verificadas del catálogo).'],
+  prim:['Hay enlaces a archivos o bibliotecas, que pueden contener documentos originales.','Dominio de los enlaces externos citados por Wikipedia.'],
+  ref:['Solo se identifican obras de referencia o divulgación (enciclopedias, medios).','Dominio de los enlaces externos citados por Wikipedia.'],
+  unk:['Hay enlaces externos, pero su dominio no se reconoce como institucional, archivo ni obra de referencia.','Dominio de los enlaces externos citados por Wikipedia.'],
+  lim:['El artículo no cita enlaces externos que la app pueda clasificar.','Enlaces externos del artículo cargado.'],
+  na:['Aún no se ha cargado el artículo, así que no hay enlaces que clasificar. Abre la ficha para evaluarlo.','—']
+};
 function showQuality(c){
-  const q=qualityOf(c);
-  const defs=[['bien','Contenido curado, fecha concreta y artículo extenso: hay abundante documentación accesible. No equivale a que todo sea indiscutible.'],
-    ['suf','Hay documentación utilizable (artículo extenso o curado con fecha concreta), pero con fecha aproximada o sin revisión editorial completa.'],
-    ['dis','Los especialistas discrepan sobre la fecha, las cifras o los hechos; se explica en la nota del acontecimiento.'],
-    ['lim','Artículo breve, contenido descubierto sin verificar o sin fecha: conviene contrastar con otras fuentes.']];
-  sheet([h('h3',{text:QL[q]}),h('ul',{class:'s qwhy'},qualityWhy(c).map(t=>h('li',{text:t}))),
-    h('h4',{text:'Qué significa cada categoría'}),
-    h('dl',{class:'qdef'},[].concat(...defs.map(([k,t])=>[h('dt',{},h('span',{class:'q','data-q':k},QL[k])),h('dd',{text:t})]))),
-    h('p',{class:'s',text:'Es una clasificación editorial con criterios explícitos, no una puntuación científica. No mide el contraste entre fuentes independientes ni el consenso historiográfico; para eso, consulta la bibliografía de la ficha.'}),
+  const q=qualityOf(c), dq=docQuality(c,c.ext||null), m=QMEAN[q], dm=QDM[dq.k];
+  const lab=(t,v)=>h('p',{class:'s'},h('strong',{text:t+': '}),v);
+  sheet([
+    h('h4',{text:'Fiabilidad histórica'}),h('span',{class:'q','data-q':q,text:QL[q]}),
+    lab('Qué significa',m[0]),lab('En qué se basa',m[1]),h('ul',{class:'s qwhy'},qualityWhy(c).map(t=>h('li',{text:t}))),lab('Limitaciones',m[2]),lab('Qué falta para evaluarlo mejor',m[3]),
+    h('h4',{text:'Calidad de las fuentes disponibles'}),h('span',{class:'q','data-q':dq.k,text:QD[dq.k]}),
+    lab('Qué significa',dm[0]),lab('En qué se basa',dm[1]),
+    lab('Limitaciones','Se clasifica solo por el dominio del enlace: la app no ha leído el documento ni sabe si es una fuente primaria o secundaria, ni quién es el autor ni el año.'),
+    lab('Qué falta para evaluarlo mejor','Autor o institución, título, año y tipo de cada obra, verificados uno a uno.'),
+    h('p',{class:'s',text:'Los dos indicadores son independientes: una documentación excelente no implica consenso, ni al revés. No son puntuaciones científicas.'}),
     h('div',{class:'act'},h('button',{class:'btn',type:'button','data-focus':'1',onclick:closeTop},'Entendido'))]);
 }
 function openCollectionPicker(c){
@@ -1622,7 +1742,7 @@ async function openFicha(c){
   const imgCredit=h('div',{class:'cc'});
   if(c.im){imgCredit.append('Imagen: ',c.im.f?h('a',{href:fileUrl(c.im.f),target:'_blank',rel:'noopener noreferrer'},'Wikimedia Commons'):'Wikimedia',c.im.a?' · '+c.im.a:'',c.im.l?' · '+c.im.l:'');}
   const warn=h('div');
-  if(c.nt)warn.append(h('div',{class:'warn',text:'⚑ Nota historiográfica: '+c.nt}));
+  if(c.nt)warn.append(h('div',{class:'warn',text:'⚑ Nota editorial de HISTORIA REELS: '+c.nt}));
   const jn=julNote(c); if(jn)warn.append(h('div',{class:'warn',text:'📅 '+jn}));
   if(c.im&&c.im.note)warn.append(h('div',{class:'warn',text:'🖼 '+c.im.note}));
   const bLike=h('button',{class:'chip',type:'button','aria-pressed':String(S.likes.includes(c.id)),onclick(){toggleLike(c);}},'♥ Me gusta');
@@ -1634,11 +1754,15 @@ async function openFicha(c){
     h('button',{class:'chip',type:'button',onclick(){openRelated(c);}},'Relacionados'));
   const dBig=yearBig(c), dSm=dateSmall(c);
   const secs=h('div',{id:'secs'},h('div',{class:'sys',style:'height:auto;padding:30px 0'},h('div',{class:'spin'}),h('p',{text:'Cargando el artículo completo…'})));
+  const dq0=docQuality(c,c.ext||null);
+  const dqBtn=h('button',{class:'q','data-q':dq0.k,type:'button','aria-label':'Calidad de las fuentes: '+QD[dq0.k]+'. Qué significa',onclick(){showQuality(c);}},QD[dq0.k]);
+  c.dqBtn=dqBtn;
+  const prov=h('p',{class:'cc',text:'Procedencia: '+(isCurated(c)?'datos, fecha y clasificación del catálogo editorial de HISTORIA REELS; ':'contenido descubierto automáticamente, sin revisión editorial; ')+'texto narrativo de Wikipedia en español (enciclopedia colaborativa, no fuente primaria).'});
   const pills=h('div',{style:'margin:4px 0 8px'});
   [c.era&&ERA[c.era],c.y!=null&&century(c.y),c.civ,CAT[c.cat]||c.tag,REG[c.reg]&&c.reg!=='GL'?REG[c.reg]:null].filter(Boolean).forEach(t=>pills.append(h('span',{class:'pill',text:t})));
   body.append(hero,imgCredit,h('h1',{class:'fh',text:disp(c)}),
     dBig||dSm?h('p',{class:'fd'},(dSm&&dBig&&dSm.indexOf(dBig.replace(/^c\. /,''))>=0)?dSm:dBig,(dSm&&dBig&&dSm.indexOf(dBig.replace(/^c\. /,''))<0)?' · '+dSm:''):null, pills,
-    h('button',{class:'q','data-q':q,type:'button',onclick(){showQuality(c);}},QL[q]),warn,acts,secs,
+    h('div',{class:'chips',style:'margin:2px 0 8px'},h('button',{class:'q','data-q':q,type:'button','aria-label':'Fiabilidad histórica: '+QL[q]+'. Qué significa',onclick(){showQuality(c);}},QL[q]),dqBtn),prov,warn,acts,secs,
     h('div',{class:'fbar'},h('button',{class:'btn',type:'button',style:'flex:1',onclick:closeTop},'← Volver al reel')));
   fullOv(disp(c),body,h('button',{class:'ib',type:'button','aria-label':'Compartir',onclick(){shareCard(c);}},ic('share')),()=>{ac.abort();delete fichaBtns[c.id];});
   // datos de imagen (autor, licencia, fecha) desde Commons
@@ -1678,7 +1802,7 @@ function renderBlocks(box,c,bio,fb,art,errA,ac){
   if(c.otd&&c.x)iNodes.push(h('p',{},h('strong',{text:'Efeméride: '}),c.x));
   if(art)iNodes.push(...paraNodes(introLines,1500));else if(introTxt)iNodes.push(h('p',{text:clipTxt(cleanExtract(introTxt),1500)}));
   if(iNodes.length)L.push(sec('Introducción',iNodes));
-  const fbBlock=(label,txt)=>[h('p',{text:txt}),h('div',{class:'cc',text:'Resumen de respaldo redactado para esta app a partir de fuentes de consenso; contrástalo con el artículo.'})];
+  const fbBlock=(label,txt)=>[h('p',{text:txt}),h('div',{class:'cc',text:'Resumen editorial de HISTORIA REELS. No es la transcripción de una fuente académica: contrástalo con el artículo y la bibliografía.'})];
   const take=(k,max)=>{if(!asg[k])return null;const per=Math.floor(max/asg[k].length)+100,nodes=[];
     asg[k].forEach(x=>{if(asg[k].length>1)nodes.push(h('p',{},h('strong',{text:x.h})));nodes.push(...paraNodes(x.lines,per));});return nodes;};
   const add=(title,k,max,fbTxt)=>{let n=take(k,max);if(!n&&fbTxt&&fb)n=fbBlock(title,fbTxt);if(n&&n.length)L.push(sec(title,n));};
@@ -1718,19 +1842,26 @@ function renderBlocks(box,c,bio,fb,art,errA,ac){
     if(links.length)n.push(h('div',{class:'chips'},links));
     L.push(sec('Localización',n));
   }
-  // Fuentes y bibliografía
-  const src=[h('li',{},h('a',{href:url,target:'_blank',rel:'noopener noreferrer'},'Wikipedia (es): '+(c.wiki||c.title)),h('br'),h('small',{text:'Texto bajo licencia CC BY-SA 4.0. Historial de autores en la página del artículo.'}))];
-  if(c.im&&c.im.f)src.push(h('li',{},h('a',{href:fileUrl(c.im.f),target:'_blank',rel:'noopener noreferrer'},'Imagen en Wikimedia Commons'),h('br'),h('small',{text:'Autoría y licencia en la ficha del archivo.'})));
-  if(fb&&fb.refs)fb.refs.forEach(r=>src.push(h('li',{},h('a',{href:r[1],target:'_blank',rel:'noopener noreferrer'},r[0]))));
+  // Fuentes y documentación
   const ex=art&&art.page.extlinks?art.page.extlinks.map(x=>x.url).filter(u=>/^https?:/.test(u)&&!/wikipedia\.org|wikimedia\.org|wikidata\.org|mediawiki\.org/.test(u)):[];
-  const seenH=new Set(),exl=[];ex.forEach(u=>{try{const hh=new URL(u).hostname;if(!seenH.has(hh)&&exl.length<8){seenH.add(hh);exl.push(u);}}catch(e){}});
-  exl.forEach(u=>{let hh='';try{hh=new URL(u).hostname.replace(/^www\./,'');}catch(e){}src.push(h('li',{},h('a',{href:u,target:'_blank',rel:'noopener noreferrer'},hh),h('br'),h('small',{text:'Enlace citado en las referencias del artículo.'})));});
-  const qn=encodeURIComponent(disp(c));
-  src.push(h('li',{},h('small',{text:'Búsquedas (no son referencias verificadas): '}),h('a',{href:'https://www.britannica.com/search?query='+qn,target:'_blank',rel:'noopener noreferrer'},'Encyclopaedia Britannica'),' · ',h('a',{href:'https://scholar.google.com/scholar?q='+qn,target:'_blank',rel:'noopener noreferrer'},'Google Académico')));
+  c.ext=art?ex.slice(0,80):c.ext;
+  const dq=docQuality(c,art?c.ext:null);
+  c.dq=dq.k; if(c.dqBtn){c.dqBtn.setAttribute('data-q',dq.k);c.dqBtn.textContent=QD[dq.k];c.dqBtn.setAttribute('aria-label','Calidad de las fuentes: '+QD[dq.k]+'. Qué significa');}
+  const lk=(u,t)=>h('a',{href:u,target:'_blank',rel:'noopener noreferrer'},t);
+  const prov=[h('li',{},lk(url,'Texto de Wikipedia (es): '+(c.wiki||c.title)),h('br'),h('small',{text:art?'Enciclopedia colaborativa (CC BY-SA 4.0). Punto de partida; no es una fuente primaria ni académica.':'No se pudo cargar el artículo completo; se muestra solo el resumen guardado.'}))];
+  if(isCurated(c))prov.push(h('li',{},h('b',{text:'Resumen editorial de HISTORIA REELS'}),h('br'),h('small',{text:'Fecha, región, categoría, nota historiográfica'+(fb?' y textos de respaldo':'')+' del catálogo de la app. No es la transcripción de una fuente académica.'})));
+  else prov.push(h('li',{},h('b',{text:'Contenido descubierto automáticamente'}),h('br'),h('small',{text:'Hallado en Wikipedia o Wikidata; no forma parte del catálogo editorial ni se ha revisado.'})));
+  if(c.im&&c.im.f)prov.push(h('li',{},lk(fileUrl(c.im.f),'Imagen en Wikimedia Commons'),h('br'),h('small',{text:'Autoría y licencia en la ficha del archivo. Puede ser una representación posterior al hecho, no un documento de la época.'})));
+  const refs=dq.items.map(it=>h('li',{},lk(it.u,it.title||it.n),h('br'),h('small',{text:[it.t==='unk'?'No verificada':DCLS[it.t],(it.title&&it.n!==it.title)?it.n:'',it.cat?'Referencia incluida en el catálogo editorial':'Citada en el artículo de Wikipedia','Primaria o secundaria: no determinada','Autor, título y año: no extraídos'].filter(Boolean).join(' · ')})));
+  const blk=[h('h4',{text:'Procedencia del contenido'}),h('ul',{class:'srcs'},prov),
+    h('h4',{text:'Referencias identificadas'}),
+    refs.length?h('ul',{class:'srcs'},refs):h('p',{class:'cc',text:art?'El artículo no cita enlaces externos clasificables.':'Sin artículo cargado no se pueden identificar referencias.'}),
+    h('p',{class:'cc',text:(dq.items.some(x=>x.t==='prim')?'Los archivos y bibliotecas pueden contener documentos originales, pero la app no ha comprobado cuáles. ':'Documentos históricos originales: ninguno identificado automáticamente. ')+'Los enlaces se clasifican solo por su dominio; la app no ha verificado su contenido.'})];
   const bib=art&&art.secs.find(s=>/bibliograf/i.test(s.h));
-  const blk=[h('ul',{class:'srcs'},src)];
-  if(bib&&bib.lines.length)blk.push(h('h4',{text:'Bibliografía citada en Wikipedia'}),h('ul',{class:'srcs'},bib.lines.filter(x=>x.charAt(0)!=='§').slice(0,8).map(x=>h('li',{text:clipTxt(x,260)}))));
-  L.push(sec('Fuentes y bibliografía',blk));
+  if(bib&&bib.lines.length)blk.push(h('h4',{text:'Bibliografía citada en Wikipedia (secundaria; no verificada por la app)'}),h('ul',{class:'srcs'},bib.lines.filter(x=>x.charAt(0)!=='§').slice(0,8).map(x=>h('li',{text:clipTxt(x,260)}))));
+  const qn=encodeURIComponent(disp(c));
+  blk.push(h('p',{class:'cc'},'Búsquedas externas (no son referencias verificadas): ',lk('https://www.britannica.com/search?query='+qn,'Encyclopaedia Britannica'),' · ',lk('https://scholar.google.com/scholar?q='+qn,'Google Académico')));
+  L.push(sec('Fuentes y documentación',blk));
   L.forEach(n=>box.append(n));
 }
 
@@ -1840,9 +1971,17 @@ function openSearch(prefill){
 }
 
 /* ---------- Cronología e historia simultánea ---------- */
-const SPANS=[20,50,100,250,500,1000,2500,5000,12000];
-const slideToYear=v=>{v=+v/1000;if(v<.2)return Math.round(-10000+v/.2*9000);if(v<.4)return Math.round(-1000+(v-.2)/.2*1000);if(v<.7)return Math.round((v-.4)/.3*1500);return Math.round(1500+(v-.7)/.3*526);};
-const yearToSlide=y=>{let v;if(y<-1000)v=Math.max(0,(y+10000)/9000)*.2;else if(y<0)v=.2+(y+1000)/1000*.2;else if(y<1500)v=.4+y/1500*.3;else v=.7+Math.min(1,(y-1500)/526)*.3;return Math.round(v*1000);};
+/* Escala temporal progresiva: cada tramo tiene su propio deslizador y sus propios tamaños de ventana */
+const TR=[
+  {t:'Evolución humana',lo:-7000000,hi:-100000,sp:[50000,100000,250000,500000,1000000,2500000,7000000]},
+  {t:'Paleolítico y Neolítico',lo:-100000,hi:-3000,sp:[500,1000,2500,5000,10000,25000,100000]},
+  {t:'Metales y Antigüedad',lo:-3000,hi:476,sp:[20,50,100,250,500,1000,3500]},
+  {t:'Edad Media',lo:476,hi:1492,sp:[10,25,50,100,250,500,1000]},
+  {t:'Edad Moderna',lo:1492,hi:1789,sp:[5,10,25,50,100,300]},
+  {t:'Contemporánea',lo:1789,hi:2026,sp:[1,2,5,10,25,50,100,240]}];
+const trOf=y=>{for(let i=0;i<TR.length;i++)if(y<TR[i].hi)return i;return TR.length-1;};
+const spanTxt=s=>s>=1e6?(s/1e6).toLocaleString('es')+' millones de años':grp(s)+(s===1?' año':' años');
+const TLS={regs:new Set(),cats:new Set()};
 function tlItems(){
   const seen=new Set(),arr=[];
   const add=(e,cur)=>{if(e.y==null||!isFinite(e.y))return;const k=norm(e.title||e.wiki);if(seen.has(k))return;seen.add(k);arr.push({title:e.title||e.wiki,y:e.y,y2:e.y2,fl:e.fl||'',reg:e.reg||'GL',cat:e.cat,civ:e.civ,cur});};
@@ -1850,51 +1989,81 @@ function tlItems(){
   if(S.prefs.dyn)WD.pool.forEach(e=>{if(e.y!=null)add(e,false);});
   return arr.sort((a,b)=>a.y-b.y);
 }
+const NOREG='El catálogo todavía no contiene acontecimientos representativos de esta región y periodo.';
 function openTimeline(o){
   o=o||{};
-  const st={c:o.center!=null?o.center:1500,si:o.span?Math.max(0,SPANS.findIndex(s=>s>=o.span)):4,mode:o.mode||'time',regs:new Set(),cats:new Set()};
-  if(st.si<0)st.si=4;
-  const items=tlItems(), list=h('div',{class:'tll'}), lab=h('p',{class:'s tlab',role:'status','aria-live':'polite'});
-  const slider=h('input',{type:'range',min:'0',max:'1000',value:String(yearToSlide(st.c)),'aria-label':'Desplazarse por el tiempo'});
-  const yin=h('input',{type:'number',inputmode:'numeric',placeholder:'Año (negativo = a. C.)','aria-label':'Ir a un año; los años antes de Cristo se escriben en negativo',style:'flex:1;min-width:0'});
-  const rangeTxt=()=>{const s=SPANS[st.si],a=Math.round(st.c-s/2),b=Math.round(st.c+s/2);return[a,b];};
+  const c0=o.center!=null?o.center:1500, tr0=trOf(c0);
+  const st={tr:tr0,c:c0,si:0,mode:o.mode||'time',cmp:false};
+  const sp0=TR[tr0].sp; st.si=o.span?Math.max(0,sp0.findIndex(s=>s>=o.span)):Math.min(3,sp0.length-1); if(st.si<0)st.si=sp0.length-1;
+  const items=tlItems(), list=h('div',{class:'tll'}), lab=h('p',{class:'s tlab',role:'status','aria-live':'polite'}), msg=h('p',{class:'cc',role:'status','aria-live':'polite'});
+  const T=()=>TR[st.tr];
+  const y2s=v=>{const t=T();return Math.round((v-t.lo)/(t.hi-t.lo)*1000);};
+  const s2y=v=>{const t=T(),r=t.lo+(t.hi-t.lo)*(+v)/1000,q=t.hi-t.lo>1e6?1000:t.hi-t.lo>1e4?10:1;return Math.round(r/q)*q;};
+  const slider=h('input',{type:'range',min:'0',max:'1000',value:String(Math.max(0,Math.min(1000,y2s(st.c)))),'aria-label':'Desplazarse por el tramo «'+T().t+'»'});
+  const num=h('input',{type:'text',inputmode:'decimal',placeholder:'Número','aria-label':'Fecha a la que ir',style:'flex:1;min-width:0'});
+  const unit=h('select',{'aria-label':'Unidad de la fecha',style:'flex:2;min-width:0'},[['dc','año d. C.'],['ac','año a. C.'],['bp','años antes del presente'],['ka','miles de años antes del presente'],['ma','millones de años antes del presente']].map(([k,t])=>h('option',{value:k,text:t})));
   function rowOf(it){
-    const ap=it.fl.match(/[ad]/)?'c. ':'';
     return h('button',{class:'row tlr',type:'button',onclick:()=>goEntry(it.title,'Cronología: '+it.title)},
-      h('b',{class:'ty',text:ap+fy(it.y)}),h('div',{class:'grow'},h('span',{text:disp({title:it.title})}),h('small',{text:[REG[it.reg],CAT[it.cat]||''].filter(Boolean).join(' · ')})),it.cur?null:badge('Sin verificar','dc'));
+      h('b',{class:'ty',text:withAp(isApprox(it),fy(it.y))}),h('div',{class:'grow'},h('span',{text:disp({title:it.title})}),h('small',{text:[REG[it.reg],CAT[it.cat]||''].filter(Boolean).join(' · ')})),it.cur?null:badge('Sin verificar','dc'));
   }
+  const win=()=>{const s=T().sp[st.si];return[st.c-s/2,st.c+s/2,s];};
   function render(){
-    const [a,b]=rangeTxt(); const sel=items.filter(it=>it.y>=a&&it.y<=b&&(!st.regs.size||st.regs.has(it.reg))&&(!st.cats.size||st.cats.has(it.cat)));
-    lab.textContent='Ventana: '+fy(a)+' – '+fy(b)+' ('+SPANS[st.si].toLocaleString('es')+' años) · '+sel.length+' elementos';
-    list.textContent='';
+    const [a,b,s]=win(); const sel=items.filter(it=>it.y>=a&&it.y<=b&&(!TLS.regs.size||TLS.regs.has(it.reg))&&(!TLS.cats.size||TLS.cats.has(it.cat)));
+    lab.textContent='Tramo: '+T().t+' · Ventana: '+fy(Math.round(a))+' – '+fy(Math.round(b))+' ('+spanTxt(s)+') · '+sel.length+' elementos'+(a<-10000?'. Antes de hace unos 12 000 años todas las fechas son aproximadas.':'');
+    list.textContent=''; list.classList.toggle('cmp',st.mode==='sim'&&st.cmp);
     if(st.mode==='time'){
       sel.slice(0,120).forEach(it=>list.append(rowOf(it)));
       if(sel.length>120)list.append(h('p',{class:'s',text:'Se muestran 120 de '+sel.length+'. Reduce la ventana o añade filtros.'}));
+      if(!sel.length)list.append(h('p',{class:'s',text:'El catálogo todavía no contiene acontecimientos representativos de este periodo con estos filtros. Esto no significa que no ocurriera nada relevante.'}));
     }else{
+      let withE=0,tot=0;
       Object.entries(REG).forEach(([k,t])=>{
-        if(st.regs.size&&!st.regs.has(k))return;
+        if(TLS.regs.size&&!TLS.regs.has(k))return;
         const r=sel.filter(it=>it.reg===k); if(k==='GL'&&!r.length)return;
-        list.append(h('h4',{text:t+' ('+r.length+')'}));
-        if(r.length)r.slice(0,25).forEach(it=>list.append(rowOf(it)));
-        else list.append(h('p',{class:'s',text:'Sin entradas del catálogo en este periodo. No implica que no ocurriera nada: el catálogo no es exhaustivo.'}));
+        tot++; if(r.length)withE++;
+        const box=h('div',{class:'rg'},h('h4',{text:t+' ('+r.length+')'}));
+        if(r.length)r.slice(0,25).forEach(it=>box.append(rowOf(it)));
+        else box.append(h('p',{class:'s',text:NOREG+' No significa que no ocurriera nada relevante.'}));
+        list.append(box);
       });
+      list.prepend(h('p',{class:'s',text:'Regiones con entradas en la ventana: '+withE+' de '+tot+'. El catálogo no es exhaustivo.'}));
     }
-    if(!sel.length&&st.mode==='time')list.append(h('p',{class:'s',text:'No hay entradas en esta ventana con estos filtros. El catálogo no es exhaustivo.'}));
   }
-  const chips=(items2,set)=>h('div',{class:'chips'},items2.map(([k,t])=>h('button',{class:'chip',type:'button','aria-pressed':'false',onclick(e){if(set.has(k))set.delete(k);else set.add(k);e.currentTarget.setAttribute('aria-pressed',String(set.has(k)));render();}},t)));
-  const modeBtns=[['time','Por fecha'],['sim','Simultáneo por región']].map(([k,t])=>h('button',{class:'chip',type:'button','aria-pressed':String(st.mode===k),onclick(e){st.mode=k;modeBtns.forEach(b=>b.setAttribute('aria-pressed','false'));e.currentTarget.setAttribute('aria-pressed','true');render();}},t));
-  slider.addEventListener('input',()=>{st.c=slideToYear(slider.value);render();});
-  const go=()=>{const v=parseInt(yin.value,10);if(isFinite(v)){st.c=Math.max(-10000,Math.min(2026,v));slider.value=String(yearToSlide(st.c));render();}};
-  yin.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}});
+  const sync=()=>{slider.value=String(Math.max(0,Math.min(1000,y2s(st.c))));slider.setAttribute('aria-label','Desplazarse por el tramo «'+T().t+'»');trBtns.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===st.tr)));};
+  const trBtns=TR.map((t,i)=>h('button',{class:'chip',type:'button','aria-pressed':String(i===st.tr),onclick(){
+    if(i===st.tr)return; st.tr=i; if(st.c<t.lo||st.c>=t.hi)st.c=Math.round((t.lo+t.hi)/2); st.si=Math.min(st.si,t.sp.length-1,3); msg.textContent=''; sync(); render();}},t.t));
+  const chips=(items2,set)=>h('div',{class:'chips'},items2.map(([k,t])=>h('button',{class:'chip',type:'button','aria-pressed':String(set.has(k)),onclick(e){if(set.has(k))set.delete(k);else set.add(k);e.currentTarget.setAttribute('aria-pressed',String(set.has(k)));render();}},t)));
+  const modeBtns=[['time','Por fecha'],['sim','Simultáneo por región']].map(([k,t])=>h('button',{class:'chip',type:'button','aria-pressed':String(st.mode===k),onclick(e){st.mode=k;modeBtns.forEach(b=>b.setAttribute('aria-pressed','false'));e.currentTarget.setAttribute('aria-pressed','true');cmpBtn.hidden=k!=='sim';render();}},t));
+  const cmpBtn=h('button',{class:'chip',type:'button','aria-pressed':'false',hidden:st.mode!=='sim','aria-label':'Comparar regiones en dos columnas',onclick(e){st.cmp=!st.cmp;e.currentTarget.setAttribute('aria-pressed',String(st.cmp));render();}},'Comparar en columnas');
+  slider.addEventListener('input',()=>{st.c=s2y(slider.value);msg.textContent='';render();});
+  const go=()=>{
+    const v=parseFloat(String(num.value).replace(/\s/g,'').replace(',','.')), u=unit.value;
+    if(!isFinite(v)||v<0){msg.textContent='Introduce un número positivo y elige la unidad.';return;}
+    let y;
+    if(u==='dc'){if(v===0){msg.textContent='No existe el año 0: tras el 1 a. C. viene el 1 d. C.';return;}if(v>2026){msg.textContent='El año máximo es 2026.';return;}y=v;}
+    else if(u==='ac'){if(v===0){msg.textContent='No existe el año 0.';return;}y=-v;}
+    else if(u==='bp')y=-v; else if(u==='ka')y=-v*1000; else y=-v*1e6;
+    y=Math.round(y);
+    let note='';
+    if(y<TR[0].lo){y=TR[0].lo;note=' (límite de la escala: unos 7 millones de años)';}
+    st.tr=trOf(y); st.c=y; st.si=Math.min(st.si,T().sp.length-1);
+    msg.textContent='Fecha interpretada: '+withAp(y<=-10000,fy(y))+note+(y<=-10000?'. Para esta antigüedad la fecha es siempre aproximada; no se muestra más precisión de la que permite la evidencia.':'')+(u==='bp'||u==='ka'||u==='ma'?' (se toma «antes del presente» como años antes de hoy, sin corregir el desfase de 1950).':'');
+    sync(); render();
+  };
+  num.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}});
+  const hasF=()=>TLS.regs.size||TLS.cats.size;
   const body=h('div',{class:'ovb'},
-    h('p',{class:'s',text:'Explora qué ocurría en cada periodo. Usa el deslizador, escribe un año o cambia el tamaño de la ventana. Incluye el catálogo editorial y, si está activado, elementos descubiertos sin verificar.'}),
-    h('div',{class:'chips'},modeBtns),
+    h('p',{class:'s',text:'Recorre toda la historia, desde la evolución humana hasta hoy. Cada tramo tiene su propia escala. Incluye el catálogo editorial y, si está activado, elementos descubiertos sin verificar.'}),
+    h('div',{class:'chips'},modeBtns,cmpBtn),
+    h('div',{class:'chips'},trBtns),
     slider,
-    h('div',{class:'row'},yin,h('button',{class:'btn',type:'button',onclick:go},'Ir'),
+    h('div',{class:'row'},num,unit),
+    h('div',{class:'row'},h('button',{class:'btn',type:'button',onclick:go},'Ir a esa fecha'),
       h('button',{class:'ib',type:'button','aria-label':'Reducir la ventana de tiempo',onclick(){if(st.si>0){st.si--;render();}}},'−'),
-      h('button',{class:'ib',type:'button','aria-label':'Ampliar la ventana de tiempo',onclick(){if(st.si<SPANS.length-1){st.si++;render();}}},'+')),
-    lab,
-    h('details',{class:'fdet'},h('summary',{text:'Filtrar por región y categoría'}),h('h4',{text:'Región'}),chips(Object.entries(REG),st.regs),h('h4',{text:'Categoría'}),chips(Object.entries(CAT),st.cats)),
+      h('button',{class:'ib',type:'button','aria-label':'Ampliar la ventana de tiempo',onclick(){if(st.si<T().sp.length-1){st.si++;render();}}},'+')),
+    msg,lab,
+    h('details',{class:'fdet',open:hasF()?'open':null},h('summary',{text:'Filtrar por región y categoría'}),h('h4',{text:'Región'}),chips(Object.entries(REG),TLS.regs),h('h4',{text:'Categoría'}),chips(Object.entries(CAT),TLS.cats),
+      h('button',{class:'btn sec',type:'button',onclick(){TLS.regs.clear();TLS.cats.clear();body.querySelectorAll('.fdet .chip').forEach(b=>b.setAttribute('aria-pressed','false'));render();}},'Quitar filtros')),
     list);
   render(); fullOv('Cronología',body);
 }
