@@ -953,7 +953,7 @@ function pickBalanced(cands,n,recent){
     const cr=cnt(x=>x.reg),ce=cnt(x=>x.era),cc=cnt(x=>x.cat);
     let best=null,bs=-1;
     for(const e of pool){
-      const w=(REGW[e.reg]||1)/((1+(cr[e.reg]||0))*(1+(ce[e.era]||0))*(1+.5*(cc[e.cat]||0)));
+      const w=(REGW[e.reg]||1)/((e.reg==='GL'?1:1+(cr[e.reg]||0))*(e.era?1+(ce[e.era]||0):1)*(1+.5*(cc[e.cat]||0)));
       const s=w*(.4+Math.random());
       if(s>bs){bs=s;best=e;}
     }
@@ -997,6 +997,38 @@ const WC=[
   ['Expediciones científicas','ex','e','GL',''],['Expediciones','ex','e','GL',''],
   ['Historia de la indumentaria','cu','o','GL',''],['Historia de la educación','cu','o','GL',''],['Historia económica','cu','o','GL','']
 ];
+
+/* Fuente 3 (sin fin): paseo aleatorio por el árbol de subcategorías de las categorías verificadas.
+   Las subcategorías no se han verificado una a una: solo se muestran como tarjetas sin fecha, región global y sin época. */
+const JUNK_CAT=/Wikipedia|Wikiproyecto|Plantilla|Anexo|Lista|Páginas|Mantenimiento|Artículos|Categoría:Categorías|desambiguaci/i;
+const rpick=a=>a[Math.floor(Math.random()*a.length)];
+async function catMembers(name,type){
+  const j=await apiWP({action:'query',list:'categorymembers',cmtitle:'Categoría:'+name,cmtype:type,cmnamespace:type==='subcat'?14:0,cmlimit:200});
+  return ((j&&j.query&&j.query.categorymembers)||[]).map(m=>m.title).filter(t=>t&&!JUNK_CAT.test(t));
+}
+async function treeFetch(){
+  const root=rpick(WC); let name=root[0], depth=1+Math.floor(Math.random()*3), prev=null;
+  for(let i=0;i<depth;i++){
+    const subs=(await catMembers(name,'subcat')).map(t=>t.replace(/^Categoría:/,''));
+    if(!subs.length)break;
+    prev=name; name=rpick(subs);
+  }
+  let pages=await catMembers(name,'page');
+  if(pages.length<4&&prev){name=prev;pages=await catMembers(name,'page');}
+  if(pages.length<2)return [];
+  pages.sort(()=>Math.random()-.5);
+  const deep=name!==root[0];
+  return pages.slice(0,14).map(t=>({q:'wc:'+norm(t),title:t,y:null,cat:root[1],k:deep?'o':root[2],reg:deep?'GL':root[3],era:deep?'':root[4],wc:name}));
+}
+/* Fuente 4: artículos parecidos a los que el usuario ha marcado o visto (búsqueda «morelike» de Wikipedia). */
+async function relFetch(){
+  const ids=[].concat(S.likes,S.saves,S.hist.slice(0,15).map(x=>x.id)).filter(id=>S.cards[id]&&S.cards[id].title&&S.cards[id].wiki);
+  if(!ids.length)return [];
+  const c=S.cards[rpick(ids)];
+  const j=await apiWP({action:'query',list:'search',srsearch:'morelike:'+c.wiki,srnamespace:0,srlimit:12,srprop:''});
+  const ts=((j&&j.query&&j.query.search)||[]).map(m=>m.title).filter(t=>t&&!JUNK_CAT.test(t)&&norm(t)!==norm(c.title));
+  return ts.map(t=>({q:'wc:'+norm(t),title:t,y:null,cat:c.cat||'cu',k:'o',reg:'GL',era:'',wc:c.title,rel:1}));
+}
 function wdQuery(g,seed,lim){
   return 'SELECT ?item ?title ?date ?sl ?cont WHERE {\n'
    +' VALUES ?cls {'+g.cls.map(c=>'wd:'+c).join(' ')+'}\n'
@@ -1034,7 +1066,7 @@ async function wcFetch(c){
 }
 function wdCard(e){
   if(e.wc)return{id:'w:'+e.q,title:e.title,wiki:e.title,key:norm(e.title),k:e.k,y:null,y2:null,fl:'',q:'lim',reg:e.reg||'GL',cat:e.cat,civ:'',place:'',people:[],md:'',
-    dt:'Fecha: consulta el artículo',nt:'Artículo hallado automáticamente en la categoría «'+e.wc+'» de Wikipedia: no forma parte del catálogo curado y no se ha verificado su fecha. La época solo se indica cuando la categoría la implica.',
+    dt:'Fecha: consulta el artículo',nt:e.rel?'Artículo sugerido por la búsqueda de Wikipedia como parecido a «'+e.wc+'»: no forma parte del catálogo curado, no se ha verificado su fecha ni su relevancia histórica.':'Artículo hallado automáticamente en la categoría «'+e.wc+'» de Wikipedia: no forma parte del catálogo curado y no se ha verificado su fecha. La época solo se indica cuando la categoría la implica.',
     src:'wd',era:e.era||''};
   return{id:'w:'+e.q,title:e.title,wiki:e.title,key:norm(e.title),k:e.k,y:e.y,y2:null,fl:'a',reg:e.reg||'GL',cat:e.cat,civ:'',place:'',people:[],md:'',
     dt:'Hacia '+fy(e.y)+' (año según Wikidata; fecha aproximada)',
@@ -1044,18 +1076,22 @@ function wdCard(e){
 function wdMerge(arr){
   const have=new Set(WD.pool.map(e=>e.q));
   arr.forEach(e=>{if(!have.has(e.q)){have.add(e.q);WD.pool.push(e);}});
-  if(WD.pool.length>400)WD.pool=WD.pool.slice(-400);
+  if(WD.pool.length>600)WD.pool=WD.pool.slice(-600);
 }
 /* Lanza (si procede) una ronda de consultas en paralelo; nunca lanza error. */
 function wdRefresh(){
-  if(!S.prefs.dyn||WD.busy||WD.n>=6)return WD.busy||Promise.resolve();
+  if(!S.prefs.dyn||WD.busy)return WD.busy||Promise.resolve();
   if(navigator.onLine===false)return Promise.resolve();
+  if(Date.now()-WD.last<1200&&WD.n>0)return Promise.resolve();
   WD.n++;
-  const cats=WC.slice().sort(()=>Math.random()-.5).slice(0,5);
-  WD.busy=Promise.allSettled(WD_GROUPS.map(wdFetch).concat(cats.map(wcFetch))).then(rs=>{
+  /* Wikidata (SPARQL, pesado) solo en las 3 primeras rondas; después solo la API de Wikipedia, sin límite de rondas */
+  const sparql=WD.n<=3?WD_GROUPS.map(wdFetch):[];
+  const cats=WC.slice().sort(()=>Math.random()-.5).slice(0,WD.n<=3?5:3).map(wcFetch);
+  const walks=[treeFetch(),treeFetch(),treeFetch(),relFetch()];
+  WD.busy=Promise.allSettled(sparql.concat(cats,walks)).then(rs=>{
     let got=0;rs.forEach(r=>{if(r.status==='fulfilled'){wdMerge(r.value);got+=r.value.length;}});
     WD.ok=got>0; WD.last=Date.now();
-    if(got){S.wdpool=WD.pool.slice(-160);saveSoon('wdpool');}
+    if(got){S.wdpool=WD.pool.slice(-240);saveSoon('wdpool');}
   }).catch(()=>{WD.ok=false;}).finally(()=>{WD.busy=null;});
   return WD.busy;
 }
@@ -1203,7 +1239,7 @@ async function produce(n){
     if(S.prefs.dyn){
       if(F.mode==='explore'&&!WD.pool.length&&WD.busy)await Promise.race([WD.busy,sleep(2500)]);
       let wf=wdFresh(f,seen,F.keys);
-      if(wf.length<need*3)wdRefresh();
+      if(wf.length<need*3||Date.now()-WD.last>45000)wdRefresh();
       if(wf.length){
         const a=pickBalanced(fresh,Math.ceil(need/2)+1,F.recent), b=pickBalanced(wf,Math.floor(need/2)+2,F.recent).map(wdCard);
         pick=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(b[i])pick.push(b[i]);if(a[i])pick.push(a[i]);}
@@ -2064,6 +2100,7 @@ function capReport(){
     ['Contexto seguro (HTTPS/localhost)',window.isSecureContext?'Sí':'No'],
     ['Conexión',navigator.onLine===false?'Sin conexión':'En línea (según el navegador)'],
     ['Descubrimiento dinámico (Wikidata)',!S.prefs.dyn?'Desactivado en ajustes':(WD.ok===true?'Activo: '+WD.pool.length+' candidatos en esta sesión':(WD.ok===false?'No disponible ahora: se usa el catálogo curado':'Pendiente de la primera consulta'))],
+    ['Elementos únicos vistos',S.seen.length+' (se recuerdan los últimos 400)'],
     ['Almacenamiento local',LS.ok?'Disponible':'No disponible: se usa memoria temporal'],
     ['Compartir nativo',navigator.share?'Disponible':'No disponible: se copia el enlace'],
     ['Portapapeles',navigator.clipboard&&window.isSecureContext?'API moderna':'Alternativa heredada o copia manual'],
@@ -2158,7 +2195,7 @@ function init(){
   addEventListener('online',()=>toast('Conexión recuperada: se cargará contenido nuevo.'));
   addEventListener('offline',()=>toast('Sin conexión: puedes seguir con lo ya cargado.'));
   if(corrupt)setTimeout(()=>toast('Algunos datos locales estaban dañados y se han restablecido.'),600);
-  WD.pool=S.wdpool.filter(e=>e&&e.q&&e.title&&(isFinite(e.y)||e.wc)).slice(-160);
+  WD.pool=S.wdpool.filter(e=>e&&e.q&&e.title&&(isFinite(e.y)||e.wc)).slice(-240);
   wdRefresh();
   showHome(); requestAnimationFrame(tick);
 }
