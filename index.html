@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0a09">
+<meta name="color-scheme" content="dark">
+<title>HISTORIA REELS</title>
+<style>
+:root{
+  --bg:#0b0a09;--ink:#f4efe6;--ink2:#cfc7b8;--mut:#9d9586;--acc:#e8b86a;--acc2:#c9763d;--line:rgba(244,239,230,.16);
+  --glass:rgba(20,18,16,.62);--glass2:rgba(34,30,26,.86);
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#app{position:fixed;inset:0;height:100dvh}
+/* barra superior */
+#top{position:fixed;left:0;right:0;top:0;z-index:30;padding:calc(var(--st) + 8px) calc(var(--sr) + 12px) 0 calc(var(--sl) + 12px);pointer-events:none;background:linear-gradient(#000a,#0000)}
+#prog{height:3px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden;pointer-events:none}
+#prog i{display:block;height:100%;width:0;background:var(--ink);transform-origin:left}
+#bar{display:flex;align-items:center;gap:6px;margin-top:8px;pointer-events:auto}
+#modes{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;padding:3px}
+#modes::-webkit-scrollbar{display:none}
+#modes button{flex:1 1 auto;text-align:center;padding:7px 8px;border-radius:999px;font-size:13px;color:var(--ink2);white-space:nowrap;min-height:34px}
+#modes button[aria-pressed=true]{background:var(--ink);color:#16120d;font-weight:600}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;flex:0 0 auto}
+.ib .dot{position:absolute;top:6px;right:6px;min-width:15px;height:15px;border-radius:8px;background:var(--acc);color:#1a1208;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 3px}
+#sub{display:flex;gap:5px;margin-top:8px;pointer-events:auto;flex-wrap:wrap}
+#sub:empty{display:none}
+#tools{position:absolute;right:calc(var(--sr) + 12px);top:calc(var(--st) + 62px);display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+body.hassub .meta{top:calc(var(--st) + 134px)}
+body.hassub #tools{top:calc(var(--st) + 108px)}
+#sub button,.chip{padding:6px 11px;border-radius:999px;font-size:12.5px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);color:var(--ink2);min-height:32px}
+#sub button{padding:6px 9px;font-size:12px}
+#sub button[aria-pressed=true]{background:var(--acc);color:#1a1208;border-color:var(--acc);font-weight:600}
+#ctx{font-size:12px;color:var(--ink2);margin-top:6px;pointer-events:none;text-shadow:0 1px 6px #000;padding-right:58px;min-height:15px}
+/* feed */
+#feed{position:absolute;inset:0;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#feed::-webkit-scrollbar{display:none}
+.reel{position:relative;height:100dvh;width:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#14110d;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.bg{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 80% at 30% 20%,#3a2c1d,#14110d 70%)}
+.bg::before{content:"";position:absolute;inset:0;opacity:.35;background-image:repeating-linear-gradient(0deg,#ffffff08 0 1px,#0000 1px 3px),repeating-linear-gradient(90deg,#00000014 0 1px,#0000 1px 4px);mix-blend-mode:overlay}
+.bg .big{position:absolute;left:0;right:0;top:22%;text-align:center;font-family:var(--serif);font-size:min(34vw,200px);line-height:1;color:#ffffff0f;letter-spacing:-.02em;white-space:nowrap}
+.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s;transform:scale(1.02);will-change:transform}
+.bg img.ok{opacity:1}
+.reel.active .bg img.ok{animation:kb 22s ease-out forwards}
+.reel.active.kbalt .bg img.ok{animation-name:kb2}
+.reel.paused .bg img.ok{animation-play-state:paused}
+@keyframes kb{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-1.5%,-1%,0)}}
+@keyframes kb2{from{transform:scale(1.12) translate3d(-1%,1%,0)}to{transform:scale(1.02) translate3d(0,0,0)}}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.62) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 38%,rgba(0,0,0,.72) 68%,rgba(0,0,0,.94) 100%)}
+.meta{position:absolute;left:calc(var(--sl) + 16px);right:calc(var(--sr) + 76px);top:calc(var(--st) + 92px);display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.date{font-family:var(--serif);font-size:clamp(26px,7.5vw,40px);line-height:1.05;color:var(--acc);text-shadow:0 2px 14px #000}
+.date small{display:block;font-family:var(--sans);font-size:12px;font-weight:500;color:var(--ink2);margin-top:3px;letter-spacing:.02em}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.q{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink2);padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid var(--line);width:max-content;max-width:100%;pointer-events:auto}
+.q::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,#999)}
+.q[data-q=sol]{--c:#7fcf9a}.q[data-q=lim]{--c:#e8b86a}.q[data-q=apr]{--c:#e08a6a}
+.txt{position:absolute;left:calc(var(--sl) + 16px);right:calc(var(--sr) + 76px);bottom:calc(var(--sb) + 22px);display:flex;flex-direction:column;gap:10px}
+.txt h2{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(26px,7.4vw,38px);line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 2px 12px #000}
+.txt p{margin:0;font-size:15px;line-height:1.45;color:#ece6da;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 8px #000}
+.note{font-size:12px;line-height:1.35;color:var(--acc);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.more{align-self:flex-start;padding:11px 18px;border-radius:999px;background:var(--ink);color:#16120d;font-weight:600;font-size:14.5px;min-height:44px;box-shadow:0 6px 24px #0008}
+.credit{font-size:10.5px;color:var(--mut);margin-top:2px}
+.credit a{color:var(--mut)}
+.rail{position:absolute;right:calc(var(--sr) + 10px);bottom:calc(var(--sb) + 28px);display:flex;flex-direction:column;gap:16px;align-items:center}
+.rail button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--ink);text-shadow:0 1px 6px #000;min-width:48px;min-height:48px;justify-content:center}
+.rail .c{width:46px;height:46px;border-radius:50%;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;place-items:center;border:1px solid var(--line);transition:transform .15s}
+.rail button:active .c{transform:scale(.88)}
+.rail button[aria-pressed=true] .c{color:var(--acc);border-color:var(--acc)}
+.rail button[aria-pressed=true] svg{fill:currentColor}
+.heart{position:absolute;left:50%;top:44%;width:110px;height:110px;margin:-55px 0 0 -55px;pointer-events:none;color:#ff6b7d;opacity:0}
+.heart svg{width:100%;height:100%;fill:currentColor;stroke:none;filter:drop-shadow(0 4px 18px #000a)}
+.heart.go{animation:pop .8s ease-out}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.15)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.2) translateY(-30px)}}
+.pauseic{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:#0009;display:none;place-items:center;pointer-events:none}
+.reel.paused .pauseic{display:grid}
+/* carga y vacío */
+.sys{height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px;text-align:center;color:var(--ink2)}
+.sys h3{font-family:var(--serif);font-size:24px;margin:0;color:var(--ink)}
+.sys p{margin:0;max-width:34ch;line-height:1.5}
+.btn{padding:11px 18px;border-radius:999px;background:var(--ink);color:#16120d;font-weight:600;min-height:44px}
+.btn.sec{background:var(--glass2);color:var(--ink);border:1px solid var(--line)}
+.btn.dng{background:#7a2a2a;color:#fff}
+.spin{width:30px;height:30px;border-radius:50%;border:3px solid #fff3;border-top-color:var(--acc);animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#more{position:fixed;left:50%;bottom:calc(var(--sb) + 8px);transform:translateX(-50%);z-index:25;display:flex;gap:8px;align-items:center;padding:6px 12px;border-radius:999px;background:var(--glass);font-size:12px;color:var(--ink2);pointer-events:none}
+#more .spin{width:14px;height:14px;border-width:2px}
+/* hojas y pantallas */
+.ov{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;animation:ovin .22s ease-out}
+@keyframes ovin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ovh{display:flex;align-items:center;gap:8px;padding:calc(var(--st) + 8px) calc(var(--sr) + 10px) 8px calc(var(--sl) + 10px);border-bottom:1px solid var(--line);background:#0b0a09ee;position:relative;z-index:2}
+.ovh h2{flex:1;margin:0;font-family:var(--serif);font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ovb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px calc(var(--sr) + 16px) calc(var(--sb) + 40px) calc(var(--sl) + 16px);max-width:760px;width:100%;margin:0 auto}
+.sheetwrap{position:fixed;inset:0;z-index:60;background:#0009;display:flex;align-items:flex-end;justify-content:center;animation:fd .2s}
+@keyframes fd{from{opacity:0}}
+.sheet{width:100%;max-width:640px;max-height:86dvh;overflow-y:auto;background:var(--glass2);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top-left-radius:22px;border-top-right-radius:22px;border:1px solid var(--line);padding:18px 18px calc(var(--sb) + 22px);animation:su .25s ease-out}
+@keyframes su{from{transform:translateY(40px)}}
+.sheet h3{margin:0 0 4px;font-family:var(--serif);font-size:21px}
+.sheet h4,.ovb h4{margin:18px 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.sheet p.s{margin:0 0 6px;color:var(--ink2);font-size:13.5px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .chip[aria-pressed=true]{background:var(--acc);color:#1a1208;border-color:var(--acc);font-weight:600}
+.row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row>.grow{flex:1;min-width:0}
+.row small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.row button.lnk{width:100%;text-align:left}
+.act{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px calc(var(--sr) + 10px) 10px calc(var(--sl) + 10px);scrollbar-width:none}
+.tabs button{flex:0 0 auto}
+.tabs .chip[aria-pressed=true]{background:var(--ink);color:#16120d;border-color:var(--ink);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mini{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#241d15;text-align:left;border:1px solid var(--line);display:block;width:100%}
+.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mini .l{position:absolute;inset:auto 0 0;padding:26px 9px 9px;background:linear-gradient(transparent,#000d);font-size:12.5px;line-height:1.25}
+.mini .l b{display:block;font-family:var(--serif);font-size:14.5px;margin-bottom:2px}
+.mini .l span{color:var(--acc);font-size:11.5px}
+.mini .x{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;background:#000a;display:grid;place-items:center}
+.mini .x svg{width:16px;height:16px}
+.pill{display:inline-block;font-size:11.5px;padding:3px 9px;border-radius:999px;background:#ffffff14;color:var(--ink2);margin:0 6px 6px 0}
+input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#16120d;color:var(--ink);font:inherit;min-height:44px}
+.sw{position:relative;width:48px;height:28px;border-radius:14px;background:#4a4339;flex:0 0 auto;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+button[aria-checked=true] .sw{background:var(--acc)}
+button[aria-checked=true] .sw::after{transform:translateX(20px)}
+select{padding:9px 10px;border-radius:10px;background:#16120d;color:var(--ink);border:1px solid var(--line);font:inherit;min-height:40px}
+/* inicio */
+#home{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--st) + 20px) calc(var(--sr) + 24px) calc(var(--sb) + 20px) calc(var(--sl) + 24px);background:radial-gradient(120% 90% at 20% 10%,#3b2a1a,#0b0a09 65%)}
+#home::before{content:"";position:absolute;inset:0;opacity:.4;background-image:repeating-linear-gradient(0deg,#ffffff08 0 1px,#0000 1px 3px);pointer-events:none}
+#home>*{position:relative;max-width:520px;width:100%;margin-left:auto;margin-right:auto}
+#home h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,12vw,64px);line-height:1;margin:0 0 8px;letter-spacing:-.01em}
+#home h1 em{font-style:normal;color:var(--acc)}
+#home .lead{color:var(--ink2);margin:0 0 26px;line-height:1.5}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mbtn{display:flex;flex-direction:column;gap:4px;text-align:left;padding:15px 14px;border-radius:16px;background:#ffffff0d;border:1px solid var(--line);min-height:84px}
+.mbtn b{font-family:var(--serif);font-size:17px}
+.mbtn span{font-size:12px;color:var(--mut);line-height:1.3}
+.mbtn.main{grid-column:1/-1;background:var(--ink);color:#16120d}
+.mbtn.wide{grid-column:1/-1;min-height:0}
+.mbtn.main span{color:#4b4235}
+.hl{display:flex;gap:8px;margin-top:14px}
+.hl button{flex:1;padding:12px;border-radius:14px;border:1px solid var(--line);color:var(--ink2);font-size:13.5px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:7px}
+.hl svg{width:18px;height:18px}
+.fine{margin-top:18px;font-size:11.5px;color:var(--mut);line-height:1.45}
+/* ficha */
+.hero{position:relative;height:42dvh;min-height:240px;background:#241d15;margin:0 calc(-1*(var(--sr) + 16px)) 0 calc(-1*(var(--sl) + 16px))}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,var(--bg))}
+.fh{font-family:var(--serif);font-size:clamp(30px,8vw,42px);line-height:1.08;margin:6px 0 8px}
+.fd{color:var(--acc);font-family:var(--serif);font-size:19px;margin:0 0 10px}
+.fsec{margin:26px 0}
+.fsec h3{font-family:var(--serif);font-size:22px;margin:0 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.fsec p{line-height:1.62;color:#e6dfd2;font-size:16px;margin:0 0 12px}
+.fsec ul{padding-left:18px;line-height:1.55;color:#e6dfd2}
+.tl{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 14px 16px}
+.tl li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.tl b{display:block;color:var(--acc);font-size:13.5px}
+.warn{padding:11px 13px;border-radius:12px;background:#e8b86a1c;border:1px solid #e8b86a55;color:#f0dfbe;font-size:13.5px;line-height:1.45;margin:10px 0}
+.srcs li{margin-bottom:8px;word-break:break-word}
+.srcs small{color:var(--mut)}
+.cc{font-size:11.5px;color:var(--mut);margin-top:6px}
+.fbar{position:sticky;bottom:0;display:flex;gap:8px;padding:28px 0 10px;margin-top:10px;background:linear-gradient(transparent,var(--bg) 45%)}
+/* toast */
+#toast{position:fixed;left:50%;bottom:calc(var(--sb) + 22px);transform:translate(-50%,20px);z-index:90;max-width:min(92vw,420px);padding:11px 16px;border-radius:14px;background:#f4efe6;color:#16120d;font-size:14px;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 8px 30px #0009}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+/* tutorial */
+#tut{position:fixed;inset:0;z-index:80;background:#000d;display:flex;align-items:center;justify-content:center;padding:24px}
+.tcard{max-width:360px;width:100%;background:var(--glass2);border:1px solid var(--line);border-radius:24px;padding:26px 22px;text-align:center}
+.tcard .ill{height:120px;display:grid;place-items:center;margin-bottom:10px}
+.tcard .ill svg{width:96px;height:96px;stroke:var(--acc)}
+.tcard h3{font-family:var(--serif);font-size:23px;margin:0 0 8px}
+.tcard p{color:var(--ink2);line-height:1.5;margin:0 0 18px}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:16px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#fff3}.dots i.on{background:var(--acc)}
+.swipe{animation:sw 1.8s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:translateY(10px)}50%{transform:translateY(-12px)}}
+@media (min-width:900px){
+  .reel{max-width:520px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  #feed{background:#050404}
+  #top{max-width:520px;left:50%;transform:translateX(-50%);width:100%}
+  .sys{max-width:520px;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reel.active .bg img.ok{animation:none!important}
+}
+body.nokb .reel.active .bg img.ok{animation:none!important}
+@media (max-height:640px){.txt p{-webkit-line-clamp:3}.meta{top:calc(var(--st) + 84px)}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="feed" tabindex="-1" aria-label="Tarjetas históricas"></div>
+  <header id="top">
+    <div id="prog" aria-hidden="true"><i></i></div>
+    <div id="bar">
+      <div id="modes" role="group" aria-label="Modo de exploración">
+        <button type="button" data-m="explore" aria-pressed="true">Explorar</button>
+        <button type="button" data-m="today" aria-pressed="false">Hoy</button>
+        <button type="button" data-m="cat" aria-pressed="false">Categorías</button>
+        <button type="button" data-m="epoch" aria-pressed="false">Épocas</button>
+      </div>
+    </div>
+    <div id="sub"></div>
+    <div id="ctx" aria-live="polite"></div>
+    <nav id="tools" aria-label="Herramientas">
+      <button class="ib" id="bfilt" type="button" aria-label="Filtros"></button>
+      <button class="ib" id="blib" type="button" aria-label="Mi biblioteca"></button>
+      <button class="ib" id="bset" type="button" aria-label="Ajustes"></button>
+    </nav>
+  </header>
+  <div id="more" role="status" hidden><div class="spin"></div>Cargando más…</div>
+</div>
+<main id="home">
+  <h1>HISTORIA<br><em>REELS</em></h1>
+  <p class="lead">Desliza por la historia real del mundo: acontecimientos, personajes y lugares de todas las épocas y continentes.</p>
+  <div class="mgrid">
+    <button class="mbtn main" type="button" data-m="explore"><b>Explorar historia</b><span>Flujo universal y equilibrado entre épocas y regiones</span></button>
+    <button class="mbtn wide" type="button" data-m="today"><b>Hoy en la historia</b><span>Acontecimientos, nacimientos y fallecimientos de la fecha de hoy</span></button>
+    <button class="mbtn" type="button" data-m="cat"><b>Categorías</b><span>Guerras, ciencia, arte, exploración…</span></button>
+    <button class="mbtn" type="button" data-m="epoch"><b>Épocas</b><span>De la Prehistoria al siglo XXI</span></button>
+  </div>
+  <div class="hl">
+    <button type="button" id="hcont" hidden>Continuar</button>
+    <button type="button" id="hlib"><span>Biblioteca</span></button>
+    <button type="button" id="hset"><span>Ajustes</span></button>
+    <button type="button" id="hhelp"><span>Ayuda</span></button>
+  </div>
+  <p class="fine" id="hfine"></p>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px">HISTORIA REELS necesita JavaScript.</p></noscript>
+<script>
+/* ============================================================
+   3. CATÁLOGO CURADO
+   Formato por línea (separador |):
+   título_wikipedia | tipo(e=hecho,b=biografía,o=obra/lugar/fenómeno) | año | año2 | flags | región | categoría |
+   civilización/contexto | lugar (país actual entre paréntesis) | personajes(;) | mes-día | fecha_texto | nota historiográfica
+   flags: a=fecha aproximada, d=fecha discutida, P=forzar Prehistoria
+   Regiones: EU Europa, AF África, OP Oriente Próximo, AS Asia, AM América, OC Oceanía, GL Global
+   Categorías: gu guerras, im imperios, pe personajes, ci ciencia, ar arte, re religión/filosofía,
+               ex exploración, po política, te tecnología, cu cultura
+   Años negativos = a. C. Solo se incluye día/mes cuando la fecha es conocida y estable.
+   Todo el contenido narrativo se obtiene de Wikipedia en tiempo de ejecución.
+   ============================================================ */
+const CATALOG_SRC = `
+# --- Prehistoria y primeras civilizaciones ---
+Cueva de Altamira|o|-25000|-14000|aP|EU|ar|Paleolítico superior|Santillana del Mar, Cantabria (España)|Marcelino Sanz de Sautuola|||Paleolítico superior (conjunto cantábrico: c. 35 000–11 000 años según la UNESCO)|Su autenticidad fue rechazada por buena parte de la comunidad científica hasta comienzos del siglo XX.
+Göbekli Tepe|o|-9500||aP|OP|ar|Neolítico precerámico|Şanlıurfa (Turquía)|||c. 9500 a. C.|Su función original se interpreta de formas distintas; la hipótesis del «templo más antiguo» no está demostrada.
+Çatalhöyük|o|-7100|-5700|aP|OP|cu|Neolítico|Anatolia central (Turquía)|||c. 7100–5700 a. C.|
+Lucy|o|-3200000||aP|AF|ci|Australopithecus afarensis|Hadar, región de Afar (Etiopía)|||Hallada en 1974; vivió hace c. 3,2 millones de años|
+Aborígenes australianos|o|-50000||aP|OC|cu|Pueblos aborígenes de Australia|Australia|||Presencia humana desde hace al menos c. 50 000 años|
+Stonehenge|o|-3000|-2000|aP|EU|ar|Neolítico y Edad del Bronce|Wiltshire (Reino Unido)|||Fases desde c. 3000 a. C.|Su función exacta sigue siendo objeto de investigación y debate.
+Caral|o|-2600||a|AM|im|Civilización Caral-Supe|Valle de Supe (Perú)|||c. 2600 a. C.|
+Zigurat de Ur|o|-2100||a|OP|ar|Tercera dinastía de Ur|Tell el-Muqayyar (Irak)|Ur-Nammu||c. 2100 a. C.|
+Gran Pirámide de Guiza|o|-2560||a|AF|ar|Antiguo Egipto (Imperio Antiguo)|Guiza (Egipto)|Keops||c. 2560 a. C.|
+Sargón de Acad|b|-2334|-2279|a|OP|pe|Imperio acadio|Mesopotamia (Irak)|||Reinó c. 2334–2279 a. C.|
+Poema de Gilgamesh|o|-2100||a|OP|cu|Mesopotamia|Sumer (Irak)|||Primeros poemas sumerios hacia c. 2100 a. C.|
+Civilización del valle del Indo|o|-2600|-1900|a|AS|im|Civilización harappana|Valle del Indo (Pakistán y noroeste de la India)|||Fase madura c. 2600–1900 a. C.|
+Civilización minoica|o|-2700|-1450|a|EU|im|Creta minoica|Creta (Grecia)|||c. 2700–1450 a. C.|
+Código de Hammurabi|o|-1754||a|OP|po|Babilonia|Babilonia (Irak)|Hammurabi||c. 1754 a. C.|
+Dinastía Shang|o|-1600|-1046|a|AS|im|China antigua|Valle del río Amarillo (China)|||c. 1600–1046 a. C.|
+Hatshepsut|b|-1507|-1458|a|AF|pe|Egipto (dinastía XVIII)|Egipto|||Reinó c. 1479–1458 a. C.|
+Batalla de Qadesh|e|-1274||a|OP|gu|Egipto y Hatti|Qadesh, cerca de Homs (Siria)|Ramsés II;Muwatalli II||c. 1274 a. C.|Ambos bandos proclamaron la victoria; las fuentes principales son egipcias.
+Ramsés II|b|-1303|-1213|a|AF|pe|Egipto (dinastía XIX)|Egipto|||c. 1303–1213 a. C.|
+Akenatón|b|-1353|-1336|a|AF|re|Egipto (dinastía XVIII)|Egipto|||Reinó c. 1353–1336 a. C.|Se debate si su culto a Atón fue un monoteísmo en sentido estricto.
+Tutankamón|b|-1341|-1323|a|AF|pe|Egipto (dinastía XVIII)|Egipto|Akenatón||c. 1341–1323 a. C.|
+Cultura olmeca|o|-1200|-400|a|AM|im|Mesoamérica|Golfo de México (México)|||c. 1200–400 a. C.|
+Lapita|o|-1600|-500|a|OC|cu|Pueblos lapita|Melanesia y Polinesia occidental|||c. 1600–500 a. C.|
+Troya|o|-1200||a|OP|gu|Edad del Bronce tardía|Hisarlik (Turquía)|||Nivel Troya VII, c. 1200 a. C.|La historicidad de la guerra de Troya narrada por Homero es objeto de debate.
+# --- Antigüedad clásica: Mediterráneo, Oriente y Asia ---
+Juegos Olímpicos en la Antigüedad|o|-776||d|EU|cu|Grecia antigua|Olimpia (Grecia)|||776 a. C. (fecha tradicional)|776 a. C. es la fecha tradicional de los primeros Juegos, fijada siglos después.
+Nabucodonosor II|b|-634|-562|a|OP|pe|Imperio neobabilónico|Babilonia (Irak)|||Reinó 605–562 a. C.|
+Ciro II el Grande|b|-559|-530||OP|pe|Imperio aqueménida|Persia (Irán)|||Reinó 559–530 a. C.|
+Cilindro de Ciro|o|-539||0|OP|po|Imperio aqueménida|Babilonia (Irak)|Ciro II el Grande||539 a. C. (conquista de Babilonia)|Su interpretación como «primera declaración de derechos humanos» es discutida por los historiadores.
+Persépolis|o|-518||a|OP|ar|Imperio aqueménida|Fars (Irán)|Darío I;Jerjes I||Construcción iniciada c. 518 a. C.|
+Siddhartha Gautama|b|-500||ad|AS|re|India antigua|Lumbini y Kushinagar (Nepal e India)|||Siglos VI–V a. C. (cronología debatida)|La cronología del Buda es objeto de debate entre los especialistas.
+Confucio|b|-551|-479||AS|re|China (periodo de Primaveras y Otoños)|Qufu (China)|||551–479 a. C.|
+Sun Tzu|b|-500||ad|AS|gu|China antigua|China|||Tradicionalmente, siglo V a. C.|Su historicidad y la datación de «El arte de la guerra» se discuten.
+Batalla de Maratón|e|-490||d|EU|gu|Grecia clásica|Maratón, Ática (Grecia)|Milcíades;Darío I||490 a. C. (agosto o septiembre)|Heródoto es la fuente principal; la carrera de Filípides de Maratón a Atenas es una tradición posterior de dudosa historicidad.
+Batalla de las Termópilas|e|-480||d|EU|gu|Grecia clásica|Termópilas (Grecia)|Leónidas I;Jerjes I||480 a. C. (agosto o septiembre)|Las cifras de combatientes que transmiten las fuentes antiguas son inciertas.
+Partenón|o|-447|-432||EU|ar|Grecia clásica|Acrópolis de Atenas (Grecia)|Pericles;Fidias||Construido entre 447 y 432 a. C.|
+Hipócrates|b|-460|-370|a|EU|ci|Grecia clásica|Isla de Cos (Grecia)|||c. 460–370 a. C.|La atribución a Hipócrates de todas las obras del «Corpus hipocrático» es discutida.
+Guerra del Peloponeso|e|-431|-404||EU|gu|Atenas y Esparta|Grecia y mar Egeo|Tucídides;Pericles||431–404 a. C.|La fuente principal, Tucídides, es un testigo contemporáneo con perspectiva propia.
+Sócrates|b|-470|-399|a|EU|re|Grecia clásica|Atenas (Grecia)|Platón||c. 470–399 a. C.|No dejó obra escrita: lo conocemos por Platón, Jenofonte y Aristófanes.
+Platón|b|-427|-347|a|EU|re|Grecia clásica|Atenas (Grecia)|Sócrates;Aristóteles||c. 427–347 a. C.|
+Aristóteles|b|-384|-322||EU|re|Grecia clásica|Estagira (Grecia) y Calcis|Platón;Alejandro Magno||384–322 a. C.|
+Alejandro Magno|b|-356|-323||EU|pe|Macedonia|Pela (Grecia) – Babilonia (Irak)|Aristóteles;Darío III||356–323 a. C.|
+Batalla de Gaugamela|e|-331||d|OP|gu|Imperio aqueménida y Macedonia|Norte de Irak (ubicación exacta no confirmada)|Alejandro Magno;Darío III|10-1||Las fuentes principales se escribieron siglos después y sus cifras no son fiables.
+Arquímedes|b|-287|-212|a|EU|ci|Magna Grecia|Siracusa (Sicilia, Italia)|||c. 287–212 a. C.|
+Eratóstenes|b|-276|-194|a|AF|ci|Egipto ptolemaico|Cirene (Libia) y Alejandría (Egipto)|||c. 276–194 a. C.|
+Aśoka|b|-268|-232|a|AS|pe|Imperio maurya|India|||Reinó c. 268–232 a. C.|
+Guerra de Kalinga|e|-261||a|AS|gu|Imperio maurya|Kalinga, Odisha (India)|Aśoka||c. 261 a. C.|
+Aníbal|b|-247|-183||AF|pe|Cartago|Cartago (Túnez)|||247–183 a. C.|
+Batalla de Cannas|e|-216||0|EU|gu|República romana y Cartago|Cannas, Apulia (Italia)|Aníbal|8-2|||
+Batalla de Zama|e|-202||0|AF|gu|Roma y Cartago|Zama (Túnez)|Escipión el Africano;Aníbal|||
+Qin Shi Huang|b|-259|-210||AS|pe|Dinastía Qin|Xianyang (China)|||259–210 a. C.|
+Ejército de terracota|o|-210||a|AS|ar|Dinastía Qin|Xi'an, Shaanxi (China)|Qin Shi Huang||Siglo III a. C.; descubiertos en 1974|
+Gran Muralla China|o|-220||a|AS|ar|China imperial|Norte de China|Qin Shi Huang||Tramos desde el siglo VII a. C.; la parte visible actual es mayoritariamente de época Ming|
+Ruta de la Seda|o|-130||a|AS|cu|Eurasia|Eurasia|||Red de rutas activa desde c. siglo II a. C.|
+Pirámides de Meroe|o|-250||a|AF|ar|Reino de Kush|Meroe (Sudán)|||Entre los siglos III a. C. y IV d. C.|
+Petra|o|-100||a|OP|ar|Reino nabateo|Ma'an (Jordania)|||Auge entre los siglos I a. C. y I d. C.|
+Julio César|b|-100|-44||EU|pe|República romana|Roma (Italia)|Cleopatra VII|||
+Idus de marzo|e|-44||0|EU|po|República romana|Roma (Italia)|Julio César;Bruto|3-15||15 de marzo de 44 a. C. (los idus de marzo)|El artículo trata de los idus de marzo, fecha en que fue asesinado Julio César.
+Cleopatra VII|b|-69|-30||AF|pe|Egipto ptolemaico|Alejandría (Egipto)|Julio César|||
+Batalla de Accio|e|-31||0|EU|gu|República romana|Accio (Grecia)|Augusto;Marco Antonio;Cleopatra VII|9-2||2 de septiembre de 31 a. C.|
+Augusto|b|-63|14||EU|pe|Imperio romano|Roma (Italia)|||63 a. C.–14 d. C.|
+Biblioteca de Alejandría|o|-283||a|AF|cu|Egipto ptolemaico|Alejandría (Egipto)|Eratóstenes||Fundada en el siglo III a. C.|Las causas y la fecha de su desaparición son objeto de debate; no existe un único «incendio» documentado que la destruyera.
+Reino de Axum|o|100||a|AF|im|Reino de Axum|Axum, Tigray (Etiopía)|||Siglos I–VII d. C.|
+Cai Lun|b|50|121|a|AS|te|Dinastía Han|Guiyang, Hunan (China)|||c. 50–121|
+Erupción del Vesubio en 79|e|79||d|EU|cu|Imperio romano|Pompeya y Herculano (Italia)|||79 d. C. (24 de agosto según la tradición)|La fecha tradicional (24 de agosto) se cuestiona: hallazgos arqueológicos recientes sugieren una fecha posterior, en otoño.
+Sitio de Jerusalén (70)|e|70||0|OP|gu|Imperio romano y Judea|Jerusalén (Israel/territorios palestinos)|Tito;Flavio Josefo||70 d. C.|
+Coliseo|o|80||0|EU|ar|Imperio romano|Roma (Italia)|Vespasiano;Tito||Inaugurado en el año 80|
+Muro de Adriano|o|122||0|EU|ar|Imperio romano|Norte de Inglaterra (Reino Unido)|Adriano||Iniciado en el año 122|
+Marco Aurelio|b|121|180||EU|pe|Imperio romano|Roma (Italia)|||121–180|
+Agustín de Hipona|b|354|430||AF|re|Imperio romano tardío|Tagaste (Argelia) e Hipona|||354–430|
+Hipatia|b|360|415|a|AF|ci|Egipto romano|Alejandría (Egipto)|||c. 360 – marzo de 415|
+Edicto de Milán|e|313||0|EU|re|Imperio romano|Milán (Italia)|Constantino I;Licinio||313 d. C.|Los historiadores debaten si fue un edicto formal o un acuerdo político difundido mediante rescriptos.
+# --- Tardoantigüedad y Edad Media ---
+Saqueo de Roma (410)|e|410||0|EU|gu|Imperio romano|Roma (Italia)|Alarico I|8-24|||
+Caída del Imperio romano de Occidente|e|476||0|EU|im|Imperio romano|Rávena (Italia)|Rómulo Augústulo;Odoacro|9-4||«Caída» es una convención historiográfica; los especialistas debaten si fue una ruptura o una transformación gradual.
+Aryabhata|b|476|550||AS|ci|Imperio gupta|Pataliputra (India)|||476–550|
+Santa Sofía|o|537||0|OP|ar|Imperio bizantino|Estambul (Turquía)|Justiniano I|12-27|||
+Xuanzang|b|602|664|a|AS|ex|China de los Tang|China e India|||c. 602–664|
+Wu Zetian|b|624|705||AS|po|China de los Tang|Luoyang (China)|||624–705|
+Hégira|e|622||0|OP|re|Islam primitivo|De La Meca a Medina (Arabia Saudí)|Mahoma||622 d. C.|El año 1 del calendario islámico se fijó con posterioridad; su inicio equivale al 16 de julio de 622 (calendario juliano).
+Mahoma|b|570|632|a|OP|re|Islam primitivo|La Meca y Medina (Arabia Saudí)|||c. 570–632|Las fuentes biográficas más antiguas se redactaron generaciones después de su muerte.
+Batalla de Yarmuk|e|636||0|OP|gu|Imperio bizantino y califato|Río Yarmuk (frontera entre Siria y Jordania)|Jalid ibn al-Walid;Heraclio||636 d. C.|
+Batalla de Guadalete|e|711||d|EU|gu|Reino visigodo y omeyas|Península ibérica (España)|Táriq ibn Ziyad|||Las fuentes son tardías y la ubicación exacta de la batalla es discutida.
+Batalla de Covadonga|e|722||d|EU|gu|Reino de Asturias|Cangas de Onís, Asturias (España)|Pelayo||722 (fecha tradicional)|La fecha, el alcance y las fuentes (crónicas tardías) son objeto de debate historiográfico.
+Batalla de Poitiers (732)|e|732||d|EU|gu|Francos y omeyas|Entre Tours y Poitiers (Francia)|Carlos Martel;Abderramán al Gafiqui||732 (octubre; la fecha exacta se discute)|La historiografía actual matiza la dimensión histórica que se le atribuyó tradicionalmente.
+Carlomagno|b|742|814|a|EU|pe|Imperio carolingio|Aquisgrán (Alemania)|||c. 742–814 (nacimiento discutido); emperador desde 800|
+Mezquita-Catedral de Córdoba|o|785||a|EU|ar|Al-Ándalus|Córdoba (España)|Abderramán I||Construcción iniciada c. 785–786|
+Universidad de Qarawiyyin|o|859||0|AF|cu|Marruecos medieval|Fez (Marruecos)|||Fundada en 859|
+Casa de la Sabiduría|o|830||a|OP|ci|Califato abasí|Bagdad (Irak)|Al-Mamún||Siglo IX|El carácter y la dimensión institucional de la Casa de la Sabiduría se debaten entre los especialistas.
+Al-Juarismi|b|780|850|a|OP|ci|Califato abasí|Bagdad (Irak)|||c. 780–c. 850|
+Genji Monogatari|o|1008||a|AS|cu|Japón (periodo Heian)|Kioto (Japón)|Murasaki Shikibu||Hacia 1008 (aprox.)|La obra se atribuye a Murasaki Shikibu; la fecha de redacción es aproximada.
+Avicena|b|980|1037||OP|ci|Mundo islámico|Bujará (Uzbekistán) – Hamadán (Irán)|||980–1037|
+Cisma de Oriente y Occidente|e|1054||0|EU|re|Cristiandad|Constantinopla (actual Estambul, Turquía)||7-16||16 de julio de 1054 (fecha simbólica)|Fue un proceso gradual; 1054 es una fecha simbólica, no un corte único.
+Batalla de Hastings|e|1066||0|EU|gu|Normandos y anglosajones|Battle, East Sussex (Reino Unido)|Guillermo el Conquistador;Haroldo II|10-14|||La muerte de Haroldo por una flecha en el ojo, como parece mostrar el Tapiz de Bayeux, es una interpretación debatida.
+Primera cruzada|e|1096|1099||OP|gu|Cristiandad latina y mundo islámico|Anatolia y Levante|Urbano II||1096–1099 (toma de Jerusalén: 15 de julio de 1099)|
+Angkor Vat|o|1113|1150|a|AS|ar|Imperio jemer|Siem Riep (Camboya)|Suryavarman II||Construido a comienzos del siglo XII|
+Averroes|b|1126|1198||EU|re|Al-Ándalus|Córdoba (España) – Marrakech (Marruecos)|||1126–1198|
+Saladino|b|1137|1193|a|OP|pe|Ayubíes|Tikrit (Irak) – Damasco (Siria)|||c. 1137–1193|
+Maimónides|b|1138|1204|a|EU|re|Al-Ándalus y Egipto|Córdoba (España) – Fustat (Egipto)|||c. 1138–1204|
+Batalla de los Cuernos de Hattin|e|1187||0|OP|gu|Cruzados y ayubíes|Hattin, Galilea (Israel)|Saladino;Guy de Lusignan|7-4|||
+Gengis Kan|b|1162|1227|a|AS|pe|Imperio mongol|Mongolia|||c. 1162–1227 (nacimiento discutido)|
+Lalibela|o|1200||a|AF|ar|Etiopía cristiana (dinastía Zagwe)|Lalibela, Amhara (Etiopía)|||Siglos XII–XIII (atribuidas al rey Lalibela, 1181–1221)|
+Magna Carta|o|1215||0|EU|po|Inglaterra|Runnymede (Reino Unido)|Juan sin Tierra|6-15|||
+Kublai Kan|b|1215|1294||AS|pe|Imperio mongol y dinastía Yuan|Mongolia – Pekín (China)|||1215–1294|
+Alhambra|o|1238||a|EU|ar|Reino nazarí de Granada|Granada (España)|Muhammad I||Construcción desde 1238|
+Batalla de Bagdad (1258)|e|1258||0|OP|gu|Imperio mongol y califato abasí|Bagdad (Irak)|Hulagu Kan||Enero–febrero de 1258|
+Batalla de Ain Yalut|e|1260||0|OP|gu|Mamelucos e Ilkanato mongol|Valle de Jezreel (Israel)|Baibars;Kitbuqa|9-3|||
+Marco Polo|b|1254|1324||EU|ex|Venecia|Venecia (Italia)|Kublai Kan|||La fiabilidad de «El libro de las maravillas» y de partes de su viaje a China se ha debatido durante siglos.
+Invasiones mongolas de Japón|e|1274|1281||AS|gu|Imperio mongol y Japón|Bahía de Hakata (Japón)|Kublai Kan||1274 y 1281|
+Mansa Musa|b|1280|1337|a|AF|pe|Imperio de Malí|Malí|||c. 1280–c. 1337; reinó c. 1312–1337; peregrinación a La Meca en 1324|Las estimaciones modernas de su fortuna carecen de base cuantificable; los relatos proceden de fuentes árabes posteriores.
+Ibn Battuta|b|1304|1368|a|AF|ex|Mundo islámico|Tánger (Marruecos)|||1304 – c. 1368–1369|
+Peste negra|e|1347|1353||GL|ci|Eurasia y norte de África|Eurasia y norte de África|||1347–1353 (en Europa)|
+Gran Zimbabue|o|1100|1450|a|AF|im|Reino de Zimbabue|Masvingo (Zimbabue)|||Siglos XI–XV|
+Tombuctú|o|1100||a|AF|cu|Imperio de Malí y Songhai|Tombuctú (Malí)|||Centro comercial y de saber especialmente relevante en los siglos XIV–XVI|
+Reino de Benín|o|1180||a|AF|im|Reino de Benín|Ciudad de Benín (Nigeria)|||Fundado c. 1180; saqueado por tropas británicas en 1897|
+Moái|o|1250|1500|a|OC|ar|Rapa Nui|Isla de Pascua (Chile)|||Tallados principalmente entre c. 1250 y 1500|
+Nan Madol|o|1200||a|OC|ar|Pohnpei (Micronesia)|Pohnpei (Micronesia)|||Construcción desde c. 1200|
+Cahokia|o|1050||a|AM|im|Cultura misisipiana|Illinois (EE. UU.)|||Fundada c. 1050; abandonada hacia 1350|
+L'Anse aux Meadows|o|1021||a|AM|ex|Nórdicos (vikingos)|Terranova (Canadá)|||Ocupación nórdica fechada en el año 1021 (anillos de árbol, estudio de 2021)|
+Chichén Itzá|o|900|1200|a|AM|ar|Maya posclásico|Yucatán (México)|||Apogeo c. 900–1200|
+Tiwanaku|o|500|1000|a|AM|im|Cultura tiwanaku|Lago Titicaca (Bolivia)|||Apogeo c. 500–1000|
+Teotihuacan|o|-100||a|AM|im|Mesoamérica|Valle de México (México)|||Desde c. siglo I a. C.; declive en los siglos VI–VII|
+Civilización maya|o|250|900|a|AM|im|Mesoamérica|México, Guatemala, Belice, Honduras|||Periodo clásico: c. 250–900|
+Líneas de Nazca|o|-500|500|a|AM|ar|Cultura Nazca|Desierto de Nazca (Perú)|||c. 500 a. C. – 500 d. C.|
+Pakal|b|603|683||AM|pe|Maya clásico|Palenque (México)|||603–683|
+# --- Edad Moderna ---
+Caída de Constantinopla|e|1453||0|EU|gu|Imperio bizantino e Imperio otomano|Constantinopla (actual Estambul, Turquía)|Mehmed II;Constantino XI Paleólogo|5-29|||
+Johannes Gutenberg|b|1400|1468|a|EU|te|Sacro Imperio Romano Germánico|Maguncia (Alemania)|||c. 1400–1468|
+Biblia de Gutenberg|o|1455||a|EU|te|Sacro Imperio Romano Germánico|Maguncia (Alemania)|Johannes Gutenberg||Hacia 1455|
+Zheng He|b|1371|1433|a|AS|ex|China de los Ming|Kunyang (China)|||c. 1371–1433|
+Ciudad Prohibida|o|1406|1420||AS|ar|China de los Ming|Pekín (China)|||Construida entre 1406 y 1420|
+Sejong el Grande|b|1397|1450||AS|po|Joseon|Seúl (Corea del Sur)|||1397–1450|
+Tenochtitlán|o|1325||d|AM|im|Imperio mexica|Valle de México (México)|||Fundada, según la tradición, en 1325|
+Imperio incaico|o|1438|1533|a|AM|im|Tahuantinsuyo|Cuzco (Perú)|Pachacútec||c. 1438–1533|
+Machu Picchu|o|1450||a|AM|ar|Imperio incaico|Cuzco (Perú)|Pachacútec||Construida a mediados del siglo XV (dataciones de 2021 apuntan a c. 1420)|Dataciones por radiocarbono publicadas en 2021 sugieren una ocupación anterior a la tradicionalmente aceptada.
+Moctezuma II|b|1466|1520|a|AM|pe|Imperio mexica|Tenochtitlán (México)|||c. 1466–1520|Las circunstancias de su muerte se relatan de forma distinta en las fuentes españolas e indígenas.
+Guerra de Granada|e|1482|1492||EU|gu|Reyes Católicos y reino nazarí|Reino de Granada (España)|Boabdil;Isabel I de Castilla;Fernando II de Aragón|||1482–1492 (rendición de Granada: 2 de enero de 1492)|
+Primer viaje de Colón|e|1492|1493||AM|ex|Corona de Castilla|De Palos de la Frontera (España) a las Antillas|Cristóbal Colón|10-12||3 de agosto de 1492 – 15 de marzo de 1493 (llegada a las Antillas: 12 de octubre de 1492)|«Descubrimiento» es un término eurocéntrico: las tierras llevaban milenios habitadas.
+Tratado de Tordesillas|e|1494||0|GL|po|Castilla y Portugal|Tordesillas (España)|Juan II de Portugal|6-7|||
+Vasco da Gama|b|1469|1524|a|EU|ex|Portugal|Sines (Portugal) – Cochín (India)|||c. 1469–1524|
+Leonardo da Vinci|b|1452|1519||EU|ar|Renacimiento|Vinci (Italia) – Amboise (Francia)|||1452–1519|
+Nicolás Copérnico|b|1473|1543||EU|ci|Renacimiento|Toruń (Polonia) – Frombork (Polonia)|||1473–1543|
+Noventa y cinco tesis|e|1517||0|EU|re|Sacro Imperio Romano Germánico|Wittenberg (Alemania)|Martín Lutero|10-31||La tradición de que las clavó en la puerta de la iglesia es discutida por los historiadores.
+Primera vuelta al mundo|e|1519|1522||GL|ex|Corona de Castilla|De Sanlúcar de Barrameda (España) y regreso|Fernando de Magallanes;Juan Sebastián Elcano||20 de septiembre de 1519 – 6 de septiembre de 1522|
+Conquista de México|e|1519|1521||AM|gu|Mexicas y españoles|Valle de México (México)|Hernán Cortés;Moctezuma II||1519–1521 (caída de Tenochtitlán: 13 de agosto de 1521)|
+Primera batalla de Panipat|e|1526||0|AS|gu|Imperio mogol|Panipat (India)|Babur|4-21|||
+Batalla de Cajamarca|e|1532||0|AM|gu|Imperio incaico y españoles|Cajamarca (Perú)|Francisco Pizarro;Atahualpa|11-16|||
+Popol Vuh|o|1550||a|AM|re|Pueblo quiché (maya)|Altos de Guatemala|||Transcrito hacia mediados del siglo XVI (tradición oral anterior)|
+Batalla de Lepanto|e|1571||0|EU|gu|Liga Santa e Imperio otomano|Golfo de Patras (Grecia)|Juan de Austria|10-7|||
+Batalla de Alcazarquivir|e|1578||0|AF|gu|Marruecos y Portugal|Alcazarquivir (Marruecos)|Sebastián I de Portugal|8-4|||
+Galileo Galilei|b|1564|1642||EU|ci|Revolución científica|Pisa – Arcetri (Italia)|||1564–1642|
+William Shakespeare|b|1564|1616||EU|ar|Inglaterra isabelina|Stratford-upon-Avon (Reino Unido)|||1564–1616 (bautizado el 26 de abril de 1564)|
+Batalla de Sekigahara|e|1600||0|AS|gu|Japón (periodo Edo)|Sekigahara (Japón)|Tokugawa Ieyasu;Ishida Mitsunari|10-21|||
+Taj Mahal|o|1632||a|AS|ar|Imperio mogol|Agra (India)|Shah Jahan;Mumtaz Mahal||Construcción c. 1631/1632–1648/1653 según la fuente|Las fuentes difieren en las fechas de construcción: la UNESCO indica 1631–1648; otras llegan a 1653 incluyendo el complejo.
+Sor Juana Inés de la Cruz|b|1648|1695|a|AM|ar|Virreinato de Nueva España|San Miguel Nepantla – Ciudad de México (México)|||1648 o 1651 – 1695 (nacimiento discutido)|
+Isaac Newton|b|1643|1727||EU|ci|Revolución científica|Woolsthorpe (Reino Unido)|||1643–1727 (en calendario juliano inglés: 1642–1726)|Inglaterra usaba el calendario juliano; por eso sus fechas se citan de dos maneras.
+Johann Sebastian Bach|b|1685|1750||EU|ar|Barroco|Eisenach – Leipzig (Alemania)|||1685–1750|
+Batalla de Plassey|e|1757||0|AS|gu|Compañía Británica de las Indias Orientales|Plassey, Bengala (India)|Robert Clive;Siraj ud-Daulah|6-23|||
+Edward Jenner|b|1749|1823||EU|ci|Reino Unido|Berkeley (Reino Unido)|||1749–1823|
+Kamehameha I|b|1758|1819|a|OC|pe|Reino de Hawái|Hawái (EE. UU.)|||c. 1758 – 8 de mayo de 1819|
+James Cook|b|1728|1779||OC|ex|Reino Unido|Marton (Reino Unido) – bahía de Kealakekua, Hawái|||1728–1779|
+Túpac Amaru II|b|1738|1781||AM|po|Virreinato del Perú|Cuzco (Perú)|||1738–1781|
+Declaración de Independencia de los Estados Unidos|e|1776||0|AM|po|Trece colonias británicas|Filadelfia (EE. UU.)|Thomas Jefferson|7-4|||
+Primera Flota|e|1788||0|OC|po|Imperio británico|Sídney (Australia)|Arthur Phillip|1-26|||
+Toma de la Bastilla|e|1789||0|EU|po|Francia revolucionaria|París (Francia)|Luis XVI|7-14|||
+Revolución haitiana|e|1791|1804||AM|po|Saint-Domingue|Haití|Toussaint Louverture;Jean-Jacques Dessalines|||
+# --- Edad Contemporánea ---
+Napoleón Bonaparte|b|1769|1821||EU|pe|Francia|Ajaccio (Francia) – isla de Santa Elena|||1769–1821|
+Expedición de Lewis y Clark|e|1804|1806||AM|ex|Estados Unidos|Del Misisipi al Pacífico (EE. UU.)|||1804–1806|
+Independencia de Brasil|e|1822||0|AM|po|Brasil|São Paulo (Brasil)|Pedro I de Brasil|9-7|||
+Batalla de Ayacucho|e|1824||0|AM|gu|Independencia hispanoamericana|Ayacucho (Perú)|Antonio José de Sucre|12-9|||
+Grito de Dolores|e|1810||0|AM|po|Virreinato de Nueva España|Dolores, Guanajuato (México)|Miguel Hidalgo|9-16|||
+Simón Bolívar|b|1783|1830||AM|po|Independencia hispanoamericana|Caracas (Venezuela) – Santa Marta (Colombia)|||1783–1830|
+Batalla de Waterloo|e|1815||0|EU|gu|Coalición antinapoleónica|Waterloo (Bélgica)|Napoleón Bonaparte|6-18|||
+Ada Lovelace|b|1815|1852||EU|ci|Reino Unido victoriano|Londres (Reino Unido)|||1815–1852|
+Revolución industrial|e|1760|1840|a|EU|te|Reino Unido y Europa|Gran Bretaña|James Watt||Hacia 1760–1840 (periodización convencional)|Los límites cronológicos y geográficos de la Revolución industrial se debaten.
+Primera guerra del Opio|e|1839|1842||AS|gu|China de los Qing e Imperio británico|Sur de China|||1839–1842|
+Tratado de Waitangi|e|1840||0|OC|po|Nueva Zelanda|Waitangi (Nueva Zelanda)|William Hobson|2-6|||Las versiones en inglés y en maorí del tratado difieren en aspectos esenciales.
+Charles Darwin|b|1809|1882||EU|ci|Reino Unido victoriano|Shrewsbury – Downe (Reino Unido)|||1809–1882|
+El origen de las especies|o|1859||0|EU|ci|Reino Unido victoriano|Londres (Reino Unido)|Charles Darwin|11-24|||
+Guerra de Secesión|e|1861|1865||AM|gu|Estados Unidos|Estados Unidos|Abraham Lincoln;Ulysses S. Grant||1861–1865|
+Rebelión de los cipayos|e|1857|1858||AS|gu|India británica|Norte de la India|||1857–1858|
+Restauración Meiji|e|1868||0|AS|po|Japón|Kioto (Japón)|Emperador Meiji|1-3||Las fechas japonesas anteriores a 1873 se basaban en un calendario lunisolar.
+Canal de Suez|o|1869||0|AF|te|Egipto y Francia|Istmo de Suez (Egipto)|Ferdinand de Lesseps|11-17|||
+Batalla de Isandlwana|e|1879||0|AF|gu|Zulúes e Imperio británico|KwaZulu-Natal (Sudáfrica)|Cetshwayo|1-22|||
+Conferencia de Berlín|e|1884|1885||AF|po|Colonialismo europeo|Berlín (Alemania)|Otto von Bismarck||15 de noviembre de 1884 – 26 de febrero de 1885|
+Batalla de Adua|e|1896||0|AF|gu|Etiopía e Italia|Adua (Etiopía)|Menelik II|3-1|||
+Marie Curie|b|1867|1934||EU|ci|Polonia y Francia|Varsovia (Polonia) – Passy (Francia)|||1867–1934|
+Albert Einstein|b|1879|1955||EU|ci|Alemania y Estados Unidos|Ulm (Alemania) – Princeton (EE. UU.)|||1879–1955|
+Rabindranath Tagore|b|1861|1941||AS|cu|India británica|Calcuta (India)|||1861–1941|
+Batalla de Little Bighorn|e|1876||0|AM|gu|Estados Unidos y pueblos sioux y cheyene|Montana (EE. UU.)|Toro Sentado;George Armstrong Custer|6-25|||
+Toro Sentado|b|1831|1890|a|AM|pe|Pueblo lakota|Dakota del Sur (EE. UU.)|||c. 1831–1890|
+Kate Sheppard|b|1847|1934||OC|po|Nueva Zelanda|Christchurch (Nueva Zelanda)|||1847–1934; sufragio femenino en Nueva Zelanda: 19 de septiembre de 1893|
+Hermanos Wright|e|1903||0|AM|te|Estados Unidos|Kitty Hawk, Carolina del Norte (EE. UU.)|Orville Wright;Wilbur Wright|12-17||17 de diciembre de 1903 (primeros vuelos con motor)|
+Revolución de Xinhai|e|1911|1912||AS|po|China de los Qing|Wuchang (China)|Sun Yat-sen||10 de octubre de 1911 – 12 de febrero de 1912|
+Revolución mexicana|e|1910|1920|a|AM|po|México|México|Emiliano Zapata;Francisco Villa||1910–1920 (periodización convencional)|
+Primera Guerra Mundial|e|1914|1918||GL|gu|Potencias centrales y Entente|Europa, Oriente Próximo, África y Asia|||28 de julio de 1914 – 11 de noviembre de 1918|
+Revolución de Octubre|e|1917||0|EU|po|Imperio ruso|Petrogrado (Rusia)|Lenin;Trotski|11-7||7 de noviembre de 1917 (25 de octubre en calendario juliano)|
+Tratado de Versalles|e|1919||0|EU|po|Primera Guerra Mundial|Versalles (Francia)||6-28|||
+Alexander Fleming|b|1881|1955||EU|ci|Reino Unido|Darvel (Reino Unido) – Londres|||1881–1955|
+Alan Turing|b|1912|1954||EU|te|Reino Unido|Londres – Wilmslow (Reino Unido)|||1912–1954|
+Rosalind Franklin|b|1920|1958||EU|ci|Reino Unido|Londres (Reino Unido)|||1920–1958|
+Guerra civil española|e|1936|1939||EU|gu|España|España|||1936–1939|
+Segunda Guerra Mundial|e|1939|1945||GL|gu|Aliados y Eje|Europa, Asia, África y Oceanía|||1 de septiembre de 1939 – 2 de septiembre de 1945|
+Holocausto|e|1941|1945||EU|po|Alemania nazi|Europa ocupada|||Persecución desde 1933; exterminio sistemático 1941–1945|
+Ataque a Pearl Harbor|e|1941||0|OC|gu|Japón y Estados Unidos|Pearl Harbor, Hawái (EE. UU.)|Isoroku Yamamoto|12-7|||
+Batalla de Midway|e|1942||0|OC|gu|Japón y Estados Unidos|Atolón de Midway (Pacífico)|Chester Nimitz;Isoroku Yamamoto|6-4||4–7 de junio de 1942|
+Desembarco de Normandía|e|1944||0|EU|gu|Segunda Guerra Mundial|Normandía (Francia)|Dwight D. Eisenhower|6-6|||El artículo de Wikipedia abarca toda la batalla de Normandía; el desembarco del Día D fue el 6 de junio de 1944.
+Bombardeos atómicos de Hiroshima y Nagasaki|e|1945||0|AS|gu|Segunda Guerra Mundial|Hiroshima y Nagasaki (Japón)|||6 y 9 de agosto de 1945|
+Carta de las Naciones Unidas|e|1945||0|GL|po|Naciones Unidas|San Francisco (EE. UU.)||6-26|||
+Independencia de la India|e|1947||0|AS|po|Imperio británico e India|Delhi (India)|Mahatma Gandhi;Jawaharlal Nehru|8-15|||El artículo de Wikipedia trata del movimiento independentista en su conjunto; la independencia formal se produjo el 15 de agosto de 1947.
+Mahatma Gandhi|b|1869|1948||AS|po|India británica|Porbandar – Nueva Delhi (India)|||1869–1948|
+Manuscritos del mar Muerto|o|1947||a|OP|re|Judea antigua|Qumrán (Cisjordania)|||Descubiertos en 1946–1947|
+Declaración Universal de los Derechos Humanos|e|1948||0|GL|po|Naciones Unidas|París (Francia)|Eleanor Roosevelt;René Cassin|12-10|||
+Proclamación de la República Popular China|e|1949||0|AS|po|China|Pekín (China)|Mao Zedong|10-1|||
+Boicot de autobuses de Montgomery|e|1955|1956||AM|po|Estados Unidos|Montgomery, Alabama (EE. UU.)|Rosa Parks;Martin Luther King||5 de diciembre de 1955 – 20 de diciembre de 1956|
+Kwame Nkrumah|b|1909|1972||AF|po|Ghana|Nkroful – Bucarest|||1909–1972|
+Sputnik 1|o|1957||0|GL|te|Unión Soviética|Baikonur (Kazajistán)||10-4|||
+Yuri Gagarin|b|1934|1968||EU|ex|Unión Soviética|Klúshino – Kiréiskoye (Rusia)|||1934–1968; primer ser humano en el espacio (12 de abril de 1961)|
+Crisis de los misiles de Cuba|e|1962||0|AM|po|Guerra Fría|Cuba, EE. UU. y URSS|John F. Kennedy;Nikita Jrushchov;Fidel Castro||16–28 de octubre de 1962|
+Apolo 11|e|1969||0|GL|ex|Programa Apolo|Mar de la Tranquilidad (Luna)|Neil Armstrong;Buzz Aldrin;Michael Collins|7-20|||
+Viruela|o|1980||0|GL|ci|Salud pública mundial|Mundial||5-8||Erradicación declarada por la OMS el 8 de mayo de 1980|
+Caída del Muro de Berlín|e|1989||0|EU|po|Guerra Fría|Berlín (Alemania)||11-9|||
+Nelson Mandela|b|1918|2013||AF|po|Sudáfrica|Mvezo – Johannesburgo (Sudáfrica)|||1918–2013|
+Genocidio de Ruanda|e|1994||0|AF|po|Ruanda|Ruanda|||7 de abril – julio de 1994|
+`;
+/* ============================================================
+   4. FALLBACK: 15 acontecimientos documentados (modo sin conexión / sin API)
+   Texto redactado de forma prudente; solo hechos de amplio consenso.
+   Imágenes: archivos de Wikimedia Commons (se cargan por Internet).
+   Enlaces: UNESCO, NZHistory, English Heritage (comprobados) y artículo de Wikipedia.
+   ============================================================ */
+const FALLBACK = [
+{ id:'fb-altamira', wiki:'Cueva de Altamira', k:'o', y:-25000, y2:-14000, fl:'aP', reg:'EU', cat:'ar', civ:'Paleolítico superior', place:'Santillana del Mar, Cantabria (España)', people:['Marcelino Sanz de Sautuola'], dt:'Paleolítico superior (el conjunto cantábrico abarca varias decenas de miles de años)', nt:'Su autenticidad fue rechazada por buena parte de la comunidad científica hasta comienzos del siglo XX.',
+  sum:'Cueva de Cantabria con pinturas y grabados del Paleolítico superior, célebre por su gran techo polícromo con bisontes. Sanz de Sautuola la estudió y defendió su antigüedad a finales del siglo XIX, pero numerosos especialistas la consideraron una falsificación hasta que, en 1902, Émile Cartailhac reconoció públicamente su error.',
+  ctx:'En la década de 1870 todavía no se aceptaba que los humanos del Paleolítico hubieran creado arte de tal calidad. Esa idea condicionó la recepción del hallazgo.',
+  dev:'Sanz de Sautuola publicó en 1880 su estudio sobre la cueva y relacionó las pinturas con objetos del Paleolítico hallados en ella. Sus conclusiones fueron discutidas en congresos y rechazadas por especialistas franceses y de otros países.',
+  cons:'El hallazgo de otras cuevas con arte parietal en Francia llevó a revisar el juicio sobre Altamira y, en 1902, a su reconocimiento. La UNESCO la inscribió en 1985 dentro del conjunto «Cueva de Altamira y arte rupestre paleolítico de la Cornisa Cantábrica», ampliado en 2008.',
+  time:[['1880','Sanz de Sautuola publica su estudio sobre la cueva.'],['1902','Cartailhac reconoce públicamente que se había equivocado al rechazar su autenticidad.'],['1985','La UNESCO inscribe la cueva en la Lista del Patrimonio Mundial.']],
+  img:{f:'12_Vista_general_del_techo_de_polícromos.jpg',a:'Museo de Altamira y D. Rodríguez',l:'CC BY-SA 3.0'}, refs:[['UNESCO: Cueva de Altamira y arte rupestre paleolítico de la Cornisa Cantábrica','https://whc.unesco.org/en/list/310']], q:'lim' },
+{ id:'fb-guiza', wiki:'Gran Pirámide de Guiza', k:'o', y:-2560, fl:'a', reg:'AF', cat:'ar', civ:'Antiguo Egipto (Imperio Antiguo)', place:'Guiza (Egipto)', people:['Keops'], dt:'c. 2560 a. C.', nt:'',
+  sum:'Tumba monumental del faraón Keops (Jufu), de la dinastía IV, levantada hacia 2560 a. C. Forma parte del conjunto de Guiza y es la única de las siete maravillas del mundo antiguo que sigue en pie.',
+  ctx:'Durante el Imperio Antiguo, los faraones se hacían construir grandes tumbas de piedra. Las pirámides de Guiza se asocian a Keops, Kefrén y Micerino.',
+  dev:'Los papiros hallados en 2013 en Wadi al-Jarf, que incluyen el diario de un funcionario llamado Merer, documentan el transporte de bloques de piedra caliza para la pirámide de Keops. Es una de las pocas fuentes contemporáneas sobre su construcción.',
+  cons:'La pirámide se convirtió en símbolo del Antiguo Egipto. Su zona arqueológica fue inscrita por la UNESCO en 1979 como «Menfis y su necrópolis».',
+  time:[['c. 2560 a. C.','Construcción durante el reinado de Keops (fecha aproximada).'],['2013','Descubrimiento de los papiros de Wadi al-Jarf.']],
+  img:{f:'Kheops-Pyramid.jpg',a:'Nina',l:'CC BY 2.5'}, refs:[['UNESCO: Menfis y su necrópolis – zonas de las pirámides desde Guiza hasta Dahshur','https://whc.unesco.org/en/list/86']], q:'lim' },
+{ id:'fb-persepolis', wiki:'Persépolis', k:'o', y:-518, fl:'a', reg:'OP', cat:'ar', civ:'Imperio aqueménida', place:'Fars (Irán)', people:['Darío I','Jerjes I','Alejandro Magno'], dt:'Fundada hacia 518 a. C.; incendiada en 330 a. C.', nt:'Las fuentes grecolatinas atribuyen el incendio de 330 a. C. a Alejandro; sus motivos (venganza, decisión política o accidente) se debaten.',
+  sum:'Capital ceremonial del Imperio aqueménida, cuya construcción impulsó Darío I hacia 518 a. C. Sus palacios y relieves muestran a delegaciones de todo el imperio. Fue incendiada en 330 a. C. tras la entrada de Alejandro Magno.',
+  ctx:'El Imperio aqueménida, fundado por Ciro II, se extendía desde Anatolia y Egipto hasta el valle del Indo. Persépolis era un centro de ceremonias más que una ciudad administrativa principal.',
+  dev:'Darío I inició la gran terraza y sus primeros palacios; Jerjes I y sus sucesores continuaron las obras. Las fuentes antiguas (Diodoro, Plutarco, Arriano, Quinto Curcio) narran el incendio con versiones distintas.',
+  cons:'El conjunto quedó en ruinas y fue redescubierto por viajeros y arqueólogos. La UNESCO lo inscribió en 1979.',
+  time:[['c. 518 a. C.','Inicio de la construcción bajo Darío I (fecha aproximada).'],['330 a. C.','Incendio del palacio tras la llegada de Alejandro Magno.'],['1979','Inscripción en la Lista del Patrimonio Mundial de la UNESCO.']],
+  img:{f:'Persépolis,_Irán,_2016-09-24,_DD_10.jpg'}, refs:[['UNESCO: Persépolis','https://whc.unesco.org/en/list/114']], q:'lim' },
+{ id:'fb-partenon', wiki:'Partenón', k:'o', y:-447, y2:-432, fl:'', reg:'EU', cat:'ar', civ:'Grecia clásica (Atenas)', place:'Acrópolis de Atenas (Grecia)', people:['Pericles','Fidias','Ictino','Calícrates'], dt:'Construido entre 447 y 432 a. C.', nt:'',
+  sum:'Templo dedicado a Atenea en la Acrópolis de Atenas, construido entre 447 y 432 a. C. por iniciativa política de Pericles. Sus arquitectos fueron Ictino y Calícrates, y la decoración escultórica estuvo dirigida por Fidias.',
+  ctx:'Tras las guerras médicas, Atenas reconstruyó la Acrópolis. El programa edilicio de Pericles se financió en parte con los recursos de la Liga de Delos, algo que ya criticaron sus contemporáneos.',
+  dev:'El edificio combina elementos dóricos y jónicos. Alojó la estatua criselefantina de Atenea Partenos. A lo largo de los siglos fue iglesia cristiana y mezquita.',
+  cons:'En 1687, durante el asedio veneciano de Atenas, el edificio, usado por los otomanos como depósito de pólvora, sufrió una explosión que destruyó buena parte de su estructura. La Acrópolis fue inscrita por la UNESCO en 1987.',
+  time:[['447 a. C.','Comienzo de las obras.'],['432 a. C.','Finalización de la decoración escultórica del frontón.'],['1687','Explosión durante el asedio veneciano.'],['1987','La Acrópolis de Atenas es inscrita en la Lista del Patrimonio Mundial.']],
+  img:{f:'The_Parthenon_in_Athens.jpg'}, refs:[['UNESCO: Acrópolis de Atenas','https://whc.unesco.org/en/list/404']], q:'sol' },
+{ id:'fb-terracota', wiki:'Ejército de terracota', k:'o', y:-210, fl:'a', reg:'AS', cat:'ar', civ:'Dinastía Qin', place:'Xi\'an, Shaanxi (China)', people:['Qin Shi Huang'], dt:'Siglo III a. C.; descubierto en 1974', nt:'',
+  sum:'Conjunto de figuras de terracota enterradas junto al mausoleo de Qin Shi Huang, el primer emperador de China, fallecido en 210 a. C. Fue descubierto en 1974 por campesinos que excavaban un pozo cerca de Xi\'an.',
+  ctx:'Qin Shi Huang unificó China en 221 a. C. y dedicó parte de su reinado a preparar su tumba.',
+  dev:'Las fosas contienen miles de figuras de guerreros, caballos y carros. Las fuentes antiguas conservadas describen la tumba del emperador, pero no mencionan este ejército, por lo que su hallazgo fue una sorpresa arqueológica.',
+  cons:'Las excavaciones, que continúan, han aportado información sobre la organización militar y las técnicas artesanales de la época. La UNESCO inscribió el mausoleo en 1987.',
+  time:[['221 a. C.','Qin Shi Huang unifica China.'],['210 a. C.','Muerte del emperador.'],['1974','Descubrimiento de las fosas.'],['1987','Inscripción en la Lista del Patrimonio Mundial.']],
+  img:{f:'Terrakottaarmén-1.jpg',a:'David Castor',l:'Dominio público'}, refs:[['UNESCO: Mausoleo del primer emperador Qin','https://whc.unesco.org/en/list/441']], q:'lim' },
+{ id:'fb-hattin', wiki:'Batalla de los Cuernos de Hattin', k:'e', y:1187, fl:'', reg:'OP', cat:'gu', civ:'Cruzados y ayubíes', place:'Hattin, Galilea (Israel)', people:['Saladino','Guy de Lusignan'], md:'7-4', dt:'4 de julio de 1187', nt:'',
+  sum:'El 4 de julio de 1187, el ejército de Saladino derrotó cerca de Hattin, en Galilea, a las fuerzas del reino cruzado de Jerusalén dirigidas por Guy de Lusignan. La derrota abrió el camino a la reconquista musulmana de Jerusalén.',
+  ctx:'Saladino había unificado Egipto y Siria bajo su autoridad. En 1187 los conflictos con el reino de Jerusalén se reavivaron.',
+  dev:'El ejército cruzado marchó hacia Tiberíades en pleno verano, con escasez de agua, y fue rodeado y destruido. Guy de Lusignan fue capturado.',
+  cons:'Saladino tomó Jerusalén el 2 de octubre de 1187. La noticia contribuyó a que se convocase la Tercera Cruzada (1189–1192).',
+  time:[['4 de julio de 1187','Batalla de Hattin.'],['2 de octubre de 1187','Saladino toma Jerusalén.'],['1189','Comienza la Tercera Cruzada.']],
+  img:{f:'Saladin_Guy.jpg',a:'Matthew Paris',l:'Dominio público'}, imgNote:'Ilustración medieval (siglo XIII), posterior al hecho; no es una imagen contemporánea de la batalla.', refs:[], q:'sol' },
+{ id:'fb-musa', wiki:'Mansa Musa', k:'b', y:1280, y2:1337, fl:'a', reg:'AF', cat:'pe', civ:'Imperio de Malí', place:'Malí', people:['Mansa Musa'], dt:'Reinó c. 1312–1337; peregrinación a La Meca en 1324', nt:'Los relatos sobre su riqueza proceden de fuentes árabes posteriores; las cifras modernas sobre su fortuna carecen de base cuantificable.',
+  sum:'Gobernante del Imperio de Malí en el siglo XIV. Su peregrinación a La Meca en 1324 pasó por El Cairo, donde sus gastos y regalos en oro quedaron registrados por cronistas árabes y reforzaron la fama del imperio.',
+  ctx:'Malí controlaba rutas del comercio transahariano, entre ellas las del oro. Su islamización era un elemento central de su proyección política.',
+  dev:'Tras el viaje, el Atlas Catalán de 1375 representó a un «rey de Malí» con corona y una pepita de oro, prueba de que su fama llegó al Mediterráneo.',
+  cons:'Su reinado se asocia con la consolidación de Tombuctú como centro de comercio y saber. La información disponible procede en gran parte de autores como al-Umari e Ibn Jaldún.',
+  time:[['c. 1312','Comienzo de su reinado (fecha aproximada).'],['1324','Peregrinación a La Meca.'],['c. 1337','Fin de su reinado y probable año de su muerte.']],
+  img:{f:'Catalan_Atlas_BNF_Sheet_6_Mansa_Musa_(cropped).jpg',a:'Atribuido a Abraham Cresques (1375)',l:'Dominio público'}, imgNote:'Representación cartográfica de 1375, posterior al personaje; no es un retrato del natural.', refs:[], q:'lim' },
+{ id:'fb-lalibela', wiki:'Lalibela', k:'o', y:1200, fl:'a', reg:'AF', cat:'ar', civ:'Etiopía cristiana (dinastía Zagwe)', place:'Lalibela, Amhara (Etiopía)', people:['Lalibela'], dt:'Siglos XII–XIII', nt:'La atribución al rey Lalibela y su cronología exacta proceden de tradición e inscripciones tardías.',
+  sum:'Conjunto de iglesias excavadas en la roca en el norte de Etiopía, atribuidas tradicionalmente al rey Lalibela, de la dinastía Zagwe, entre finales del siglo XII y comienzos del XIII. Es hoy un lugar de peregrinación cristiana ortodoxa.',
+  ctx:'El cristianismo llegó a Etiopía en la Antigüedad tardía a través del reino de Axum. La dinastía Zagwe gobernó la región antes del auge salomónico.',
+  dev:'Las iglesias están talladas en bloques de roca volcánica y conectadas por túneles y zanjas. La Iglesia de San Jorge tiene planta de cruz.',
+  cons:'Sigue siendo un centro religioso vivo. La UNESCO inscribió Lalibela en 1978, entre los primeros sitios de la Lista del Patrimonio Mundial.',
+  time:[['Siglos XII–XIII','Excavación de las iglesias.'],['1978','Inscripción en la Lista del Patrimonio Mundial.']],
+  img:{f:'Skyline_Lalibela_01.jpg',a:'Armin Hamm',l:'CC BY-SA 2.5'}, refs:[['UNESCO: Iglesias rupestres de Lalibela','https://whc.unesco.org/en/list/18']], q:'lim' },
+{ id:'fb-hastings', wiki:'Batalla de Hastings', k:'e', y:1066, fl:'', reg:'EU', cat:'gu', civ:'Normandos y anglosajones', place:'Battle, East Sussex (Reino Unido)', people:['Guillermo el Conquistador','Haroldo II'], md:'10-14', dt:'14 de octubre de 1066 (calendario juliano)', nt:'La muerte de Haroldo por una flecha en el ojo, como parece mostrar el Tapiz de Bayeux, es una interpretación debatida.',
+  sum:'El 14 de octubre de 1066, Guillermo, duque de Normandía, derrotó al rey inglés Haroldo Godwinson. Haroldo murió en la batalla. Fue el paso decisivo de la conquista normanda de Inglaterra.',
+  ctx:'La muerte de Eduardo el Confesor, a comienzos de 1066, abrió una disputa sucesoria entre Haroldo, Guillermo y el rey noruego Harald Hardrada.',
+  dev:'Haroldo derrotó a Harald Hardrada en Stamford Bridge y marchó hacia el sur para enfrentarse a Guillermo, que había desembarcado en Sussex. La batalla duró buena parte del día.',
+  cons:'Guillermo fue coronado en Westminster el día de Navidad de 1066. La conquista cambió la élite política, la lengua escrita y la propiedad de la tierra en Inglaterra.',
+  time:[['Enero de 1066','Muere Eduardo el Confesor; Haroldo es coronado.'],['14 de octubre de 1066','Batalla de Hastings.'],['25 de diciembre de 1066','Guillermo es coronado rey en Westminster.']],
+  img:{f:'Bayeux_Tapestry_scene57_Harold_death.jpg',a:'Myrabella',l:'Dominio público'}, imgNote:'Escena del Tapiz de Bayeux (siglo XI), elaborado poco después de los hechos.', refs:[['English Heritage: 1066 Battle of Hastings, Abbey and Battlefield – historia','https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/history-and-stories/history/']], q:'sol' },
+{ id:'fb-machu', wiki:'Machu Picchu', k:'o', y:1450, fl:'a', reg:'AM', cat:'ar', civ:'Imperio incaico', place:'Cuzco (Perú)', people:['Pachacútec','Hiram Bingham'], dt:'Siglo XV; dataciones de 2021 apuntan a c. 1420', nt:'Las dataciones por radiocarbono publicadas en 2021 sugieren una ocupación anterior a la tradicionalmente aceptada.',
+  sum:'Ciudadela inca situada en los Andes peruanos, que se interpreta como una finca real vinculada al Inca Pachacútec. Estudios por radiocarbono publicados en 2021 sugieren que fue ocupada desde c. 1420, antes de lo que se creía.',
+  ctx:'El Imperio incaico se expandió desde Cuzco durante el siglo XV. Las fincas reales servían como residencias y centros de producción y ceremonia.',
+  dev:'El sitio fue abandonado tras la conquista española y no fue arrasado. Hiram Bingham lo dio a conocer internacionalmente en 1911, aunque los habitantes de la zona conocían su existencia.',
+  cons:'Hoy es uno de los principales destinos turísticos de América del Sur y su gestión plantea retos de conservación. La UNESCO lo inscribió en 1983.',
+  time:[['c. 1420–1450','Ocupación inicial según dataciones recientes y la cronología tradicional.'],['1911','Expedición de Hiram Bingham.'],['1983','Inscripción en la Lista del Patrimonio Mundial.']],
+  img:{f:'Machu_Picchu,_Peru_(2018).jpg',a:'Zielonamapa.pl',l:'CC BY-SA 2.0'}, refs:[['UNESCO: Santuario histórico de Machu Picchu','https://whc.unesco.org/en/list/274']], q:'lim' },
+{ id:'fb-colon', wiki:'Primer viaje de Colón', k:'e', y:1492, y2:1493, fl:'', reg:'AM', cat:'ex', civ:'Corona de Castilla', place:'De Palos de la Frontera (España) a las Antillas', people:['Cristóbal Colón'], md:'10-12', dt:'3 de agosto de 1492 – marzo de 1493; llegada a las Antillas el 12 de octubre de 1492 (calendario juliano)', nt:'«Descubrimiento» es un término eurocéntrico: las tierras llevaban milenios habitadas. La isla de la primera llegada (Guanahaní) se discute.',
+  sum:'La expedición de Cristóbal Colón salió de Palos de la Frontera el 3 de agosto de 1492 con tres naves y llegó a las Antillas el 12 de octubre (fecha en calendario juliano). Inició el contacto continuado entre Europa y América.',
+  ctx:'Tras la toma de Granada, los Reyes Católicos firmaron con Colón las Capitulaciones de Santa Fe (abril de 1492) para buscar una ruta marítima hacia Asia.',
+  dev:'La expedición tocó tierra en una isla de las Bahamas que los lucayos llamaban Guanahaní; su identificación exacta es objeto de debate. Después exploró Cuba y La Española. Colón regresó en 1493.',
+  cons:'Los viajes posteriores dieron lugar a la colonización europea de América, con consecuencias demográficas devastadoras para las poblaciones indígenas, cuya magnitud se discute entre los especialistas.',
+  time:[['Abril de 1492','Capitulaciones de Santa Fe.'],['3 de agosto de 1492','Salida de Palos de la Frontera.'],['12 de octubre de 1492','Llegada a las Bahamas.'],['Marzo de 1493','Regreso a Castilla.']],
+  img:{f:'Columbus_Taking_Possession.jpg',a:'L. Prang & Co. (1893)',l:'Dominio público'}, imgNote:'Cromolitografía de 1893: representación muy posterior al hecho, no una imagen de la época.', refs:[], q:'sol' },
+{ id:'fb-taj', wiki:'Taj Mahal', k:'o', y:1632, fl:'a', reg:'AS', cat:'ar', civ:'Imperio mogol', place:'Agra (India)', people:['Shah Jahan','Mumtaz Mahal'], dt:'Construcción desde c. 1632; el conjunto se completó hacia 1653', nt:'Las fuentes difieren en las fechas de construcción; la atribución del diseño a un único arquitecto es tradicional pero incierta.',
+  sum:'Mausoleo de mármol blanco que el emperador mogol Shah Jahan mandó construir en Agra para su esposa Mumtaz Mahal, fallecida en 1631. La construcción se inició hacia 1632 y el complejo se terminó hacia 1653.',
+  ctx:'El Imperio mogol vivía un periodo de gran prosperidad y de mecenazgo artístico bajo Shah Jahan.',
+  dev:'El conjunto incluye el mausoleo, una mezquita, un edificio de recepción y jardines. Combina tradiciones arquitectónicas persas, islámicas e indias.',
+  cons:'Es uno de los monumentos más conocidos del mundo. La UNESCO lo inscribió en 1983.',
+  time:[['1631','Muere Mumtaz Mahal.'],['c. 1632','Comienzo de la construcción.'],['c. 1653','Finalización del conjunto.'],['1983','Inscripción en la Lista del Patrimonio Mundial.']],
+  img:{f:'Taj_Mahal_(Edited).jpeg',a:'Yann; editada por Jim Carter',l:'CC BY-SA 4.0'}, refs:[['UNESCO: Taj Mahal','https://whc.unesco.org/en/list/252']], q:'lim' },
+{ id:'fb-bastilla', wiki:'Toma de la Bastilla', k:'e', y:1789, fl:'', reg:'EU', cat:'po', civ:'Francia revolucionaria', place:'París (Francia)', people:['Luis XVI','Bernard-René de Launay'], md:'7-14', dt:'14 de julio de 1789', nt:'',
+  sum:'El 14 de julio de 1789, una multitud parisina tomó la Bastilla, fortaleza que servía de prisión estatal y símbolo del poder real. El hecho se convirtió en emblema de la Revolución francesa.',
+  ctx:'Tras la reunión de los Estados Generales y la proclamación de la Asamblea Nacional, el despido de Necker y la concentración de tropas alrededor de París aumentaron la tensión.',
+  dev:'Los sublevados buscaban armas y pólvora. Tras varias horas de enfrentamiento, la guarnición se rindió. El gobernador, Bernard-René de Launay, fue asesinado. La Bastilla albergaba pocos presos en ese momento.',
+  cons:'La fortaleza fue demolida. El 26 de agosto de 1789 se aprobó la Declaración de los Derechos del Hombre y del Ciudadano. El 14 de julio es la fiesta nacional francesa.',
+  time:[['14 de julio de 1789','Toma de la Bastilla.'],['26 de agosto de 1789','Declaración de los Derechos del Hombre y del Ciudadano.']],
+  img:{f:'Prise_de_la_Bastille.jpg',a:'Jean-Pierre Houël (1789)',l:'Dominio público'}, imgNote:'Pintura de Houël, de 1789, casi contemporánea del hecho.', refs:[], q:'sol' },
+{ id:'fb-waitangi', wiki:'Tratado de Waitangi', k:'e', y:1840, fl:'', reg:'OC', cat:'po', civ:'Nueva Zelanda', place:'Waitangi (Nueva Zelanda)', people:['William Hobson'], md:'2-6', dt:'6 de febrero de 1840', nt:'Las versiones en inglés y en maorí difieren en aspectos esenciales, sobre todo en los términos de soberanía y autoridad.',
+  sum:'El 6 de febrero de 1840, representantes de la Corona británica, con William Hobson, y jefes maoríes firmaron en Waitangi un tratado que sigue siendo el texto fundacional de la Nueva Zelanda moderna. Las versiones en inglés y en maorí no coinciden en puntos clave.',
+  ctx:'Hacia 1840 crecían los asentamientos europeos y la presión para establecer una autoridad formal en las islas.',
+  dev:'El tratado circuló después por el país y fue firmado por muchos otros jefes a lo largo de los meses siguientes. Las diferencias de traducción sobre conceptos como soberanía y autoridad (kāwanatanga y rangatiratanga) han sido fuente de disputas.',
+  cons:'Los conflictos por tierras y derechos persistieron en el siglo XIX. En 1975 se creó el Tribunal de Waitangi para investigar reclamaciones por incumplimientos del tratado.',
+  time:[['6 de febrero de 1840','Primera firma en Waitangi.'],['1975','Creación del Tribunal de Waitangi.']],
+  img:{f:'Treatyofwaitangi.jpg',l:'Dominio público'}, imgNote:'Reproducción del documento.', refs:[['NZHistory: La firma del Tratado de Waitangi','https://nzhistory.govt.nz/the-treaty-of-waitangi-is-signed'],['NZHistory: El Tratado en breve','https://nzhistory.govt.nz/politics/treaty/the-treaty-in-brief']], q:'sol' },
+{ id:'fb-apolo11', wiki:'Apolo 11', k:'e', y:1969, fl:'', reg:'GL', cat:'ex', civ:'Programa Apolo (NASA)', place:'Mar de la Tranquilidad (Luna)', people:['Neil Armstrong','Buzz Aldrin','Michael Collins'], md:'7-20', dt:'20 de julio de 1969', nt:'',
+  sum:'El 20 de julio de 1969, el módulo lunar «Eagle» de la misión Apolo 11 alunizó en el Mar de la Tranquilidad con Neil Armstrong y Buzz Aldrin a bordo. Michael Collins permaneció en órbita lunar. Fue la primera vez que seres humanos pisaron otro cuerpo celeste.',
+  ctx:'En 1961 el presidente Kennedy fijó el objetivo de llegar a la Luna antes del final de la década, en plena competencia espacial de la Guerra Fría.',
+  dev:'La misión despegó el 16 de julio de 1969. Armstrong y Aldrin recogieron muestras y colocaron instrumentos científicos. Los tres astronautas regresaron a la Tierra el 24 de julio.',
+  cons:'Las muestras lunares impulsaron la geología planetaria. Se realizaron cinco misiones lunares tripuladas más hasta 1972.',
+  time:[['16 de julio de 1969','Lanzamiento.'],['20 de julio de 1969','Alunizaje del módulo Eagle.'],['24 de julio de 1969','Amerizaje en el Pacífico.']],
+  img:{f:'A_Man_on_the_Moon,_AS11-40-5903_(cropped).jpg',a:'Neil A. Armstrong (NASA), 1969',l:'Dominio público'}, imgNote:'Fotografía del 20 de julio de 1969: Buzz Aldrin, fotografiado por Armstrong.', refs:[], q:'sol' }
+];
+/* ============================================================
+   5. APLICACIÓN
+   ============================================================ */
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+function h(tag,attrs,...kids){
+  const e=document.createElement(tag);
+  if(attrs)for(const k in attrs){const v=attrs[k];if(v==null||v===false)continue;
+    if(k==='class')e.className=v;else if(k==='text')e.textContent=v;
+    else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);
+    else e.setAttribute(k,v===true?'':v);}
+  for(const c of kids.flat(2)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}
+  return e;
+}
+const IC={
+ heart:'<path d="M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5c0 6.1-8 11-8 11z"/>',
+ bookmark:'<path d="M6 3.5h12v17l-6-4.2-6 4.2z"/>',
+ share:'<path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12v7.5h14V12"/>',
+ compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+ filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',
+ lib:'<path d="M5 4h4v16H5zM11 4h4v16h-4zM17.5 5l3 .8-3.6 14.2-3-.8z"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
+ home:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ close:'<path d="M6 6l12 12M18 6 6 18"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',
+ edit:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',
+ pin:'<path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>',
+ ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/>',
+ pause:'<path d="M9 6v12M15 6v12" stroke-width="3"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>'
+};
+function ic(n){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','i');s.setAttribute('aria-hidden','true');s.innerHTML=IC[n]||'';return s;}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const norm=t=>String(t||'').normalize('NFC').replace(/_/g,' ').trim().toLowerCase();
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const REG={EU:'Europa',AF:'África',OP:'Oriente Próximo',AS:'Asia',AM:'América',OC:'Oceanía',GL:'Global'};
+const CAT={gu:'Guerras y batallas',im:'Imperios y civilizaciones',pe:'Personajes históricos',ci:'Ciencia y medicina',ar:'Arte y arquitectura',re:'Religión y filosofía',ex:'Exploraciones y descubrimientos',po:'Política y revoluciones',te:'Tecnología',cu:'Cultura y sociedad'};
+const ERAS=[['pre','Prehistoria'],['ant','Edad Antigua'],['med','Edad Media'],['mod','Edad Moderna'],['con','Edad Contemporánea'],['xx','Siglos XX y XXI']];
+const ERA=Object.fromEntries(ERAS);
+const QL={sol:'Documentación sólida',lim:'Documentación limitada',apr:'Fecha aproximada'};
+const REGW={EU:.75,AS:1.1,AF:1.25,AM:1.1,OP:1,OC:1.5,GL:.7};
+
+/* ---------- Utilidades de fecha ---------- */
+function eraOf(y,fl){ if(fl&&fl.indexOf('P')>=0)return 'pre'; if(y<-3000)return 'pre'; if(y<476)return 'ant'; if(y<1492)return 'med'; if(y<1789)return 'mod'; if(y<1914)return 'con'; return 'xx'; }
+function roman(n){const m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let r='';for(const[v,s]of m)while(n>=v){r+=s;n-=v;}return r;}
+function century(y){ if(y<-10000)return ''; const n=Math.ceil(Math.abs(y)/100); return 'Siglo '+roman(n)+(y<0?' a. C.':''); }
+function grp(n){n=Math.abs(n);return n>=10000?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' '):String(n);}
+function fy(y){return y<0?grp(y)+' a. C.':String(y);}
+function yearBig(c){
+  if(c.unc||c.y==null)return '';
+  const ap=(c.fl||'').match(/[ad]/)?'c. ':'';
+  if(c.y2!=null&&c.y2!==c.y){
+    if(c.y<0&&c.y2<0)return ap+grp(c.y)+'–'+grp(c.y2)+' a. C.';
+    if(c.y<0)return ap+grp(c.y)+' a. C.–'+c.y2;
+    return ap+c.y+'–'+c.y2;
+  }
+  return ap+fy(c.y);
+}
+function dateSmall(c){
+  if(c.dt)return c.dt;
+  if(c.md){const[m,d]=c.md.split('-').map(Number);return d+' de '+MESES[m-1]+' de '+fy(c.y);}
+  return '';
+}
+function julNote(c){
+  if(c.y==null||c.unc)return '';
+  if(c.y<1582&&(c.md||/\d{1,2} de [a-zé]+/i.test(c.dt||'')||c.otd))
+    return 'Fecha anterior a 1582: la historiografía suele citarla según el calendario juliano; su equivalente gregoriano proléptico es posterior en varios días. Comprueba en el artículo qué calendario usa.';
+  if(c.y<1582&&c.y>-4000&&!(c.fl||'').includes('a'))return 'Los años anteriores a 1582 se computan por convención en calendario juliano.';
+  return '';
+}
+function qualityOf(c){
+  if(c.unc)return 'lim';
+  if((c.fl||'').match(/[ad]/))return 'apr';
+  if(c.q)return c.q;
+  return (c.len||0)>=15000?'sol':'lim';
+}
+const disp=c=>String(c.title||'').replace(/\s*\([^)]*\)\s*$/,'')||c.title;
+const wikiUrl=t=>'https://es.wikipedia.org/wiki/'+encodeURIComponent(String(t).replace(/ /g,'_')).replace(/%3A/g,':');
+const fileUrl=f=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(String(f).replace(/ /g,'_'));
+const fileSrc=(f,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(String(f).replace(/ /g,'_'))+'?width='+(w||1080);
+function countryOf(p){const m=String(p||'').match(/\(([^)]+)\)\s*$/);return m?m[1]:'';}
+function clipTxt(s,max){
+  s=String(s||'').replace(/\s+/g,' ').trim(); if(s.length<=max)return s;
+  let c=s.slice(0,max); const k=Math.max(c.lastIndexOf('. '),c.lastIndexOf('; '));
+  if(k>max*.55)return c.slice(0,k+1);
+  c=c.replace(/\s+\S*$/,''); return c+'…';
+}
+function cleanExtract(s,strip){
+  s=String(s||'').replace(/\[\d+\]/g,'').replace(/\s*\n+\s*/g,' ').replace(/\s+/g,' ').trim();
+  if(strip){ // quita el primer paréntesis largo (pronunciación, fechas de nacimiento…) solo para el resumen del reel
+    s=s.replace(/^(.{0,250}?)\s*\(([^()]{36,})\)/,'$1');
+  }
+  return s;
+}
+
+/* ---------- Almacenamiento local ---------- */
+const PFX='hr1:';
+const LS=(function(){
+  let ok=true;const mem={};
+  try{const k=PFX+'__t';localStorage.setItem(k,'1');localStorage.removeItem(k);}catch(e){ok=false;}
+  return{ok,
+    raw(k){try{return ok?localStorage.getItem(PFX+k):(mem[k]==null?null:mem[k]);}catch(e){return null;}},
+    del(k){try{if(ok)localStorage.removeItem(PFX+k);else delete mem[k];}catch(e){}},
+    put(k,s){try{if(ok)localStorage.setItem(PFX+k,s);else mem[k]=s;return true;}catch(e){return false;}},
+    keys(){const r=[];try{if(ok){for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(PFX)===0)r.push(k.slice(PFX.length));}}else r.push(...Object.keys(mem));}catch(e){}return r;}
+  };
+})();
+let corrupt=0,quotaWarned=false;
+function load(k,def,valid){
+  const raw=LS.raw(k); if(raw==null)return def;
+  try{const v=JSON.parse(raw); if(valid&&!valid(v))throw new Error('forma');return v;}
+  catch(e){corrupt++;LS.del(k);return def;}
+}
+const isArr=Array.isArray, isObj=v=>v&&typeof v==='object'&&!isArr(v);
+const S={
+  prefs:Object.assign({auto:true,dur:15,kb:true,dyn:true},load('prefs',{},isObj)),
+  likes:load('likes',[],isArr), saves:load('saves',[],isArr), hist:load('hist',[],isArr),
+  cols:load('cols',[],isArr), cards:load('cards',{},isObj), seen:load('seen',[],isArr),
+  last:load('last',[],isArr), bad:load('bad',[],isArr), wdpool:load('wdpool',[],isArr), tut:load('tut',false), otd:load('otd',null)
+};
+S.hist=S.hist.filter(x=>x&&typeof x.id==='string'); S.cols=S.cols.filter(c=>c&&typeof c.id==='string'&&isArr(c.items));
+function pruneCards(){
+  const keep=new Set([].concat(S.likes,S.saves,S.last,S.hist.slice(0,60).map(x=>x.id)));
+  S.cols.forEach(c=>c.items.forEach(i=>keep.add(i)));
+  for(const id in S.cards)if(!keep.has(id))delete S.cards[id];
+}
+function save(k){
+  let s; try{s=JSON.stringify(S[k]);}catch(e){return false;}
+  if(LS.put(k,s))return true;
+  // cuota: recorta por orden de menor valor y reintenta
+  S.otd=null;LS.del('otd');S.wdpool=[];LS.del('wdpool');pruneCards();
+  if(S.hist.length>40)S.hist.length=40;
+  if(S.seen.length>150)S.seen=S.seen.slice(-150);
+  try{s=JSON.stringify(S[k]);}catch(e){return false;}
+  if(LS.put(k,s))return true;
+  S.hist.length=Math.min(S.hist.length,10);
+  const kc={};for(const id of [].concat(S.likes,S.saves))if(S.cards[id])kc[id]=S.cards[id];S.cards=kc;
+  if(!quotaWarned){quotaWarned=true;toast('Almacenamiento local casi lleno: se ha recortado el historial.');}
+  return LS.put(k,s);
+}
+let saveT={};function saveSoon(k){clearTimeout(saveT[k]);saveT[k]=setTimeout(()=>save(k),400);}
+addEventListener('pagehide',()=>{for(const k in saveT){clearTimeout(saveT[k]);save(k);}});
+function pack(c){
+  return{id:c.id,title:c.title,wiki:c.wiki,k:c.k,y:c.y,y2:c.y2,fl:c.fl,reg:c.reg,cat:c.cat,civ:c.civ,place:c.place,people:c.people,md:c.md,dt:c.dt,nt:c.nt,
+    x:clipTxt(c.x||'',480),im:c.im&&{s:c.im.s,f:c.im.f,a:c.im.a,l:c.im.l},url:c.url,len:c.len,q:c.q,otd:c.otd,unc:c.unc,src:c.src,tag:c.tag,rel:c.rel};
+}
+function cache(c){S.cards[c.id]=pack(c);saveSoon('cards');}
+
+/* ---------- Catálogo ---------- */
+const CATALOG=CATALOG_SRC.split('\n').filter(l=>l.trim()&&l[0]!=='#').map(l=>{
+  const p=l.split('|'); const n=p.length;
+  const dt=n>=14?p[12]:p[11], nt=n>=14?p[13]:p[12];
+  const e={id:'c:'+norm(p[0]),title:p[0],wiki:p[0],key:norm(p[0]),k:p[1],y:parseInt(p[2],10),y2:p[3]?parseInt(p[3],10):null,fl:(p[4]||'').replace(/[^adP]/g,''),
+    reg:p[5],cat:p[6],civ:p[7],place:p[8],people:p[9]?p[9].split(';').map(s=>s.trim()).filter(Boolean):[],md:p[10]||'',dt:dt||'',nt:nt||'',src:'cat'};
+  e.era=eraOf(e.y,e.fl); return e;
+});
+const CAT_BY_KEY={};CATALOG.forEach(e=>CAT_BY_KEY[e.key]=e);
+const FB_BY_KEY={};FALLBACK.forEach(f=>{FB_BY_KEY[norm(f.wiki)]=f;});
+function fbToCard(f){
+  return{id:'c:'+norm(f.wiki),title:f.wiki,wiki:f.wiki,key:norm(f.wiki),k:f.k,y:f.y,y2:f.y2==null?null:f.y2,fl:f.fl||'',reg:f.reg,cat:f.cat,civ:f.civ,place:f.place,people:f.people||[],
+    md:f.md||'',dt:f.dt||'',nt:f.nt||'',src:'fb',era:eraOf(f.y,f.fl),x:f.sum,q:f.q,
+    im:{f:f.img.f,a:f.img.a,l:f.img.l,s:fileSrc(f.img.f,1080),note:f.imgNote},url:wikiUrl(f.wiki)};
+}
+
+/* ---------- Red: Wikipedia / Commons ---------- */
+const WP='https://es.wikipedia.org/w/api.php', CM='https://commons.wikimedia.org/w/api.php';
+async function jget(url,signal,tries,ms){
+  tries=tries==null?1:tries; let err;
+  for(let i=0;i<=tries;i++){
+    const ac=new AbortController(); const to=setTimeout(()=>ac.abort(),ms||12000);
+    const fwd=()=>ac.abort(); if(signal){if(signal.aborted){clearTimeout(to);throw new DOMException('abort','AbortError');}signal.addEventListener('abort',fwd);}
+    try{const r=await fetch(url,{signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();}
+    catch(e){err=e;if(signal&&signal.aborted)throw e;if(i<tries)await sleep(500*(i+1));}
+    finally{clearTimeout(to);if(signal)signal.removeEventListener('abort',fwd);}
+  }
+  throw err;
+}
+function qs(o){return Object.keys(o).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(o[k])).join('&');}
+const apiWP=(o,sig)=>jget(WP+'?'+qs(Object.assign({format:'json',formatversion:2,origin:'*'},o)),sig);
+const apiCM=(o,sig)=>jget(CM+'?'+qs(Object.assign({format:'json',formatversion:2,origin:'*'},o)),sig);
+const BADIMG=/(^|[^a-z])(map|maps|mapa|mapas|locator|location|flag|bandera|logo|escudo|coat[ _]of[ _]arms|icon|icono|blason|seal|sello|insignia|emblem|patch|diagram|diagrama|plano|symbol|signature|firma|wiktionary|stub|ambox|question[ _]book|commons-logo|wikisource|disambig|padlock|loudspeaker)([^a-z]|$)/i;
+const IMG_SKIP=new Set(['batalla de gaugamela']);          // la imagen principal del artículo está mal rotulada (muestra Issos)
+const IMG_FILE={'apolo 11':'A_Man_on_the_Moon,_AS11-40-5903_(cropped).jpg'}; // la imagen principal es una insignia
+function okImg(name){return name&&!/\.(svg|gif|ogg|webm|tif|tiff|pdf|ogv)$/i.test(name)&&!BADIMG.test(String(name).replace(/\.[a-z]+$/i,''));}
+
+/* Enriquece cartas con Wikipedia (lotes de 20). Lanza error si no hay red. */
+async function enrich(cards,signal){
+  const res=new Map(); let netOk=false;
+  for(let i=0;i<cards.length;i+=20){
+    const part=cards.slice(i,i+20);
+    const j=await apiWP({action:'query',redirects:1,prop:'extracts|pageimages|pageprops|info|coordinates|description',exintro:1,explaintext:1,exlimit:'max',exchars:1400,
+      piprop:'thumbnail|name',pithumbsize:1080,ppprop:'disambiguation',inprop:'url',colimit:'max',titles:part.map(c=>c.wiki).join('|')},signal);
+    netOk=true; const q=j.query||{}; const map={};
+    (q.normalized||[]).forEach(n=>map[n.from]=n.to); const rd={};(q.redirects||[]).forEach(r=>rd[r.from]=r.to);
+    const pages={};(q.pages||[]).forEach(p=>pages[p.title]=p);
+    for(const c of part){let t=map[c.wiki]||c.wiki;t=rd[t]||t;const p=pages[t];
+      if(!p||p.missing||p.invalid||(p.pageprops&&p.pageprops.disambiguation!==undefined)){res.set(c,null);continue;}
+      res.set(c,p);}
+  }
+  return res;
+}
+function applyPage(c,p){
+  c.wiki=p.title; c.key=norm(p.title);
+  if(c.src==='cat'||c.src==='fb'){c.id='c:'+c.key;}
+  c.url=p.fullurl||wikiUrl(p.title); c.len=p.length||0; c.desc=p.description||'';
+  c.x=cleanExtract(p.extract||c.x||'');
+  if(p.coordinates&&p.coordinates[0]&&isFinite(p.coordinates[0].lat))c.coord={lat:p.coordinates[0].lat,lon:p.coordinates[0].lon};
+  const fb=FB_BY_KEY[c.key];
+  if(IMG_FILE[c.key]){c.im={f:IMG_FILE[c.key],s:fileSrc(IMG_FILE[c.key],1080)};}
+  else if(IMG_SKIP.has(c.key)){c.im=null;}
+  else if(p.thumbnail&&okImg(p.pageimage)){c.im={f:p.pageimage,s:p.thumbnail.source};}
+  else if(fb&&fb.img){c.im={f:fb.img.f,a:fb.img.a,l:fb.img.l,s:fileSrc(fb.img.f,1080),note:fb.imgNote};}
+  else c.im=null;
+  if(fb){c.q=c.q||fb.q;}
+  return c;
+}
+/* Imagen alternativa: primera imagen del artículo que no sea mapa, bandera, logotipo, etc. */
+async function altImage(c,signal){
+  try{
+    const j=await apiWP({action:'query',prop:'images',imlimit:40,titles:c.wiki,redirects:1},signal);
+    const p=(j.query.pages||[])[0]; if(!p||!p.images)return null;
+    const cand=p.images.map(x=>x.title).filter(t=>okImg(t.replace(/^[^:]+:/,''))).slice(0,6);
+    if(!cand.length)return null;
+    const k=await apiWP({action:'query',prop:'imageinfo',iiprop:'url|size',iiurlwidth:1080,titles:cand.join('|')},signal);
+    const infos=(k.query.pages||[]).filter(x=>x.imageinfo&&x.imageinfo[0]&&x.imageinfo[0].width>=500);
+    infos.sort((a,b)=>cand.indexOf(a.title)-cand.indexOf(b.title));
+    const g=infos[0]; if(!g)return null;
+    return{f:g.title.replace(/^[^:]+:/,'').replace(/ /g,'_'),s:g.imageinfo[0].thumburl||g.imageinfo[0].url};
+  }catch(e){return null;}
+}
+const metaCache={};
+async function imageMeta(file,signal){
+  if(metaCache[file])return metaCache[file];
+  const strip=s=>{try{return new DOMParser().parseFromString(String(s||''),'text/html').body.textContent.replace(/\s+/g,' ').trim();}catch(e){return '';}};
+  const j=await apiCM({action:'query',prop:'imageinfo',titles:'File:'+file.replace(/_/g,' '),iiprop:'url|extmetadata',
+    iiextmetadatafilter:'Artist|LicenseShortName|LicenseUrl|ImageDescription|DateTimeOriginal|Credit|ObjectName|Attribution'},signal);
+  const p=(j.query.pages||[])[0]; const m=p&&p.imageinfo&&p.imageinfo[0]&&p.imageinfo[0].extmetadata||{};
+  const v=k=>m[k]&&strip(m[k].value);
+  const o={artist:v('Artist'),lic:v('LicenseShortName'),licUrl:m.LicenseUrl&&m.LicenseUrl.value,desc:v('ImageDescription'),date:v('DateTimeOriginal'),credit:v('Credit'),name:v('ObjectName')};
+  metaCache[file]=o;return o;
+}
+
+/* ---------- Efemérides ---------- */
+const otdMem={};
+async function fetchOTD(kind,m,d,signal){
+  const key=m+'-'+d+':'+kind; if(otdMem[key])return otdMem[key];
+  if(S.otd&&S.otd.d===m+'-'+d&&S.otd.k&&S.otd.k[kind])return(otdMem[key]=S.otd.k[kind]);
+  const mm=String(m).padStart(2,'0'),dd=String(d).padStart(2,'0');
+  const j=await jget('https://es.wikipedia.org/api/rest_v1/feed/onthisday/'+kind+'/'+mm+'/'+dd,signal);
+  const arr=(j[kind]||[]).filter(x=>x&&typeof x.year==='number'&&x.text).map(x=>{
+    const pgs=(x.pages||[]).filter(p=>p&&(p.titles&&p.titles.normalized||p.title));
+    const nm=p=>(p.titles&&p.titles.normalized)||String(p.title).replace(/_/g,' ');
+    const fname=src=>{try{const seg=String(src).split('/');return decodeURIComponent(String(src).indexOf('/thumb/')>0?seg[seg.length-2]:seg[seg.length-1]);}catch(e){return '';}};
+    const withImg=pgs.find(p=>p.thumbnail&&p.thumbnail.source&&okImg(fname(p.thumbnail.source)));
+    const main=pgs[0];
+    let im=null;
+    if(withImg){let s=withImg.thumbnail.source;const ow=withImg.originalimage&&withImg.originalimage.width;
+      if(ow&&/\/thumb\/.*\/\d+px-/.test(s)){s=s.replace(/\/\d+px-/,'/'+Math.min(960,ow)+'px-');}
+      im={s,s0:withImg.thumbnail.source,of:nm(withImg),f:fname(withImg.thumbnail.source)};}
+    return{y:x.year,t:x.text,p:main?nm(main):'',d:main&&main.description||'',im,
+      rel:pgs.slice(1,5).map(nm)};
+  }).filter(x=>x.p);
+  otdMem[key]=arr;
+  S.otd=(S.otd&&S.otd.d===m+'-'+d)?S.otd:{d:m+'-'+d,k:{}}; S.otd.k[kind]=arr; saveSoon('otd');
+  return arr;
+}
+function otdCard(x,kind,m,d){
+  const key=norm(x.p);
+  const tag=kind==='births'?'Nacimiento':kind==='deaths'?'Fallecimiento':'Acontecimiento';
+  const verb=kind==='births'?'Nació el ':kind==='deaths'?'Falleció el ':'';
+  const c={id:'otd:'+kind+':'+x.y+':'+key,title:x.p,wiki:x.p,key,k:kind==='events'?'e':'b',y:x.y,fl:'',otd:kind,tag,src:'otd',
+    reg:'GL',cat:kind==='events'?'':'pe',civ:'',place:'',people:x.rel||[],md:'',
+    dt:verb+d+' de '+MESES[m-1]+' de '+fy(x.y),x:cleanExtract(x.t)+(kind!=='events'&&x.d?'':''),desc:x.d,
+    era:eraOf(x.y,''),dedupe:key+'|'+x.y,url:wikiUrl(x.p)};
+  if(x.im)c.im={f:x.im.f,s:x.im.s,s0:x.im.s0,of:x.im.of};
+  if(kind!=='events'&&x.d)c.civ=x.d.charAt(0).toUpperCase()+x.d.slice(1);
+  return c;
+}
+async function wikiSearch(q,signal){
+  const j=await apiWP({action:'query',list:'search',srsearch:q,srlimit:12,srnamespace:0,srprop:''},signal);
+  return((j.query&&j.query.search)||[]).map(x=>x.title);
+}
+
+/* ---------- Filtros y selección equilibrada ---------- */
+const FILT={eras:new Set(),cats:new Set(),regs:new Set()};
+function filtCount(){return FILT.eras.size+FILT.cats.size+FILT.regs.size;}
+function matches(e,f){
+  return(!f.eras.size||f.eras.has(e.era||eraOf(e.y,e.fl)))&&(!f.cats.size||f.cats.has(e.cat))&&(!f.regs.size||f.regs.has(e.reg));
+}
+function pickBalanced(cands,n,recent){
+  const out=[],rec=recent.slice(-10);
+  const cnt=(f)=>{const m={};rec.forEach(x=>{const k=f(x);m[k]=(m[k]||0)+1;});return m;};
+  let pool=cands.slice();
+  while(out.length<n&&pool.length){
+    const cr=cnt(x=>x.reg),ce=cnt(x=>x.era),cc=cnt(x=>x.cat);
+    let best=null,bs=-1;
+    for(const e of pool){
+      const w=(REGW[e.reg]||1)/((1+(cr[e.reg]||0))*(1+(ce[e.era]||0))*(1+.5*(cc[e.cat]||0)));
+      const s=w*(.4+Math.random());
+      if(s>bs){bs=s;best=e;}
+    }
+    out.push(best);rec.push(best);if(rec.length>10)rec.shift();pool=pool.filter(x=>x!==best);
+  }
+  return out;
+}
+
+/* ---------- Descubrimiento dinámico (Wikidata SPARQL) ---------- */
+/* Cada carga pide muestras aleatorias (orden por hash con semilla) de varias clases
+   de elementos con artículo en la Wikipedia en español y suficientes interlenguas.
+   Las fechas de Wikidata son solo año: toda carta dinámica se marca «fecha aproximada». */
+const WDQ='https://query.wikidata.org/sparql';
+const WD_GROUPS=[
+  {id:'bat',cls:['Q178561'],cat:'gu',k:'e',sl:30},
+  {id:'war',cls:['Q198','Q188055'],cat:'gu',k:'e',sl:30},
+  {id:'pol',cls:['Q10931','Q124734','Q131569','Q13418847'],cat:'po',k:'e',sl:25},
+  {id:'sit',cls:['Q839954'],cat:'im',k:'o',sl:25}
+];
+const WD_CONT={Q46:'EU',Q48:'AS',Q15:'AF',Q49:'AM',Q18:'AM',Q538:'OC',Q3960:'OC',Q55643:'OC'};
+const WD={pool:[],n:0,busy:null,ok:null,last:0};
+/* Segunda fuente: miembros directos de categorías de la Wikipedia en español (nombres verificados).
+   Sus artículos no traen año: se muestran sin fecha, con época solo si la categoría la implica. */
+const WC=[
+  ['Batallas de la Edad Media','gu','e','EU','med'],['Batallas de la Antigua Grecia','gu','e','EU','ant'],
+  ['Batallas de la Primera Guerra Mundial','gu','e','GL','xx'],['Batallas de la Segunda Guerra Mundial','gu','e','GL','xx'],['Cruzadas','gu','e','OP','med'],
+  ['Yacimientos arqueológicos de Camboya','im','o','AS',''],['Yacimientos arqueológicos de Egipto','im','o','AF',''],['Yacimientos arqueológicos de Perú','im','o','AM',''],
+  ['Yacimientos arqueológicos de Guatemala','im','o','AM',''],['Yacimientos arqueológicos de China','im','o','AS',''],['Yacimientos arqueológicos de Irán','im','o','OP',''],
+  ['Yacimientos arqueológicos de Jordania','im','o','OP',''],['Yacimientos arqueológicos de Turquía','im','o','OP',''],['Yacimientos arqueológicos de Siria','im','o','OP',''],
+  ['Yacimientos arqueológicos de Sudán','im','o','AF',''],['Yacimientos arqueológicos de Etiopía','im','o','AF',''],['Yacimientos arqueológicos de Libia','im','o','AF',''],
+  ['Yacimientos arqueológicos de Irak','im','o','OP',''],['Yacimientos arqueológicos de India','im','o','AS',''],
+  ['Revoluciones del siglo XIX','po','e','GL','con'],['Revoluciones del siglo XX','po','e','GL','xx'],['Tratados de paz','po','e','GL',''],
+  ['Colonialismo','po','e','GL',''],['Rutas comerciales','cu','e','GL',''],['Pandemias','ci','e','GL','']
+];
+function wdQuery(g,seed,lim){
+  return 'SELECT ?item ?title ?date ?sl ?cont WHERE {\n'
+   +' VALUES ?cls {'+g.cls.map(c=>'wd:'+c).join(' ')+'}\n'
+   +' ?item wdt:P31 ?cls; wikibase:sitelinks ?sl. FILTER(?sl>'+g.sl+')\n'
+   +' OPTIONAL{?item wdt:P585 ?d1} OPTIONAL{?item wdt:P580 ?d2} OPTIONAL{?item wdt:P571 ?d3}\n'
+   +' BIND(COALESCE(?d1,?d2,?d3) AS ?date) FILTER(BOUND(?date))\n'
+   +' OPTIONAL{?item wdt:P17/wdt:P30 ?cont}\n'
+   +' ?art schema:about ?item; schema:isPartOf <https://es.wikipedia.org/>; schema:name ?title.\n'
+   +'} ORDER BY MD5(CONCAT(STR(?item),"'+seed+'")) LIMIT '+lim;
+}
+function wdParse(j,g){
+  const m=new Map(), yr=new Date().getFullYear();
+  ((j&&j.results&&j.results.bindings)||[]).forEach(b=>{
+    try{
+      const q=b.item.value.split('/').pop(), title=b.title&&b.title.value, y=parseInt(b.date&&b.date.value,10);
+      if(!/^Q\d+$/.test(q)||!title||!isFinite(y)||y>yr||y<-300000)return;
+      let e=m.get(q); const ct=b.cont&&WD_CONT[b.cont.value.split('/').pop()];
+      if(!e){e={q,title,y,cat:g.cat,k:g.k,reg:'',cs:[]};m.set(q,e);}
+      if(ct&&e.cs.indexOf(ct)<0)e.cs.push(ct);
+    }catch(x){}
+  });
+  return [...m.values()].map(e=>{e.reg=e.cs.length===1?e.cs[0]:'GL';delete e.cs;return e;});
+}
+async function wdFetch(g){
+  const seed=Math.random().toString(36).slice(2,8);
+  const url=WDQ+'?format=json&query='+encodeURIComponent(wdQuery(g,seed,45));
+  return wdParse(await jget(url,null,0,20000),g);
+}
+async function wcFetch(c){
+  const j=await apiWP({action:'query',list:'categorymembers',cmtitle:'Categoría:'+c[0],cmtype:'page',cmnamespace:0,cmlimit:500});
+  const ms=((j&&j.query&&j.query.categorymembers)||[]).map(m=>m.title).filter(t=>t&&!/^(Lista|Anexo)\b|desambiguaci/i.test(t));
+  const out=[];ms.sort(()=>Math.random()-.5);
+  ms.slice(0,14).forEach(t=>out.push({q:'wc:'+norm(t),title:t,y:null,cat:c[1],k:c[2],reg:c[3],era:c[4],wc:c[0]}));
+  return out;
+}
+function wdCard(e){
+  if(e.wc)return{id:'w:'+e.q,title:e.title,wiki:e.title,key:norm(e.title),k:e.k,y:null,y2:null,fl:'',q:'lim',reg:e.reg||'GL',cat:e.cat,civ:'',place:'',people:[],md:'',
+    dt:'Fecha: consulta el artículo',nt:'Artículo hallado automáticamente en la categoría «'+e.wc+'» de Wikipedia: no forma parte del catálogo curado y no se ha verificado su fecha. La época solo se indica cuando la categoría la implica.',
+    src:'wd',era:e.era||''};
+  return{id:'w:'+e.q,title:e.title,wiki:e.title,key:norm(e.title),k:e.k,y:e.y,y2:null,fl:'a',reg:e.reg||'GL',cat:e.cat,civ:'',place:'',people:[],md:'',
+    dt:'Hacia '+fy(e.y)+' (año según Wikidata; fecha aproximada)',
+    nt:'Elemento hallado automáticamente en Wikidata y Wikipedia: no forma parte del catálogo curado. El año procede de Wikidata y no está verificado; consulta el artículo.',
+    src:'wd',era:eraOf(e.y,'')};
+}
+function wdMerge(arr){
+  const have=new Set(WD.pool.map(e=>e.q));
+  arr.forEach(e=>{if(!have.has(e.q)){have.add(e.q);WD.pool.push(e);}});
+  if(WD.pool.length>400)WD.pool=WD.pool.slice(-400);
+}
+/* Lanza (si procede) una ronda de consultas en paralelo; nunca lanza error. */
+function wdRefresh(){
+  if(!S.prefs.dyn||WD.busy||WD.n>=6)return WD.busy||Promise.resolve();
+  if(navigator.onLine===false)return Promise.resolve();
+  WD.n++;
+  const cats=WC.slice().sort(()=>Math.random()-.5).slice(0,5);
+  WD.busy=Promise.allSettled(WD_GROUPS.map(wdFetch).concat(cats.map(wcFetch))).then(rs=>{
+    let got=0;rs.forEach(r=>{if(r.status==='fulfilled'){wdMerge(r.value);got+=r.value.length;}});
+    WD.ok=got>0; WD.last=Date.now();
+    if(got){S.wdpool=WD.pool.slice(-160);saveSoon('wdpool');}
+  }).catch(()=>{WD.ok=false;}).finally(()=>{WD.busy=null;});
+  return WD.busy;
+}
+/* Candidatos dinámicos vigentes para el filtro f */
+function wdFresh(f,seen,keys){
+  return WD.pool.filter(e=>{e.era=e.era||(e.y!=null?eraOf(e.y,''):'');const k=norm(e.title);return !seen.has(k)&&!keys.has(k)&&S.bad.indexOf(k)<0&&!CAT_BY_KEY[k]&&matches(e,f);});
+}
+
+/* ---------- Feed ---------- */
+const feed=$('#feed'), fill=$('#prog i'), moreEl=$('#more'), ctxEl=$('#ctx'), subEl=$('#sub');
+const F={mode:'explore',gen:0,items:[],keys:new Set(),loading:false,done:false,recent:[],ac:null,otdKind:'events',queue:null,qi:0,rel:null,ids:null,label:'',offline:false,noted:false};
+const reelEls={};
+let activeEl=null, activeIO=null, sentIO=null, sentEl=null;
+const EMPTYF={eras:new Set(),cats:new Set(),regs:new Set()};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+function showMore(on){moreEl.hidden=!on;}
+function sysReel(id,title,text,buttons){
+  return h('section',{class:'sys',id},h('h3',{text:title}),text?h('p',{text}):null,buttons&&buttons.length?h('div',{class:'act'},buttons):null);
+}
+function startFeed(mode,opts){
+  opts=opts||{};
+  if(F.ac)F.ac.abort(); F.ac=new AbortController(); F.gen++;
+  Object.assign(F,{mode,items:[],keys:new Set(),loading:false,done:false,queue:null,qi:0,rel:opts.rel||null,ids:opts.ids||null,label:opts.label||'',offline:false,noted:false,recent:[]});
+  if(activeIO)activeIO.disconnect(); if(sentIO)sentIO.disconnect(); activeEl=null;sentEl=null;
+  for(const k in reelEls)delete reelEls[k];
+  feed.textContent=''; feed.scrollTop=0;
+  feed.append(h('section',{class:'sys',id:'ld',role:'status'},h('div',{class:'spin'}),h('p',{text:'Buscando en la historia…'})));
+  $('#home').hidden=true; setTopUI(); resetProg(false);
+  loadMore(7,true);
+  if(!S.tut)setTimeout(showTutorial,700);
+}
+function setTopUI(){
+  const m=F.mode;
+  $$('#modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));
+  subEl.textContent='';
+  if(m==='today'){
+    [['events','Acontecimientos'],['births','Nacimientos'],['deaths','Fallecimientos']].forEach(([k,t])=>subEl.append(h('button',{type:'button','aria-pressed':String(F.otdKind===k),onclick(){if(F.otdKind!==k){F.otdKind=k;startFeed('today');}}},t)));
+  }
+  let ctx='';
+  if(m==='today'){const d=new Date();ctx='Hoy, '+d.getDate()+' de '+MESES[d.getMonth()]+' · en la historia';}
+  else if(m==='cat'||m==='epoch'){ctx=[...FILT.eras].map(x=>ERA[x]).concat([...FILT.cats].map(x=>CAT[x]),[...FILT.regs].map(x=>REG[x])).join(' · ')||'Selección filtrada';}
+  else if(m==='related'||m==='lib'){ctx=F.label;}
+  ctxEl.textContent=ctx;
+  document.body.classList.toggle('hassub',m==='today'||m==='related'||m==='lib');
+  if(m==='related'||m==='lib')subEl.append(h('button',{type:'button',onclick(){startFeed('explore');}},'← Volver a explorar'));
+  const n=(m==='cat'||m==='epoch')?filtCount():0, b=$('#bfilt .dot'); if(b){b.hidden=!n;b.textContent=n;}
+}
+
+/* Construcción de cartas ------------------------------------------------ */
+async function buildFromCatalog(entries,sig,n){
+  const cards=entries.map(e=>Object.assign({},e)); const res=await enrich(cards,sig); const out=[];
+  const noImg=[];
+  for(const c of cards){
+    const p=res.get(c);
+    if(!p){if(S.bad.indexOf(c.key)<0){S.bad.push(c.key);saveSoon('bad');}continue;}
+    applyPage(c,p);
+    if(c.src==='wd'&&(!c.x||(c.len||0)<4000||CAT_BY_KEY[c.key])){if(S.bad.indexOf(norm(c.title))<0){S.bad.push(norm(c.title));saveSoon('bad');}continue;}
+    if(F.keys.has(c.key))continue;
+    if(!c.im&&!IMG_SKIP.has(c.key))noImg.push(c);
+    out.push(c);
+  }
+  await Promise.all(noImg.slice(0,6).map(async c=>{const a=await altImage(c,sig);if(a){c.im=a;c.im.alt=true;}}));
+  return out.slice(0,n+1);
+}
+async function buildFromOTD(items,sig){
+  const cards=items; let res=new Map();
+  try{res=await enrich(cards,sig);}catch(e){if(sig.aborted)throw e;}
+  for(const c of cards){
+    const p=res.get(c); if(!p)continue;
+    const keep=c.x,im0=c.im,id0=c.id,k0=c.key,src0=c.src;
+    applyPage(c,p); c.intro=c.x; c.x=keep; c.im=im0||c.im; c.id=id0;c.key=k0;c.src=src0;
+    if(c.civ===''&&p.description)c.civ=p.description.charAt(0).toUpperCase()+p.description.slice(1);
+  }
+  return cards;
+}
+function uncCard(title,why){
+  const key=norm(title);
+  return{id:'u:'+key,title,wiki:title,key,k:'o',unc:true,src:'wiki',people:[],fl:'',y:null,reg:'GL',cat:'',civ:'',place:'',md:'',era:'',dt:'Fecha: consulta el artículo',nt:'Artículo hallado por búsqueda en Wikipedia: no pertenece al catálogo curado y su fecha no se ha verificado. '+(why||'')};
+}
+async function prepareToday(sig){
+  const d=new Date(),m=d.getMonth()+1,dd=d.getDate();
+  const arr=await fetchOTD(F.otdKind,m,dd,sig);
+  const pool=arr.map(x=>otdCard(x,F.otdKind,m,dd));
+  F.queue=pickBalanced(pool,pool.length,[]); F.qi=0;
+}
+async function prepareRelated(sig){
+  const r=F.rel; const from=r.from; const v=norm(r.value); const q=[];
+  const base=CATALOG.filter(e=>e.key!==from.key&&S.bad.indexOf(e.key)<0);
+  let cur=[];
+  if(r.type==='person')cur=base.filter(e=>e.people.some(p=>norm(p)===v)||e.key===v||norm(e.title).indexOf(v)>=0);
+  else if(r.type==='civ')cur=base.filter(e=>e.civ&&(norm(e.civ)===v||norm(e.civ).indexOf(v)>=0||v.indexOf(norm(e.civ))>=0));
+  else if(r.type==='place'){const cn=norm(countryOf(r.value)||r.value);cur=base.filter(e=>norm(e.place).indexOf(cn)>=0);}
+  else if(r.type==='era')cur=base.filter(e=>e.era===r.value);
+  else if(r.type==='cat')cur=base.filter(e=>e.cat===r.value);
+  const ord=pickBalanced(cur,cur.length,[]); ord.forEach(e=>q.push(Object.assign({},e)));
+  if(r.type==='person'){
+    try{const t=await wikiSearch(r.value,sig); t.forEach(x=>{const k=norm(x); if(k!==from.key&&!q.some(c=>c.key===k))q.push(uncCard(x,'Resultado de búsqueda de «'+r.value+'».'));});}catch(e){if(sig.aborted)throw e;}
+  }
+  F.queue=q;F.qi=0;
+}
+async function produce(n){
+  const sig=F.ac.signal,m=F.mode;
+  if(m==='lib'){
+    const out=[];while(out.length<n&&F.qi<F.ids.length){const c=S.cards[F.ids[F.qi++]];if(c&&!F.keys.has(c.key||c.id)){out.push(Object.assign({key:norm(c.wiki||c.title),era:c.y!=null?eraOf(c.y,c.fl):''},c));}}
+    return out;
+  }
+  if(m==='today'){
+    if(!F.queue)await prepareToday(sig);
+    const take=[];while(take.length<n+1&&F.qi<F.queue.length){const c=F.queue[F.qi++];if(!F.keys.has(c.dedupe))take.push(c);}
+    return take.length?await buildFromOTD(take,sig):[];
+  }
+  if(m==='related'){
+    if(!F.queue)await prepareRelated(sig);
+    const take=[];while(take.length<n+1&&F.qi<F.queue.length){const c=F.queue[F.qi++];if(!F.keys.has(c.key))take.push(c);}
+    if(!take.length)return [];
+    const cur=take.filter(c=>!c.unc),unc=take.filter(c=>c.unc);
+    const a=cur.length?await buildFromCatalog(cur,sig,n):[];
+    let b=[];
+    if(unc.length){const res=await enrich(unc,sig);for(const c of unc){const p=res.get(c);if(!p)continue;applyPage(c,p);c.unc=true;c.id='u:'+c.key;if(!F.keys.has(c.key)&&c.x)b.push(c);}
+      await Promise.all(b.filter(c=>!c.im).slice(0,4).map(async c=>{const x=await altImage(c,sig);if(x)c.im=x;}));}
+    return a.concat(b);
+  }
+  // explorar / categorías / épocas
+  const f=m==='explore'?EMPTYF:FILT; let tries=0,out=[];
+  while(out.length<n&&tries<3){
+    tries++;
+    const seen=new Set(S.seen);
+    const cands=CATALOG.filter(e=>S.bad.indexOf(e.key)<0&&!F.keys.has(e.key)&&matches(e,f));
+    let fresh=cands.filter(e=>!seen.has(e.key));
+    const wfPre=S.prefs.dyn?wdFresh(f,seen,F.keys):[];
+    if(!fresh.length&&cands.length&&!wfPre.length){ // todo recorrido: nueva vuelta
+      const ks=new Set(cands.map(e=>e.key)); S.seen=S.seen.filter(k=>!ks.has(k)); saveSoon('seen'); fresh=cands;
+      if(!F.noted){F.noted=true;toast('Has recorrido todo el catálogo de esta selección: empieza otra vuelta.');}
+    }
+    if(!fresh.length&&!wfPre.length)break;
+    const need=n-out.length;
+    let pick;
+    if(S.prefs.dyn){
+      if(F.mode==='explore'&&!WD.pool.length&&WD.busy)await Promise.race([WD.busy,sleep(2500)]);
+      let wf=wdFresh(f,seen,F.keys);
+      if(wf.length<need*3)wdRefresh();
+      if(wf.length){
+        const a=pickBalanced(fresh,Math.ceil(need/2)+1,F.recent), b=pickBalanced(wf,Math.floor(need/2)+2,F.recent).map(wdCard);
+        pick=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(b[i])pick.push(b[i]);if(a[i])pick.push(a[i]);}
+      }
+    }
+    if(!pick)pick=pickBalanced(fresh,need+2,F.recent);
+    const got=await buildFromCatalog(pick,sig,need);
+    got.forEach(c=>{F.keys.add(c.key);F.recent.push(c);S.seen.push(c.key);});
+    out=out.concat(got);
+  }
+  if(S.seen.length>400)S.seen=S.seen.slice(-400); saveSoon('seen');
+  return out;
+}
+function offlineProduce(n){
+  const pool=[],seen=new Set();
+  const add=c=>{if(!c)return;const k=c.dedupe||c.key||norm(c.title);if(F.keys.has(k)||seen.has(k))return;seen.add(k);pool.push(c);};
+  const f=F.mode==='explore'?EMPTYF:FILT;
+  if(F.mode==='today'){S.last.forEach(id=>{const c=S.cards[id];if(c&&c.otd===F.otdKind)add(Object.assign({era:eraOf(c.y,c.fl),dedupe:norm(c.title)+'|'+c.y},c));});}
+  else{
+    S.last.forEach(id=>{const c=S.cards[id];if(c&&c.src!=='otd'&&!c.unc&&c.y!=null)add(Object.assign({era:eraOf(c.y,c.fl),key:norm(c.wiki||c.title)},c));});
+    FALLBACK.forEach(fb=>add(fbToCard(fb)));
+  }
+  const ok=pool.filter(c=>F.mode==='today'||F.mode==='related'||F.mode==='lib'||matches(c,f));
+  const out=pickBalanced(ok,n,F.recent);
+  if(out.length)F.offline=true;
+  return out;
+}
+async function loadMore(n,first){
+  if(F.loading||F.done)return; F.loading=true; const gen=F.gen; showMore(!first);
+  let cards=[],err=null;
+  try{cards=await produce(n);}
+  catch(e){
+    if(gen!==F.gen)return; err=e;
+    try{cards=offlineProduce(n);}catch(x){cards=[];}
+    if(!F.noted){F.noted=true;toast(navigator.onLine===false?'Sin conexión: mostrando contenido guardado y el conjunto de respaldo.':'No se pudo contactar con Wikipedia: mostrando contenido guardado.');}
+  }
+  finally{if(gen===F.gen){F.loading=false;showMore(false);}}
+  if(gen!==F.gen)return;
+  const ld=$('#ld'); if(ld)ld.remove();
+  const end=$('#endr'); if(end)end.remove();
+  if(!cards.length){
+    F.done=true;
+    if(!F.items.length){
+      const btns=[h('button',{class:'btn',type:'button',onclick(){FILT.eras.clear();FILT.cats.clear();FILT.regs.clear();startFeed('explore');}},'Explorar sin filtros')];
+      if(err)btns.unshift(h('button',{class:'btn sec',type:'button',onclick(){startFeed(F.mode,{rel:F.rel,ids:F.ids,label:F.label});}},'Reintentar'));
+      feed.append(sysReel('endr',err?'Sin contenido disponible':'Nada que mostrar',err?'No hay conexión con Wikipedia y no hay contenido guardado que encaje con esta selección.':(F.mode==='today'?'Wikipedia no devolvió elementos para esta fecha y categoría.':'Ninguna entrada del catálogo coincide con esta selección.'),btns));
+    }else{
+      feed.append(sysReel('endr','Fin de la selección','Has visto todo lo disponible aquí. '+(F.offline?'Con conexión podrás cargar más.':''),[
+        h('button',{class:'btn',type:'button',onclick(){startFeed(F.mode,{rel:F.rel,ids:F.ids,label:F.label});}},'Volver a empezar'),
+        h('button',{class:'btn sec',type:'button',onclick(){startFeed('explore');}},'Explorar todo')]));
+    }
+    return;
+  }
+  cards.forEach(c=>appendReel(c));
+  S.last=F.items.slice(-24).map(c=>c.id); F.items.slice(-24).forEach(c=>{if(!S.cards[c.id])S.cards[c.id]=pack(c);}); saveSoon('last');saveSoon('cards');
+  observeActive(); watchSentinel();
+}
+function appendReel(c){
+  F.keys.add(c.dedupe||c.key||c.id);
+  F.items.push(c); const i=F.items.length-1; const el=buildReel(c,i); reelEls[c.id]=el; feed.append(el);
+}
+
+/* Carta (reel) ---------------------------------------------------------- */
+function buildReel(c,i){
+  const q=qualityOf(c), ds=dateSmall(c);
+  const era=c.era&&ERA[c.era];
+  const im=c.im; let img=null;
+  const bigTxt=yearBig(c)||'';
+  let small=ds||(c.y!=null?century(c.y):'');
+  if(bigTxt&&small.indexOf(bigTxt)===0)small=small.slice(bigTxt.length).replace(/^[;:,.\s–-]+/,'');
+  const tags=[era,c.civ||(c.place&&c.place.split(',')[0]),CAT[c.cat]||c.tag].filter(Boolean).map(t=>h('span',{class:'tag',text:t}));
+  const bg=h('div',{class:'bg'},h('div',{class:'big','aria-hidden':'true',text:bigTxt.replace(/^c\. /,'')}));
+  if(im&&im.s){
+    img=h('img',{alt:'Imagen de Wikimedia Commons asociada a «'+disp(c)+'»',decoding:'async',loading:i<2?'eager':'lazy',referrerpolicy:'no-referrer'});
+    img.addEventListener('load',()=>img.classList.add('ok'));
+    let tried=0;img.addEventListener('error',()=>{if(tried++===0&&im.s0&&im.s0!==im.s){img.src=im.s0;}else img.remove();});
+    img.src=im.s; bg.append(img);
+  }
+  const credit=h('div',{class:'credit'});
+  if(im){
+    credit.append('Imagen: ',im.f?h('a',{href:fileUrl(im.f),target:'_blank',rel:'noopener noreferrer'},'Wikimedia Commons'):'Wikimedia',
+      im.of?' (artículo «'+im.of+'»)':'',im.a?' · '+im.a:'',im.l?' · '+im.l:'',im.alt?' · seleccionada del artículo':'');
+    if(im.note)credit.append(' — '+im.note);
+  }
+  const desc=clipTxt(cleanExtract(c.x,true),430);
+  const rail=h('div',{class:'rail'},
+    railBtn('heart','Me gusta','like',S.likes.includes(c.id)),
+    railBtn('bookmark','Guardar','save',S.saves.includes(c.id)),
+    railBtn('share','Compartir','share'),
+    railBtn('compass','Relacionados','rel'));
+  const el=h('section',{class:'reel','data-i':i,'data-id':c.id,role:'group','aria-roledescription':'tarjeta histórica','aria-label':disp(c)+(bigTxt?', '+bigTxt:'')},
+    bg,h('div',{class:'shade'}),
+    h('div',{class:'meta'},
+      h('div',{class:'date'},bigTxt||(c.src==='wd'?'Sin fecha':'Artículo relacionado'),small&&small!==bigTxt?h('small',{text:small}):null),
+      h('div',{class:'tags'},tags),
+      h('button',{class:'q','data-q':q,type:'button','aria-label':QL[q]+'. Qué significa esta clasificación',onclick(e){e.stopPropagation();showQuality(c);}},QL[q])),
+    h('div',{class:'txt'},
+      h('h2',{text:disp(c)}), h('p',{text:desc}),
+      c.nt?h('div',{class:'note',text:'⚑ '+c.nt}):null,
+      h('button',{class:'more',type:'button',onclick(){openFicha(c);}},'Descubrir la historia completa'),
+      credit),
+    rail,
+    h('div',{class:'heart','aria-hidden':'true'}),h('div',{class:'pauseic','aria-hidden':'true'}));
+  $('.heart',el).append(ic('heart'));$('.pauseic',el).append(ic('pause'));
+  const on=(sel,fn)=>$(sel,el).addEventListener('click',e=>{e.stopPropagation();fn(c,el);});
+  on('[data-a=like]',(c,el)=>toggleLike(c,el));on('[data-a=save]',c=>toggleSave(c));on('[data-a=share]',c=>shareCard(c));on('[data-a=rel]',c=>openRelated(c));
+  if(i%2)el.classList.add('kbalt');
+  return el;
+}
+function railBtn(icon,label,a,pressed){
+  return h('button',{type:'button','data-a':a,'aria-label':label,'aria-pressed':pressed==null?null:String(!!pressed)},h('span',{class:'c'},ic(icon)),h('span',{text:label}));
+}
+
+/* Detección del reel activo, centinela de carga infinita, progreso ----------- */
+function observeActive(){
+  if(!activeIO)activeIO=new IntersectionObserver(es=>{
+    for(const e of es)if(e.isIntersecting&&e.intersectionRatio>=.6&&e.target!==activeEl)setActive(e.target);
+  },{root:feed,threshold:[.6]});
+  $$('.reel',feed).forEach(r=>{if(!r._o){r._o=1;activeIO.observe(r);}});
+}
+function watchSentinel(){
+  if(!sentIO)sentIO=new IntersectionObserver(es=>{
+    for(const e of es)if(e.isIntersecting&&!F.loading&&!F.done)loadMore(rnd(5,8),false);
+  },{root:feed,threshold:.5});
+  const reels=$$('.reel',feed); if(!reels.length)return;
+  const t=reels[Math.max(0,reels.length-2)];
+  if(sentEl&&sentEl!==t)sentIO.unobserve(sentEl);
+  sentEl=t; sentIO.observe(t);
+}
+const P={t:0,run:false,paused:false,last:0};
+function resetProg(run){P.t=0;P.run=!!run;P.paused=false;fill.style.transform='scaleX(0)';$('#prog').style.opacity=S.prefs.auto?'1':'0';}
+function setActive(el){
+  if(activeEl)activeEl.classList.remove('active','paused');
+  activeEl=el; el.classList.add('active'); resetProg(true);
+  const i=+el.dataset.i,c=F.items[i]; if(!c)return;
+  S.hist=[{id:c.id,t:Date.now()}].concat(S.hist.filter(x=>x.id!==c.id)).slice(0,200);
+  S.cards[c.id]=pack(c); saveSoon('hist'); saveSoon('cards');
+  for(let k=1;k<=2;k++){const n=F.items[i+k];if(n&&n.im&&n.im.s){const p=new Image();p.src=n.im.s;}}
+}
+function overlayOpen(){return OV.length>0||!$('#home').hidden||!!$('#tut');}
+function tick(now){
+  const dt=Math.min(100,now-(P.last||now));P.last=now;
+  if(P.run&&S.prefs.auto&&!P.paused&&!overlayOpen()&&!document.hidden&&activeEl){
+    P.t+=dt; const d=S.prefs.dur*1000; fill.style.transform='scaleX('+Math.min(1,P.t/d)+')';
+    if(P.t>=d){P.t=0;advance();}
+  }
+  requestAnimationFrame(tick);
+}
+function advance(){
+  const nx=activeEl&&activeEl.nextElementSibling;
+  if(nx&&nx.classList.contains('reel'))feed.scrollTo({top:nx.offsetTop,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  else{P.run=false;fill.style.transform='scaleX(1)';if(!F.loading&&!F.done)loadMore(rnd(5,8),false);}
+}
+function setPause(on){P.paused=on;if(activeEl)activeEl.classList.toggle('paused',on);}
+(function(){
+  let timer=null,sx=0,sy=0,held=false,lastUp=0,lx=0,ly=0;
+  feed.addEventListener('pointerdown',e=>{
+    const r=e.target.closest('.reel'); if(!r||e.target.closest('button,a'))return;
+    sx=e.clientX;sy=e.clientY;held=false;clearTimeout(timer);
+    timer=setTimeout(()=>{held=true;setPause(true);},320);
+  },{passive:true});
+  feed.addEventListener('pointermove',e=>{if(timer&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)){clearTimeout(timer);timer=null;if(held){held=false;setPause(false);}}},{passive:true});
+  const end=e=>{
+    clearTimeout(timer);timer=null;
+    if(held){held=false;setPause(false);return;}
+    if(e.type!=='pointerup'||e.target.closest('button,a'))return;
+    const r=e.target.closest('.reel');if(!r)return;
+    const now=Date.now();
+    if(now-lastUp<320&&Math.abs(e.clientX-lx)<40&&Math.abs(e.clientY-ly)<40){lastUp=0;const c=F.items[+r.dataset.i];if(c)likeBurst(c,r);}
+    else{lastUp=now;lx=e.clientX;ly=e.clientY;}
+  };
+  feed.addEventListener('pointerup',end,{passive:true});feed.addEventListener('pointercancel',end,{passive:true});
+  feed.addEventListener('contextmenu',e=>e.preventDefault());
+  document.addEventListener('keydown',e=>{
+    if(overlayOpen()||/INPUT|SELECT|TEXTAREA/.test((e.target||{}).tagName||''))return;
+    if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();advance();}
+    else if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();const p=activeEl&&activeEl.previousElementSibling;if(p&&p.classList.contains('reel'))feed.scrollTo({top:p.offsetTop,behavior:'smooth'});}
+    else if(e.key===' '&&!/BUTTON|A/.test(e.target.tagName)){e.preventDefault();setPause(!P.paused);}
+    else if(e.key==='l'||e.key==='L'){const c=F.items[+(activeEl&&activeEl.dataset.i)];if(c)toggleLike(c,activeEl);}
+  });
+  document.addEventListener('visibilitychange',()=>{P.last=0;});
+})();
+
+/* ---------- Avisos, pila de pantallas superpuestas ---------- */
+let toastT=null;
+function toast(msg,label,fn){
+  const t=$('#toast'); t.textContent=msg;
+  if(label){t.append(' ',h('button',{type:'button',style:'text-decoration:underline;font-weight:600;margin-left:6px',onclick(){t.classList.remove('on');fn&&fn();}},label));t.style.pointerEvents='auto';}
+  else t.style.pointerEvents='none';
+  t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),label?5500:3200);
+}
+const OV=[]; let ignorePop=0;
+function openOv(node,onClose){
+  const rec={node,prev:document.activeElement,hist:false,onClose,closing:false};
+  try{history.pushState({hr:OV.length+1},'');rec.hist=true;}catch(e){}
+  const below=OV[OV.length-1];
+  if(below)below.node.inert=true;else{$('#app').inert=true;$('#home').inert=true;}
+  OV.push(rec); document.body.append(node);
+  const f=node.querySelector('[data-focus]')||node.querySelector('button,input,select,a[href]'); if(f)try{f.focus({preventScroll:true});}catch(e){}
+  return rec;
+}
+function doClose(){
+  const o=OV.pop(); if(!o)return; o.node.remove(); if(o.onClose)try{o.onClose();}catch(e){}
+  const b=OV[OV.length-1]; if(b)b.node.inert=false;else{$('#app').inert=false;$('#home').inert=false;}
+  if(o.prev&&document.contains(o.prev)&&o.prev.focus)try{o.prev.focus({preventScroll:true});}catch(e){}
+}
+function closeTop(){
+  const o=OV[OV.length-1]; if(!o||o.closing)return; o.closing=true;
+  if(o.hist){history.back();}else doClose();
+}
+function closeAll(){
+  const hs=OV.filter(o=>o.hist).length; while(OV.length)doClose();
+  if(hs){ignorePop=1;try{history.go(-hs);}catch(e){}}
+}
+addEventListener('popstate',()=>{if(ignorePop){ignorePop=0;return;}if(OV.length)doClose();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&OV.length){e.preventDefault();closeTop();}});
+function fullOv(title,body,extra,onClose){
+  const node=h('div',{class:'ov',role:'dialog','aria-modal':'true','aria-label':title},
+    h('div',{class:'ovh'},h('button',{class:'ib','data-focus':'1',type:'button','aria-label':'Volver',onclick:closeTop},ic('back')),h('h2',{text:title}),extra||null),body);
+  return openOv(node,onClose);
+}
+function sheet(children,onClose){
+  const sh=h('div',{class:'sheet',role:'dialog','aria-modal':'true'},children);
+  const wrap=h('div',{class:'sheetwrap',onclick(e){if(e.target===wrap)closeTop();}},sh);
+  return{rec:openOv(wrap,onClose),sh};
+}
+function promptSheet(title,value,okLabel,cb,hint){
+  const inp=h('input',{type:'text',value:value||'',maxlength:'60','aria-label':title,'data-focus':'1'});
+  const go=()=>{const v=inp.value.trim();if(!v){inp.focus();return;}closeTop();cb(v);};
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}});
+  sheet([h('h3',{text:title}),hint?h('p',{class:'s',text:hint}):null,inp,h('div',{class:'act'},h('button',{class:'btn',type:'button',onclick:go},okLabel),h('button',{class:'btn sec',type:'button',onclick:closeTop},'Cancelar'))]);
+}
+
+/* ---------- Me gusta, guardar, compartir ---------- */
+function syncBtns(id){
+  const el=reelEls[id]; if(!el)return;
+  $('[data-a=like]',el).setAttribute('aria-pressed',String(S.likes.includes(id)));
+  $('[data-a=save]',el).setAttribute('aria-pressed',String(S.saves.includes(id)));
+}
+function heartAnim(el){const hr=$('.heart',el);if(!hr)return;hr.classList.remove('go');void hr.offsetWidth;hr.classList.add('go');}
+function addLike(c){if(S.likes.includes(c.id))return false;S.likes.unshift(c.id);S.cards[c.id]=pack(c);save('likes');saveSoon('cards');syncBtns(c.id);return true;}
+function toggleLike(c,el){
+  const i=S.likes.indexOf(c.id);
+  if(i>=0){S.likes.splice(i,1);save('likes');toast('Quitado de favoritos');}
+  else{addLike(c);if(el)heartAnim(el);toast('Añadido a favoritos');}
+  syncBtns(c.id);refreshFichaBtns(c);
+}
+function likeBurst(c,el){heartAnim(el);if(addLike(c))toast('Añadido a favoritos');}
+function toggleSave(c){
+  const i=S.saves.indexOf(c.id);
+  if(i>=0){S.saves.splice(i,1);save('saves');toast('Quitado de guardados');}
+  else{S.saves.unshift(c.id);S.cards[c.id]=pack(c);save('saves');saveSoon('cards');toast('Guardado en tu biblioteca','Colección…',()=>openCollectionPicker(c));}
+  syncBtns(c.id);refreshFichaBtns(c);
+}
+async function copyText(t){
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true;}}catch(e){}
+  try{const ta=h('textarea',{style:'position:fixed;top:0;left:0;opacity:0',readonly:'readonly'});ta.value=t;document.body.append(ta);ta.select();ta.setSelectionRange(0,t.length);const ok=document.execCommand('copy');ta.remove();return ok;}catch(e){return false;}
+}
+async function shareCard(c){
+  const url=c.url||wikiUrl(c.wiki||c.title);
+  const date=yearBig(c)||c.dt||'';
+  const text=disp(c)+(date?' ('+date+')':'')+' — '+clipTxt(cleanExtract(c.x,true),180)+'\nFuente: Wikipedia (es)';
+  if(navigator.share){
+    try{await navigator.share({title:disp(c),text,url});return;}catch(e){if(e&&e.name==='AbortError')return;}
+  }
+  const full=disp(c)+(date?' ('+date+')':'')+'\nFuente: Wikipedia (es) — '+url;
+  if(await copyText(full)){toast('Enlace y título copiados al portapapeles');return;}
+  sheet([h('h3',{text:'Copiar manualmente'}),h('p',{class:'s',text:'Tu navegador no permite copiar automáticamente desde esta página. Selecciona y copia el texto:'}),
+    h('input',{type:'text',value:full,readonly:'readonly','data-focus':'1',onfocus(e){e.target.select();}}),h('div',{class:'act'},h('button',{class:'btn sec',type:'button',onclick:closeTop},'Cerrar'))]);
+}
+function showQuality(c){
+  const q=qualityOf(c);
+  const why={sol:'Fecha concreta y artículo extenso en Wikipedia (más de 15 kB), lo que suele implicar referencias abundantes.',
+    lim:'La fecha es concreta, pero el artículo de Wikipedia es breve o no se ha podido medir, por lo que hay menos referencias disponibles.',
+    apr:'La fecha es aproximada, tradicional o discutida entre especialistas. Se muestra como «c.» (circa) o con una nota.'}[q];
+  sheet([h('h3',{text:QL[q]}),h('p',{class:'s',text:why}),
+    h('p',{class:'s',text:'Es una clasificación editorial basada en la fecha y en la disponibilidad de referencias; no es una puntuación científica ni sustituye a la consulta de fuentes especializadas.'}),
+    h('div',{class:'act'},h('button',{class:'btn',type:'button','data-focus':'1',onclick:closeTop},'Entendido'))]);
+}
+function openCollectionPicker(c){
+  const box=h('div');
+  const render=()=>{box.textContent='';
+    if(!S.cols.length)box.append(h('p',{class:'s',text:'Aún no tienes colecciones. Crea la primera:'}));
+    S.cols.forEach(col=>{const on=col.items.includes(c.id);
+      box.append(h('div',{class:'row'},h('div',{class:'grow'},h('b',{text:col.name}),h('small',{text:col.items.length+(col.items.length===1?' elemento':' elementos')})),
+        h('button',{class:'chip',type:'button','aria-pressed':String(on),onclick(){
+          if(on)col.items=col.items.filter(x=>x!==c.id);else{col.items.unshift(c.id);S.cards[c.id]=S.cards[c.id]||pack(c);}
+          save('cols');saveSoon('cards');render();}},on?'Quitar':'Añadir')));});
+  };
+  render();
+  sheet([h('h3',{text:'Añadir a colección'}),h('p',{class:'s',text:disp(c)}),box,
+    h('div',{class:'act'},h('button',{class:'btn sec',type:'button',onclick(){promptSheet('Nueva colección','','Crear',name=>{S.cols.push({id:'k'+Date.now().toString(36),name,items:[c.id]});S.cards[c.id]=S.cards[c.id]||pack(c);save('cols');saveSoon('cards');toast('Colección «'+name+'» creada');});}},'+ Nueva colección'),
+      h('button',{class:'btn',type:'button',onclick:closeTop},'Hecho'))]);
+}
+function openRelated(c){
+  const opts=[];
+  (c.people||[]).slice(0,4).forEach(p=>opts.push(['person',p,'Personaje',p]));
+  if(c.civ&&!c.otd)opts.push(['civ',c.civ,'Civilización',c.civ]);
+  if(c.place)opts.push(['place',c.place,'Lugar',countryOf(c.place)||c.place]);
+  if(c.era)opts.push(['era',c.era,'Época',ERA[c.era]]);
+  if(c.cat)opts.push(['cat',c.cat,'Categoría',CAT[c.cat]]);
+  const list=h('div');
+  if(!opts.length)list.append(h('p',{class:'s',text:'No hay relaciones verificables para esta tarjeta.'}));
+  opts.forEach(([type,value,lab,txt])=>list.append(h('button',{class:'row',type:'button',style:'width:100%;text-align:left',onclick(){
+    closeAll(); startFeed('related',{rel:{type,value,from:c},label:'Relacionados con «'+disp(c)+'» · '+lab+': '+txt});}},
+    h('div',{class:'grow'},h('small',{text:lab,style:'margin:0 0 2px'}),h('b',{text:txt})),ic('back'))));
+  sheet([h('h3',{text:'Explorar relacionados'}),h('p',{class:'s',text:'Descubre otros acontecimientos y personajes vinculados a «'+disp(c)+'».'}),list,h('div',{class:'act'},h('button',{class:'btn sec',type:'button',onclick:closeTop},'Cerrar'))]);
+  $$('.row svg',list).forEach(s=>s.style.transform='rotate(180deg)');
+}
+
+/* ---------- Ficha histórica ampliada ---------- */
+const fichaBtns={};
+function refreshFichaBtns(c){const b=fichaBtns[c.id];if(!b)return;b.like.setAttribute('aria-pressed',String(S.likes.includes(c.id)));b.save.setAttribute('aria-pressed',String(S.saves.includes(c.id)));}
+function parseSections(txt){
+  const secs=[{h:'',lv:1,t:[]}];
+  String(txt||'').split('\n').forEach(ln=>{const m=ln.match(/^(={2,6})\s*(.+?)\s*\1\s*$/);if(m)secs.push({h:m[2],lv:m[1].length,t:[]});else secs[secs.length-1].t.push(ln);});
+  const top=[];
+  secs.forEach(s=>{const body=s.t.map(x=>x.trim()).filter(Boolean);
+    if(s.lv<=2)top.push({h:s.h,lines:body});
+    else if(top.length){top[top.length-1].lines.push('§'+s.h);body.forEach(x=>top[top.length-1].lines.push(x));}});
+  return top;
+}
+const R_EV={ctx:/antecedent|contexto|situaci[oó]n|causas|preludio|trasfondo|panorama|origen|fundaci[oó]n/i,cons:/consecuencia|resultado|repercusi|impacto|legado|efectos|secuelas|desenlace|influencia|conmemora|recepci|importancia|significado/i,
+  cur:/curiosidad|an[eé]cdota|trivia|cultura popular|en la cultura|leyenda|mito/i,tl:/cronolog|l[ií]nea de tiempo|calendario/i,dev:/desarrollo|batalla|combate|asedio|campa[nñ]a|guerra|sucesos|hechos|expedici|construcci|descripci|arquitectura|historia|viaje|operaci|fase|descubrimiento|excavaci|ubicaci|firma|redacci|declaraci|proceso|lanzamiento|misi[oó]n|reinado/i};
+const R_BI={nac:/nacimiento|origen|infancia|juventud|primeros a[nñ]os|familia|educaci[oó]n|formaci[oó]n|biograf[ií]a temprana|ascendencia/i,ctx:/contexto|antecedent|[eé]poca|situaci[oó]n/i,
+  leg:/legado|influencia|muerte|fallecimiento|reputaci[oó]n|recepci[oó]n|memoria|homenaje|consecuencia|valoraci[oó]n|[uú]ltimos a[nñ]os|cultura popular|en la cultura/i,
+  prin:/conquista|batalla|guerra|descubrimiento|expedici|hechos|logros|aportaci|contribuci|obras|principales|campa[nñ]a|invenci/i,vida:/vida|trayectoria|carrera|reinado|gobierno|actividad|etapa|biograf|a[nñ]os|ascenso|pensamiento|viajes|obra/i};
+const R_REF=/bibliograf|referencias|notas|fuentes|lecturas|enlaces externos|v[eé]ase tambi[eé]n|galer[ií]a|v[ií]deos?|documentales|filmograf/i;
+function paraNodes(lines,max){
+  const out=[];let n=0;
+  for(const ln of lines){
+    if(ln.charAt(0)==='§'){if(n<max)out.push(h('p',{},h('strong',{text:ln.slice(1)})));continue;}
+    if(n>=max)break;
+    const t=cleanExtract(ln);if(!t)continue;
+    const left=max-n; out.push(h('p',{text:t.length>left?clipTxt(t,left):t})); n+=t.length;
+  }
+  return out;
+}
+async function fetchArticle(title,sig){
+  const j=await apiWP({action:'query',redirects:1,prop:'extracts|extlinks|info|coordinates',explaintext:1,exsectionformat:'wiki',ellimit:60,inprop:'url',colimit:3,titles:title},sig);
+  const p=(j.query.pages||[])[0]; if(!p||p.missing)throw new Error('missing');
+  return{page:p,secs:parseSections(p.extract||'')};
+}
+function sec(title,nodes,id){return h('section',{class:'fsec',id},h('h3',{text:title}),nodes);}
+async function openFicha(c){
+  c.key=c.key||norm(c.wiki||c.title);
+  const bio=c.k==='b', fb=FB_BY_KEY[c.key]; const q=qualityOf(c);
+  const ac=new AbortController();
+  const body=h('div',{class:'ovb'});
+  const hero=h('div',{class:'hero'});
+  let heroImg=null;
+  if(c.im&&c.im.s){heroImg=h('img',{alt:'Imagen de Wikimedia Commons asociada a «'+disp(c)+'»',referrerpolicy:'no-referrer'});heroImg.addEventListener('error',()=>{if(c.im.s0&&heroImg.src!==c.im.s0)heroImg.src=c.im.s0;else hero.remove();});heroImg.src=c.im.s;hero.append(heroImg);}
+  else hero.style.display='none';
+  const imgCredit=h('div',{class:'cc'});
+  if(c.im){imgCredit.append('Imagen: ',c.im.f?h('a',{href:fileUrl(c.im.f),target:'_blank',rel:'noopener noreferrer'},'Wikimedia Commons'):'Wikimedia',c.im.a?' · '+c.im.a:'',c.im.l?' · '+c.im.l:'');}
+  const warn=h('div');
+  if(c.nt)warn.append(h('div',{class:'warn',text:'⚑ Nota historiográfica: '+c.nt}));
+  const jn=julNote(c); if(jn)warn.append(h('div',{class:'warn',text:'📅 '+jn}));
+  if(c.im&&c.im.note)warn.append(h('div',{class:'warn',text:'🖼 '+c.im.note}));
+  const bLike=h('button',{class:'chip',type:'button','aria-pressed':String(S.likes.includes(c.id)),onclick(){toggleLike(c);}},'♥ Me gusta');
+  const bSave=h('button',{class:'chip',type:'button','aria-pressed':String(S.saves.includes(c.id)),onclick(){toggleSave(c);}},'Guardar');
+  fichaBtns[c.id]={like:bLike,save:bSave};
+  const acts=h('div',{class:'chips',style:'margin:10px 0'},bLike,bSave,
+    h('button',{class:'chip',type:'button',onclick(){openCollectionPicker(c);}},'+ Colección'),
+    h('button',{class:'chip',type:'button',onclick(){shareCard(c);}},'Compartir'),
+    h('button',{class:'chip',type:'button',onclick(){openRelated(c);}},'Relacionados'));
+  const dBig=yearBig(c), dSm=dateSmall(c);
+  const secs=h('div',{id:'secs'},h('div',{class:'sys',style:'height:auto;padding:30px 0'},h('div',{class:'spin'}),h('p',{text:'Cargando el artículo completo…'})));
+  const pills=h('div',{style:'margin:4px 0 8px'});
+  [c.era&&ERA[c.era],c.y!=null&&century(c.y),c.civ,CAT[c.cat]||c.tag,REG[c.reg]&&c.reg!=='GL'?REG[c.reg]:null].filter(Boolean).forEach(t=>pills.append(h('span',{class:'pill',text:t})));
+  body.append(hero,imgCredit,h('h1',{class:'fh',text:disp(c)}),
+    dBig||dSm?h('p',{class:'fd'},(dSm&&dBig&&dSm.indexOf(dBig.replace(/^c\. /,''))>=0)?dSm:dBig,(dSm&&dBig&&dSm.indexOf(dBig.replace(/^c\. /,''))<0)?' · '+dSm:''):null, pills,
+    h('button',{class:'q','data-q':q,type:'button',onclick(){showQuality(c);}},QL[q]),warn,acts,secs,
+    h('div',{class:'fbar'},h('button',{class:'btn',type:'button',style:'flex:1',onclick:closeTop},'← Volver al reel')));
+  fullOv(disp(c),body,h('button',{class:'ib',type:'button','aria-label':'Compartir',onclick(){shareCard(c);}},ic('share')),()=>{ac.abort();delete fichaBtns[c.id];});
+  // datos de imagen (autor, licencia, fecha) desde Commons
+  if(c.im&&c.im.f)imageMeta(c.im.f,ac.signal).then(m=>{
+    imgCredit.textContent='';
+    imgCredit.append('Imagen: ',h('a',{href:fileUrl(c.im.f),target:'_blank',rel:'noopener noreferrer'},m.name||'Wikimedia Commons'),m.artist?' · Autor: '+clipTxt(m.artist,90):(c.im.a?' · '+c.im.a:''),m.lic?' · Licencia: '+m.lic:(c.im.l?' · '+c.im.l:''),m.date?' · Fecha de la imagen: '+clipTxt(m.date,40):'');
+    const md=m.date||''; let yr=null,mm=md.match(/\b(\d{3,4})\b/); if(mm)yr=+mm[1]; else{mm=md.match(/(\d{1,2})(?:st|nd|rd|th|\.º|º)?\s*(?:century|siglo)/i);if(mm)yr=(+mm[1]-1)*100+50;}
+    if(yr&&c.y!=null&&c.y>0&&c.k!=='o'&&yr-c.y>150)warn.append(h('div',{class:'warn',text:'🖼 Según Commons, la imagen data de c. '+yr+', muy posterior al hecho: es una representación, no un testimonio contemporáneo.'}));
+    else if(c.k!=='o'&&c.y!=null&&c.y<1800&&!(c.im&&c.im.note))warn.append(h('div',{class:'warn',text:'🖼 Las imágenes de hechos y personajes antiguos suelen ser representaciones posteriores; consulta la descripción en la ficha de Commons.'}));
+    if(m.desc&&/(formerly|mislabel|misidentif|wrongly|incorrectly|erroneous|does not (show|depict)|not the battle)/i.test(m.desc))warn.append(h('div',{class:'warn',text:'🖼 La descripción en Commons advierte de una posible identificación errónea de la imagen. Verifica la ficha del archivo.'}));
+  }).catch(()=>{});
+  // artículo completo
+  let art=null,errA=null;
+  try{art=await fetchArticle(c.wiki||c.title,ac.signal);}catch(e){if(ac.signal.aborted)return;errA=e;}
+  if(ac.signal.aborted)return;
+  secs.textContent='';
+  renderBlocks(secs,c,bio,fb,art,errA,ac);
+}
+function renderBlocks(box,c,bio,fb,art,errA,ac){
+  const url=c.url||wikiUrl(c.wiki||c.title);
+  const B={intro:null,ctx:[],dev:[],cons:[],cur:[],tl:[],nac:[],vida:[],prin:[],leg:[]},rest=[];
+  const asg={};
+  let introLines=[];
+  if(art){
+    const p=art.secs[0]; introLines=p.lines.slice(0,6);
+    const R=bio?R_BI:R_EV, order=bio?['nac','ctx','leg','prin','vida']:['ctx','cons','cur','tl','dev'];
+    for(const s of art.secs.slice(1)){
+      if(R_REF.test(s.h)||!s.lines.length)continue;
+      const k=order.find(k=>R[k].test(s.h));
+      if(k){(asg[k]=asg[k]||[]).push(s);}else rest.push(s.h);
+    }
+  }
+  const introTxt=art?null:(c.intro||c.x);
+  const L=[];
+  // Introducción
+  const iNodes=[];
+  if(c.otd&&c.x)iNodes.push(h('p',{},h('strong',{text:'Efeméride: '}),c.x));
+  if(art)iNodes.push(...paraNodes(introLines,1500));else if(introTxt)iNodes.push(h('p',{text:clipTxt(cleanExtract(introTxt),1500)}));
+  if(iNodes.length)L.push(sec('Introducción',iNodes));
+  const fbBlock=(label,txt)=>[h('p',{text:txt}),h('div',{class:'cc',text:'Resumen de respaldo redactado para esta app a partir de fuentes de consenso; contrástalo con el artículo.'})];
+  const take=(k,max)=>{if(!asg[k])return null;const per=Math.floor(max/asg[k].length)+100,nodes=[];
+    asg[k].forEach(x=>{if(asg[k].length>1)nodes.push(h('p',{},h('strong',{text:x.h})));nodes.push(...paraNodes(x.lines,per));});return nodes;};
+  const add=(title,k,max,fbTxt)=>{let n=take(k,max);if(!n&&fbTxt&&fb)n=fbBlock(title,fbTxt);if(n&&n.length)L.push(sec(title,n));};
+  if(bio){
+    add('Nacimiento y origen','nac',1200);add('Contexto','ctx',1200,fb&&fb.ctx);add('Vida y trayectoria','vida',1800);add('Principales acontecimientos','prin',1600);
+    if(fb&&fb.time&&fb.time.length&&!asg.prin)L.push(sec('Principales acontecimientos',h('ul',{class:'tl'},fb.time.map(t=>h('li',{},h('b',{text:t[0]}),t[1])))));
+    add('Legado histórico','leg',1500,fb&&fb.cons);
+  }else{
+    add('Contexto histórico','ctx',1300,fb&&fb.ctx);
+    add(c.k==='o'?'Descripción y desarrollo':'Desarrollo del acontecimiento','dev',1900,fb&&fb.dev);
+    if(c.people&&c.people.length)L.push(sec('Personajes protagonistas',h('div',{class:'chips'},c.people.map(p=>h('button',{class:'chip',type:'button',onclick(){closeAll();startFeed('related',{rel:{type:'person',value:p,from:c},label:'Relacionados con «'+disp(c)+'» · Personaje: '+p});}},p)))));
+    if(fb&&fb.time&&fb.time.length)L.push(sec('Cronología',h('ul',{class:'tl'},fb.time.map(t=>h('li',{},h('b',{text:t[0]}),t[1])))));
+    else if(asg.tl)L.push(sec('Cronología',h('ul',{class:'tl'},[].concat(...asg.tl.map(s=>s.lines)).filter(x=>x.charAt(0)!=='§').slice(0,18).map(x=>h('li',{text:clipTxt(x,220)})))));
+    add('Consecuencias históricas','cons',1500,fb&&fb.cons);
+    add('Curiosidades documentadas','cur',1200);
+  }
+  if(!art)L.push(h('div',{class:'warn',text:'No se pudo cargar el artículo completo (sin conexión o Wikipedia no responde). Se muestra el resumen guardado'+(fb?' y el texto de respaldo de la app.':'.')}));
+  if(!L.length)L.push(h('p',{class:'cc',text:'No hay información suficiente para mostrar apartados adicionales.'}));
+  else if(art&&rest.length)L.push(sec('Otras secciones del artículo',[h('p',{class:'cc',text:'El artículo de Wikipedia contiene además: '+rest.slice(0,14).join(' · ')+'.'}),h('a',{href:url,target:'_blank',rel:'noopener noreferrer'},'Seguir leyendo en Wikipedia')]));
+  // Localización
+  if(!c.unc&&(c.place||c.coord||(art&&art.page.coordinates))){
+    const co=c.coord||(art&&art.page.coordinates&&art.page.coordinates[0]?{lat:art.page.coordinates[0].lat,lon:art.page.coordinates[0].lon}:null);
+    const n=[];
+    if(c.place)n.push(h('p',{},h('strong',{text:'Lugar histórico: '}),c.place));
+    const ct=countryOf(c.place); if(ct)n.push(h('p',{},h('strong',{text:'País actual: '}),ct,h('span',{class:'cc',text:' (los límites históricos no coinciden con los actuales)'})));
+    if(c.reg)n.push(h('p',{},h('strong',{text:'Región: '}),REG[c.reg]));
+    const links=[];
+    if(co&&isFinite(co.lat)){
+      n.push(h('p',{},h('strong',{text:'Coordenadas: '}),co.lat.toFixed(4)+', '+co.lon.toFixed(4),h('span',{class:'cc',text:' (según Wikipedia; pueden ser aproximadas)'})));
+      links.push(h('a',{class:'chip',href:'https://www.openstreetmap.org/?mlat='+co.lat+'&mlon='+co.lon+'#map=9/'+co.lat+'/'+co.lon,target:'_blank',rel:'noopener noreferrer'},'Abrir en OpenStreetMap ↗'),
+        h('a',{class:'chip',href:'https://www.google.com/maps/search/?api=1&query='+co.lat+','+co.lon,target:'_blank',rel:'noopener noreferrer'},'Abrir en Google Maps ↗'));
+    }else if(c.place&&c.reg!=='GL'&&!/luna/i.test(c.place)){
+      const qy=c.place.replace(/\s*\(([^)]*)\)\s*$/,', $1');
+      n.push(h('p',{class:'cc',text:'No hay coordenadas verificadas para este hecho: el enlace busca el nombre del lugar y puede mostrar un punto aproximado.'}));
+      links.push(h('a',{class:'chip',href:'https://www.openstreetmap.org/search?query='+encodeURIComponent(qy),target:'_blank',rel:'noopener noreferrer'},'Buscar el lugar en el mapa ↗'));
+    }
+    if(links.length)n.push(h('div',{class:'chips'},links));
+    L.push(sec('Localización',n));
+  }
+  // Fuentes y bibliografía
+  const src=[h('li',{},h('a',{href:url,target:'_blank',rel:'noopener noreferrer'},'Wikipedia (es): '+(c.wiki||c.title)),h('br'),h('small',{text:'Texto bajo licencia CC BY-SA 4.0. Historial de autores en la página del artículo.'}))];
+  if(c.im&&c.im.f)src.push(h('li',{},h('a',{href:fileUrl(c.im.f),target:'_blank',rel:'noopener noreferrer'},'Imagen en Wikimedia Commons'),h('br'),h('small',{text:'Autoría y licencia en la ficha del archivo.'})));
+  if(fb&&fb.refs)fb.refs.forEach(r=>src.push(h('li',{},h('a',{href:r[1],target:'_blank',rel:'noopener noreferrer'},r[0]))));
+  const ex=art&&art.page.extlinks?art.page.extlinks.map(x=>x.url).filter(u=>/^https?:/.test(u)&&!/wikipedia\.org|wikimedia\.org|wikidata\.org|mediawiki\.org/.test(u)):[];
+  const seenH=new Set(),exl=[];ex.forEach(u=>{try{const hh=new URL(u).hostname;if(!seenH.has(hh)&&exl.length<8){seenH.add(hh);exl.push(u);}}catch(e){}});
+  exl.forEach(u=>{let hh='';try{hh=new URL(u).hostname.replace(/^www\./,'');}catch(e){}src.push(h('li',{},h('a',{href:u,target:'_blank',rel:'noopener noreferrer'},hh),h('br'),h('small',{text:'Enlace citado en las referencias del artículo.'})));});
+  const qn=encodeURIComponent(disp(c));
+  src.push(h('li',{},h('small',{text:'Búsquedas (no son referencias verificadas): '}),h('a',{href:'https://www.britannica.com/search?query='+qn,target:'_blank',rel:'noopener noreferrer'},'Encyclopaedia Britannica'),' · ',h('a',{href:'https://scholar.google.com/scholar?q='+qn,target:'_blank',rel:'noopener noreferrer'},'Google Académico')));
+  const bib=art&&art.secs.find(s=>/bibliograf/i.test(s.h));
+  const blk=[h('ul',{class:'srcs'},src)];
+  if(bib&&bib.lines.length)blk.push(h('h4',{text:'Bibliografía citada en Wikipedia'}),h('ul',{class:'srcs'},bib.lines.filter(x=>x.charAt(0)!=='§').slice(0,8).map(x=>h('li',{text:clipTxt(x,260)}))));
+  L.push(sec('Fuentes y bibliografía',blk));
+  L.forEach(n=>box.append(n));
+}
+
+/* ---------- Mi biblioteca ---------- */
+function fromStore(id){const c=S.cards[id];if(!c)return null;return Object.assign({key:norm(c.wiki||c.title),era:c.y!=null?eraOf(c.y,c.fl):''},c);}
+function miniCard(c,onRemove){
+  const b=h('div',{style:'position:relative'});
+  const m=h('button',{class:'mini',type:'button','aria-label':disp(c)+(yearBig(c)?', '+yearBig(c):''),onclick(){openFicha(c);}},
+    c.im&&c.im.s?h('img',{src:c.im.s,alt:'',loading:'lazy',referrerpolicy:'no-referrer',onerror(e){e.target.remove();}}):null,
+    h('div',{class:'l'},h('b',{text:disp(c)}),h('span',{text:yearBig(c)||c.tag||''})));
+  b.append(m);
+  if(onRemove)b.append(h('button',{class:'x',type:'button','aria-label':'Quitar «'+disp(c)+'»',style:'position:absolute;top:6px;right:6px;width:34px;height:34px;border-radius:50%;background:#000b;display:grid;place-items:center',onclick(e){e.stopPropagation();onRemove();}},ic('close')));
+  return b;
+}
+function openLibrary(){
+  const st={tab:'fav',col:null,confirm:null};
+  const body=h('div',{class:'ovb'}); const tabs=h('div',{class:'tabs',role:'tablist'});
+  const wrap=h('div',{style:'display:flex;flex-direction:column;flex:1;min-height:0'},tabs,body);
+  const TABS=[['fav','Favoritos'],['sav','Guardados'],['his','Historial'],['col','Colecciones']];
+  function playBtn(ids,label){return ids.length?h('button',{class:'btn sec',type:'button',style:'margin-bottom:12px',onclick(){closeAll();startFeed('lib',{ids,label});}},'▶ Ver como reels'):null;}
+  function grid(ids,rm){
+    const cs=ids.map(fromStore).filter(Boolean);
+    if(!cs.length)return h('p',{class:'sys',style:'height:auto;padding:30px 0',text:'Todavía no hay nada aquí.'});
+    return h('div',{class:'grid'},cs.map(c=>miniCard(c,rm?()=>{rm(c.id);render();}:null)));
+  }
+  function render(){
+    tabs.textContent='';TABS.forEach(([k,t])=>tabs.append(h('button',{class:'chip',type:'button',role:'tab','aria-selected':String(st.tab===k),'aria-pressed':String(st.tab===k),onclick(){st.tab=k;st.col=null;st.confirm=null;render();}},t)));
+    body.textContent='';
+    if(st.tab==='fav'){body.append(playBtn(S.likes,'Mis favoritos'),grid(S.likes,id=>{S.likes=S.likes.filter(x=>x!==id);save('likes');syncBtns(id);}));}
+    else if(st.tab==='sav'){body.append(playBtn(S.saves,'Guardados'),grid(S.saves,id=>{S.saves=S.saves.filter(x=>x!==id);save('saves');syncBtns(id);}));}
+    else if(st.tab==='his'){
+      const ids=S.hist.map(x=>x.id);
+      body.append(playBtn(ids,'Historial'),grid(ids));
+      if(ids.length)body.append(h('div',{class:'act'},h('button',{class:'btn '+(st.confirm==='h'?'dng':'sec'),type:'button',onclick(){if(st.confirm==='h'){S.hist=[];save('hist');st.confirm=null;toast('Historial borrado');}else st.confirm='h';render();}},st.confirm==='h'?'Pulsa de nuevo para borrar el historial':'Borrar historial')));
+    }else if(st.col){
+      const col=S.cols.find(x=>x.id===st.col); if(!col){st.col=null;return render();}
+      body.append(h('div',{class:'row'},h('button',{class:'ib',type:'button','aria-label':'Volver a colecciones',onclick(){st.col=null;render();}},ic('back')),h('div',{class:'grow'},h('b',{text:col.name}),h('small',{text:col.items.length+' elementos'}))),
+        playBtn(col.items,'Colección «'+col.name+'»'),grid(col.items,id=>{col.items=col.items.filter(x=>x!==id);save('cols');}));
+    }else{
+      const inp=h('input',{type:'text',placeholder:'Nombre de la nueva colección',maxlength:'60','aria-label':'Nombre de la nueva colección'});
+      const mk=()=>{const v=inp.value.trim();if(!v){inp.focus();return;}S.cols.push({id:'k'+Date.now().toString(36),name:v,items:[]});save('cols');render();toast('Colección «'+v+'» creada');};
+      inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();mk();}});
+      body.append(h('div',{class:'row'},inp,h('button',{class:'btn',type:'button',onclick:mk},'Crear')));
+      if(!S.cols.length)body.append(h('p',{class:'sys',style:'height:auto;padding:30px 0',text:'Crea colecciones temáticas y añade tarjetas con «Guardar → Colección» o desde la ficha.'}));
+      S.cols.forEach(col=>{
+        body.append(h('div',{class:'row'},
+          h('button',{class:'lnk',type:'button',onclick(){st.col=col.id;render();}},h('b',{text:col.name}),h('small',{text:col.items.length+(col.items.length===1?' elemento':' elementos')})),
+          h('button',{class:'ib',type:'button','aria-label':'Renombrar «'+col.name+'»',onclick(){promptSheet('Renombrar colección',col.name,'Guardar',v=>{col.name=v;save('cols');render();});}},ic('edit')),
+          h('button',{class:'ib'+(st.confirm===col.id?' dng':''),type:'button','aria-label':st.confirm===col.id?'Confirmar eliminación de «'+col.name+'»':'Eliminar «'+col.name+'»',style:st.confirm===col.id?'background:#7a2a2a':'',onclick(){
+            if(st.confirm===col.id){S.cols=S.cols.filter(x=>x!==col);save('cols');st.confirm=null;toast('Colección eliminada (las tarjetas siguen en favoritos y guardados)');}else{st.confirm=col.id;toast('Pulsa otra vez para eliminar «'+col.name+'»');}render();}},ic('trash'))));
+      });
+    }
+  }
+  render();
+  fullOv('Mi biblioteca',wrap);
+}
+
+/* ---------- Filtros ---------- */
+function openFilters(focus){
+  const T={eras:new Set(FILT.eras),cats:new Set(FILT.cats),regs:new Set(FILT.regs)};
+  const count=h('p',{class:'s',style:'margin-top:14px'}),box=h('div');
+  const upd=()=>{const n=CATALOG.filter(e=>S.bad.indexOf(e.key)<0&&matches(e,T)).length;count.textContent=n+' entradas del catálogo curado coinciden'+(T.eras.size+T.cats.size+T.regs.size?'.':' (sin filtros: todo el catálogo).');};
+  function chipset(title,items,set,id){
+    const wrap=h('div',{class:'chips',id});
+    items.forEach(([k,t])=>wrap.append(h('button',{class:'chip',type:'button','aria-pressed':String(set.has(k)),onclick(e){if(set.has(k))set.delete(k);else set.add(k);e.currentTarget.setAttribute('aria-pressed',String(set.has(k)));upd();}},t)));
+    return[h('h4',{text:title}),wrap];
+  }
+  box.append(...chipset('Épocas',ERAS,T.eras,'fe'),...chipset('Categorías',Object.entries(CAT),T.cats,'fc'),...chipset('Región geográfica',Object.entries(REG),T.regs,'fr'));
+  upd();
+  const apply=()=>{
+    FILT.eras=T.eras;FILT.cats=T.cats;FILT.regs=T.regs; closeAll();
+    let m='explore';
+    if(filtCount()){m=T.cats.size&&!T.eras.size?'cat':T.eras.size&&!T.cats.size?'epoch':(focus||'cat');}
+    startFeed(m);
+  };
+  const {sh}=sheet([h('h3',{text:'Filtros'}),h('p',{class:'s',text:'Combina época, categoría y región. Se aplican al catálogo curado de Explorar.'}),box,count,
+    h('div',{class:'act'},h('button',{class:'btn','data-focus':'1',type:'button',onclick:apply},'Aplicar'),
+      h('button',{class:'btn sec',type:'button',onclick(){T.eras.clear();T.cats.clear();T.regs.clear();$$('.chip',box).forEach(b=>b.setAttribute('aria-pressed','false'));upd();}},'Limpiar'),
+      h('button',{class:'btn sec',type:'button',onclick:closeTop},'Cancelar'))]);
+  if(focus){const t=$(focus==='epoch'?'#fe':'#fc',sh);if(t)setTimeout(()=>{sh.scrollTop=Math.max(0,t.offsetTop-50);},60);}
+}
+
+/* ---------- Ajustes ---------- */
+function capReport(){
+  const proto=location.protocol, file=proto==='file:';
+  const sw='serviceWorker' in navigator;
+  return[
+    ['Origen',file?'Archivo local (file://)':proto+'//'+location.host],
+    ['Contexto seguro (HTTPS/localhost)',window.isSecureContext?'Sí':'No'],
+    ['Conexión',navigator.onLine===false?'Sin conexión':'En línea (según el navegador)'],
+    ['Descubrimiento dinámico (Wikidata)',!S.prefs.dyn?'Desactivado en ajustes':(WD.ok===true?'Activo: '+WD.pool.length+' candidatos en esta sesión':(WD.ok===false?'No disponible ahora: se usa el catálogo curado':'Pendiente de la primera consulta'))],
+    ['Almacenamiento local',LS.ok?'Disponible':'No disponible: se usa memoria temporal'],
+    ['Compartir nativo',navigator.share?'Disponible':'No disponible: se copia el enlace'],
+    ['Portapapeles',navigator.clipboard&&window.isSecureContext?'API moderna':'Alternativa heredada o copia manual'],
+    ['Service Worker',file?'No utilizable desde file://':(sw?'Disponible, pero esta app no lo usa':'No disponible')],
+    ['IntersectionObserver','IntersectionObserver' in window?'Sí':'No'],
+    ['Reducir movimiento',matchMedia('(prefers-reduced-motion:reduce)').matches?'Activado en el sistema':'No']];
+}
+function openSettings(){
+  const body=h('div',{class:'ovb'});
+  function toggle(label,sub,key){
+    const b=h('button',{type:'button',role:'switch','aria-checked':String(!!S.prefs[key]),class:'row',style:'width:100%;text-align:left',onclick(){S.prefs[key]=!S.prefs[key];b.setAttribute('aria-checked',String(S.prefs[key]));save('prefs');apply();}},
+      h('div',{class:'grow'},h('b',{text:label}),h('small',{text:sub})),h('span',{class:'sw'}));return b;
+  }
+  const apply=()=>{document.body.classList.toggle('nokb',!S.prefs.kb);resetProg(true);};
+  const sel=h('select',{'aria-label':'Duración de cada tarjeta',onchange(e){S.prefs.dur=+e.target.value;save('prefs');}},[10,15,20,30,45].map(v=>h('option',{value:v,selected:S.prefs.dur===v?'':null},v+' s')));
+  sel.value=String(S.prefs.dur);
+  let conf=false;
+  const wipe=h('button',{class:'btn sec',type:'button',onclick(){
+    if(!conf){conf=true;wipe.textContent='Pulsa de nuevo para borrar todo';wipe.classList.add('dng');return;}
+    ['prefs','likes','saves','hist','cols','cards','seen','last','bad','tut','otd','wdpool'].forEach(k=>LS.del(k));
+    Object.assign(S,{likes:[],saves:[],hist:[],cols:[],cards:{},seen:[],last:[],bad:[],tut:false,otd:null,wdpool:[]});WD.pool=[];
+    closeAll();toast('Datos locales borrados');}},'Borrar todos los datos locales');
+  body.append(
+    h('button',{class:'row',type:'button',style:'width:100%;text-align:left',onclick(){closeAll();showHome();}},h('div',{class:'grow'},h('b',{text:'Ir a la pantalla de inicio'}))),
+    toggle('Reproducción automática','Pasa a la siguiente tarjeta al terminar la barra de progreso','auto'),
+    h('div',{class:'row'},h('div',{class:'grow'},h('b',{text:'Duración de cada tarjeta'}),h('small',{text:'Mantén pulsada la pantalla para pausar'})),sel),
+    toggle('Descubrimiento dinámico','Mezcla elementos nuevos hallados en Wikidata (batallas, guerras, revoluciones, tratados, yacimientos) con el catálogo curado. Sus fechas son aproximadas','dyn'),
+    toggle('Animación Ken Burns','Zoom lento en las imágenes (se desactiva solo si tu sistema pide reducir movimiento)','kb'),
+    h('button',{class:'row',type:'button',style:'width:100%;text-align:left',onclick(){closeAll();S.tut=false;showTutorial();}},h('div',{class:'grow'},h('b',{text:'Ver el tutorial'}))),
+    h('h4',{text:'Capacidades de este navegador'}),
+    h('div',{},capReport().map(([a,b])=>h('div',{class:'row'},h('div',{class:'grow'},h('b',{text:a}),h('small',{text:b}))))),
+    h('p',{class:'cc',text:location.protocol==='file:'?'Estás usando el archivo desde el disco: no hay Service Worker, así que no existe caché offline automática de la aplicación ni de las imágenes. Sin conexión solo funcionan tu biblioteca, los últimos contenidos guardados y los 15 acontecimientos de respaldo (sus imágenes necesitan Internet). Compartir nativo y el portapapeles moderno suelen requerir HTTPS.':'Esta app no registra un Service Worker: sin conexión funcionan tu biblioteca, los últimos contenidos guardados y los 15 acontecimientos de respaldo; las imágenes y los contenidos nuevos necesitan Internet.'}),
+    h('h4',{text:'Metodología y límites'}),
+    h('p',{class:'cc',text:'Las fechas, regiones y categorías proceden de un catálogo curado dentro de la app; el texto, las imágenes y las coordenadas se obtienen en directo de Wikipedia (es) y Wikimedia Commons (licencias CC BY-SA y similares). Con el descubrimiento dinámico activado, parte de las tarjetas proceden de consultas aleatorias a Wikidata: su año está sin verificar y se marcan como fecha aproximada. Las efemérides vienen del servicio «En un día como hoy» de Wikipedia. Las épocas siguen la periodización convencional (de raíz europea) y sus límites son discutibles. La clasificación de documentación es editorial, no científica. Algunos títulos del catálogo pueden no resolverse en Wikipedia; en ese caso se omiten. Texto de respaldo y notas historiográficas redactados para esta app: contrástalos con las fuentes.'}),
+    h('div',{class:'act'},wipe));
+  fullOv('Ajustes',body);
+}
+
+/* ---------- Inicio y tutorial ---------- */
+function showHome(){
+  const home=$('#home'); home.hidden=false; $('#hcont').hidden=!(F.items.length||S.last.length);
+  $('#hcont').textContent=F.items.length?'Seguir viendo':'Continuar con lo último cargado';
+  $('#hfine').textContent=(LS.ok?'':'El almacenamiento local no está disponible: nada se conservará al cerrar. ')+(location.protocol==='file:'?'Abierto desde un archivo local: el contenido nuevo requiere Internet y algunas funciones (compartir nativo, portapapeles) pueden no estar disponibles. ':'')+'Textos e imágenes: Wikipedia y Wikimedia Commons.';
+  setPause(false);
+}
+function showTutorial(){
+  if($('#tut')||S.tut)return;
+  const steps=[
+    ['Desliza hacia arriba','Cada pantalla es un acontecimiento, personaje o lugar real. La barra superior marca el tiempo de cada tarjeta.','<path d="M12 19V5M6 11l6-6 6 6"/>',true],
+    ['Toca, mantén, repite','Doble toque: me gusta. Mantén pulsado: pausa. Los botones de la derecha guardan, comparten y exploran relacionados.','<path d="M12 21s-8-4.9-8-11A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5c0 6.1-8 11-8 11z"/>',false],
+    ['Descubre la historia completa','Pulsa el botón de cada tarjeta para abrir la ficha con contexto, desarrollo, fuentes y mapa. Cambia de modo arriba: Explorar, Hoy, Categorías y Épocas.','<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',false]];
+  let i=0; const box=h('div',{class:'tcard'}); const t=h('div',{id:'tut',role:'dialog','aria-modal':'true','aria-label':'Tutorial'},box);
+  function done(){S.tut=true;save('tut');t.remove();$('#app').inert=OV.length>0;}
+  function r(){
+    const s=steps[i]; box.textContent='';
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke-width','1.5');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.innerHTML=s[2];if(s[3])svg.classList.add('swipe');
+    box.append(h('div',{class:'ill'},svg),h('h3',{text:s[0]}),h('p',{text:s[1]}),h('div',{class:'dots'},steps.map((_,k)=>h('i',{class:k===i?'on':''}))),
+      h('div',{class:'act',style:'justify-content:center;margin:0'},h('button',{class:'btn','data-focus':'1',type:'button',onclick(){if(i<steps.length-1){i++;r();}else done();}},i<steps.length-1?'Siguiente':'Empezar'),
+        i<steps.length-1?h('button',{class:'btn sec',type:'button',onclick:done},'Saltar'):null));
+    const f=box.querySelector('[data-focus]');if(f)f.focus();
+  }
+  document.body.append(t);r();
+}
+
+/* ---------- Arranque ---------- */
+function init(){
+  document.body.classList.toggle('nokb',!S.prefs.kb);
+  const set=(sel,n)=>{const e=$(sel);e.textContent='';e.append(ic(n));};
+  set('#bfilt','filter');set('#blib','lib');set('#bset','gear');
+  $('#bfilt').append(h('span',{class:'dot',hidden:'hidden'}));
+  $('#bfilt').onclick=()=>openFilters();
+  $('#blib').onclick=openLibrary; $('#bset').onclick=openSettings;
+  const go=m=>{
+    if(m==='explore'){const had=filtCount();FILT.eras.clear();FILT.cats.clear();FILT.regs.clear();startFeed('explore');if(had)toast('Filtros quitados');}
+    else if(m==='today')startFeed('today');
+    else openFilters(m);
+  };
+  $$('#modes button').forEach(b=>b.onclick=()=>go(b.dataset.m));
+  $$('#home [data-m]').forEach(b=>b.onclick=()=>go(b.dataset.m));
+  $('#hlib').onclick=openLibrary;$('#hset').onclick=openSettings;
+  $('#hcont').onclick=()=>{
+    if(F.items.length){$('#home').hidden=true;return;}
+    startFeed('lib',{ids:S.last,label:'Últimos contenidos cargados'});
+  };
+  $('#hhelp').onclick=()=>{S.tut=false;$('#home').hidden=true;showTutorial();};
+  const ic0=(sel,n)=>{const e=$(sel);if(e)e.prepend(ic(n));};
+  ic0('#hlib','lib');ic0('#hset','gear');ic0('#hhelp','help');
+  addEventListener('online',()=>toast('Conexión recuperada: se cargará contenido nuevo.'));
+  addEventListener('offline',()=>toast('Sin conexión: puedes seguir con lo ya cargado.'));
+  if(corrupt)setTimeout(()=>toast('Algunos datos locales estaban dañados y se han restablecido.'),600);
+  WD.pool=S.wdpool.filter(e=>e&&e.q&&e.title&&(isFinite(e.y)||e.wc)).slice(-160);
+  wdRefresh();
+  showHome(); requestAnimationFrame(tick);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>
